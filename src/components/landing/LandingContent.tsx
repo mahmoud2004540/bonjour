@@ -9,30 +9,89 @@ export function LandingContent() {
 
   return (
     <div className="relative overflow-hidden">
+      {/* Soft France glows */}
       <div
         aria-hidden
-        className="pointer-events-none absolute -top-24 -end-24 h-96 w-96 rounded-full bg-accent-300/30 blur-3xl"
+        className="pointer-events-none absolute -top-24 -end-24 h-96 w-96 rounded-full bg-accent-300/25 blur-3xl"
       />
       <div
         aria-hidden
-        className="pointer-events-none absolute top-40 -start-16 h-72 w-72 rounded-full bg-ink-200/50 blur-3xl"
+        className="pointer-events-none absolute top-40 -start-16 h-72 w-72 rounded-full blur-3xl"
+        style={{ background: "rgba(0, 35, 149, 0.12)" }}
       />
       <div
         aria-hidden
-        className="pointer-events-none absolute bottom-20 end-1/4 h-48 w-48 rounded-full bg-accent-200/25 blur-3xl"
+        className="pointer-events-none absolute bottom-20 end-1/4 h-48 w-48 rounded-full bg-accent-200/20 blur-3xl"
       />
+
+      {/* Floating French words / icons — light, not heavy */}
+      <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
+        <span
+          className="float-word text-accent-500 text-lg"
+          style={{ top: "12%", insetInlineStart: "6%", animationDelay: "0s" }}
+        >
+          Merci
+        </span>
+        <span
+          className="float-word text-2xl"
+          style={{
+            top: "18%",
+            insetInlineEnd: "10%",
+            animationDelay: "-3s",
+            color: "rgb(0 35 149 / 0.35)",
+          }}
+        >
+          🇫🇷
+        </span>
+        <span
+          className="float-word text-xl"
+          style={{ bottom: "28%", insetInlineStart: "8%", animationDelay: "-5s" }}
+        >
+          🥐
+        </span>
+        <span
+          className="float-word text-xl"
+          style={{
+            bottom: "22%",
+            insetInlineEnd: "12%",
+            animationDelay: "-2s",
+            color: "rgb(0 35 149 / 0.3)",
+          }}
+        >
+          🗼
+        </span>
+        <span
+          className="float-word text-accent-400 text-sm"
+          style={{ top: "42%", insetInlineEnd: "6%", animationDelay: "-7s" }}
+        >
+          Salut
+        </span>
+      </div>
 
       <section className="relative px-6 pt-20 pb-20 md:pt-28 md:pb-28 max-w-wide mx-auto scene-3d">
         <div className="grid lg:grid-cols-[1.15fr_0.85fr] gap-14 lg:gap-16 items-center">
           <div>
             <div className="inline-flex items-center gap-2 mb-6 rounded-full border border-accent-200/80 bg-surface-elevated/90 px-3 py-1 shadow-sm">
-              <span className="h-1.5 w-1.5 rounded-full bg-accent-600 shadow-[0_0_8px_rgba(224,106,84,0.8)]" />
+              <span className="h-1.5 w-1.5 rounded-full bg-accent-600 shadow-[0_0_8px_rgba(237,41,57,0.7)]" />
               <p className="text-overline text-accent-700 uppercase tracking-wider">
                 {t("eyebrow")}
               </p>
             </div>
 
-            <h1 className="text-display md:text-display-xl font-serif text-ink-950 text-balance mb-6">
+            {/* Animated Bonjour brand moment */}
+            <p
+              className="bonjour-animate font-serif text-display md:text-display-xl mb-3 text-transparent bg-clip-text"
+              style={{
+                backgroundImage:
+                  "linear-gradient(120deg, rgb(0 35 149) 0%, rgb(0 35 149) 45%, rgb(237 41 57) 100%)",
+              }}
+              lang="fr"
+              dir="ltr"
+            >
+              Bonjour!
+            </p>
+
+            <h1 className="text-display-sm md:text-display font-serif text-ink-950 text-balance mb-6">
               {t("headline")}
             </h1>
 
@@ -40,7 +99,7 @@ export function LandingContent() {
               {t("subheadline")}
             </p>
 
-            <p className="text-body text-ink-500 max-w-xl mb-10 text-pretty border-s-2 border-accent-400 ps-4">
+            <p className="text-body text-ink-500 max-w-xl mb-10 text-pretty border-s-2 border-accent-500 ps-4">
               {t("welcomeNote")}
             </p>
 
@@ -56,7 +115,6 @@ export function LandingContent() {
             <p className="text-caption text-ink-400">{t("trustLine")}</p>
           </div>
 
-          {/* 3D stacked preview */}
           <div className="relative hero-3d-wrap px-2">
             <div className="relative float-3d">
               <div className="hero-3d-back" aria-hidden />
@@ -102,14 +160,14 @@ export function LandingContent() {
           {["feel1", "feel2", "feel3"].map((key, i) => (
             <div
               key={key}
-              className="relative rounded-2xl p-5 bg-white/5 border border-white/10 backdrop-blur-sm transition-transform duration-300 hover:-translate-y-0.5 hover:bg-white/10"
+              className="relative rounded-2xl p-5 bg-white/10 border border-white/15 backdrop-blur-sm transition-transform duration-300 hover:-translate-y-0.5 hover:bg-white/15"
               style={{ transform: `translateZ(${i * 8}px)` }}
             >
-              <span className="text-overline text-accent-400 mb-3 block">0{i + 1}</span>
-              <p className="text-body-lg font-serif text-surface mb-2">
+              <span className="text-overline text-accent-300 mb-3 block">0{i + 1}</span>
+              <p className="text-body-lg font-serif text-white mb-2">
                 {t(`${key}Title` as "feel1Title")}
               </p>
-              <p className="text-body-sm text-ink-300 text-pretty">
+              <p className="text-body-sm text-white/70 text-pretty">
                 {t(`${key}Body` as "feel1Body")}
               </p>
             </div>
@@ -129,7 +187,7 @@ export function LandingContent() {
             <ul className="space-y-3">
               {["diff1", "diff2", "diff3"].map((k) => (
                 <li key={k} className="flex gap-3 text-body text-ink-700">
-                  <span className="mt-2 h-1.5 w-1.5 rounded-full bg-accent-500 flex-shrink-0 shadow-[0_0_6px_rgba(224,106,84,0.6)]" />
+                  <span className="mt-2 h-1.5 w-1.5 rounded-full bg-accent-500 flex-shrink-0 shadow-[0_0_6px_rgba(237,41,57,0.5)]" />
                   {t(k as "diff1")}
                 </li>
               ))}
@@ -147,7 +205,7 @@ export function LandingContent() {
 
       <section
         id="how-it-works"
-        className="px-6 py-20 md:py-24 bg-accent-50/50 border-y border-accent-100/60 scene-3d"
+        className="px-6 py-20 md:py-24 bg-accent-50/60 border-y border-accent-100/60 scene-3d"
       >
         <div className="max-w-wide mx-auto">
           <h2 className="text-title font-serif text-ink-950 mb-3">{t("howTitle")}</h2>

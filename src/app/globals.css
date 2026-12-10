@@ -3,174 +3,175 @@
 @tailwind utilities;
 
 @layer base {
-  /* Color tokens (RGB channels). Tailwind colors read these, so every
-     ink/accent/surface class follows the active theme. */
+  /* French palette: bleu #002395 · blanc · rouge #ED2939 — friendly learning feel */
   :root {
     color-scheme: light;
     --page-gradient:
-      radial-gradient(ellipse 90% 60% at 85% -5%, rgba(224, 106, 84, 0.2), transparent 55%),
-      radial-gradient(ellipse 60% 45% at 0% 25%, rgb(var(--shadow) / 0.07), transparent 50%),
-      radial-gradient(ellipse 50% 35% at 50% 110%, rgba(224, 106, 84, 0.1), transparent 55%),
-      linear-gradient(165deg, #fffefb 0%, #f5f0ea 45%, #ebe4db 100%);
-    --shadow: 36 34 29;
+      radial-gradient(ellipse 90% 55% at 90% -8%, rgba(237, 41, 57, 0.14), transparent 55%),
+      radial-gradient(ellipse 70% 50% at 0% 20%, rgba(0, 35, 149, 0.1), transparent 50%),
+      radial-gradient(ellipse 45% 30% at 50% 105%, rgba(0, 35, 149, 0.06), transparent 55%),
+      linear-gradient(165deg, #ffffff 0%, #f7f9fd 40%, #f0f3fa 100%);
+    --shadow: 20 28 55;
     --highlight: 255 255 255;
-    --ink-25: 251 251 250;
-    --ink-50: 246 245 242;
-    --ink-100: 235 233 228;
-    --ink-150: 226 223 216;
-    --ink-200: 216 212 203;
-    --ink-300: 192 186 173;
-    --ink-400: 119 111 98;
-    --ink-500: 107 100 87;
-    --ink-600: 95 88 76;
-    --ink-700: 81 75 65;
-    --ink-800: 74 69 60;
-    --ink-900: 67 63 55;
-    --ink-950: 36 34 29;
-    --accent-50: 253 245 243;
-    --accent-100: 252 232 228;
-    --accent-200: 250 213 206;
-    --accent-300: 245 181 169;
-    --accent-400: 237 138 120;
-    --accent-500: 224 106 84;
-    --accent-600: 196 71 47;
-    --accent-700: 171 61 43;
-    --accent-800: 142 53 39;
-    --accent-900: 118 49 38;
-    --accent-950: 64 22 15;
-    --surface: 250 249 247;
+    --ink-25: 250 251 254;
+    --ink-50: 243 245 251;
+    --ink-100: 230 234 245;
+    --ink-150: 214 220 236;
+    --ink-200: 196 204 226;
+    --ink-300: 148 160 196;
+    --ink-400: 90 102 140;
+    --ink-500: 70 82 118;
+    --ink-600: 52 64 100;
+    --ink-700: 38 50 88;
+    --ink-800: 28 40 78;
+    --ink-900: 18 30 68;
+    --ink-950: 10 20 55;
+    /* Rouge France as accent */
+    --accent-50: 255 245 246;
+    --accent-100: 254 230 233;
+    --accent-200: 252 205 210;
+    --accent-300: 248 160 170;
+    --accent-400: 242 100 115;
+    --accent-500: 237 41 57;
+    --accent-600: 210 30 48;
+    --accent-700: 180 24 40;
+    --accent-800: 148 20 35;
+    --accent-900: 120 18 30;
+    --accent-950: 70 10 18;
+    --surface: 255 255 255;
     --surface-elevated: 255 255 255;
-    --surface-muted: 243 241 237;
-    --surface-inverse: 36 34 29;
-    --success-50: 242 249 244;
-    --success-100: 224 242 230;
-    --success-800: 31 79 49;
-    --success-500: 58 154 94;
-    --success-300: 147 207 169;
-    --success-200: 194 229 207;
-    --success-600: 45 122 74;
-    --success-700: 37 99 60;
-    --warning-50: 254 249 238;
-    --warning-100: 253 240 211;
-    --warning-600: 180 83 9;
-    --warning-700: 146 64 14;
+    --surface-muted: 245 247 252;
+    --surface-inverse: 10 20 55;
+    --success-50: 240 250 245;
+    --success-100: 220 242 230;
+    --success-800: 22 90 55;
+    --success-500: 16 160 100;
+    --success-300: 120 210 165;
+    --success-200: 180 230 205;
+    --success-600: 12 130 80;
+    --success-700: 10 105 65;
+    --warning-50: 255 250 235;
+    --warning-100: 254 240 205;
+    --warning-600: 180 100 10;
+    --warning-700: 145 75 10;
+    /* Brand blue (France) for gradients / marks */
+    --france-blue: 0 35 149;
   }
 
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
       color-scheme: dark;
       --page-gradient:
-        radial-gradient(ellipse 90% 60% at 85% -5%, rgba(224, 106, 84, 0.14), transparent 55%),
-        radial-gradient(ellipse 50% 35% at 50% 110%, rgba(224, 106, 84, 0.06), transparent 55%),
-        linear-gradient(165deg, #1c1a17 0%, #161513 50%, #121110 100%);
+        radial-gradient(ellipse 90% 60% at 85% -5%, rgba(237, 41, 57, 0.12), transparent 55%),
+        radial-gradient(ellipse 50% 35% at 50% 110%, rgba(0, 35, 149, 0.15), transparent 55%),
+        linear-gradient(165deg, #0c1224 0%, #0a101c 50%, #080e18 100%);
       --shadow: 0 0 0;
-    --highlight: 31 30 26;
-      --highlight: 31 30 26;
-      --ink-25: 18 17 16;
-      --ink-50: 26 25 22;
-      --ink-100: 42 40 35;
-      --ink-150: 50 48 42;
-      --ink-200: 58 55 49;
-      --ink-300: 95 90 81;
-      --ink-400: 162 154 140;
-      --ink-500: 176 168 153;
-      --ink-600: 194 187 174;
-      --ink-700: 211 205 194;
-      --ink-800: 226 221 212;
-      --ink-900: 236 232 225;
-      --ink-950: 246 244 239;
-      --accent-50: 42 25 21;
-      --accent-100: 58 33 27;
-      --accent-200: 85 44 34;
-      --accent-300: 122 58 44;
-      --accent-400: 194 83 61;
-      --accent-500: 214 93 70;
-      --accent-600: 196 71 47;
-      --accent-700: 239 138 119;
-      --accent-800: 245 167 150;
-      --accent-900: 248 194 182;
-      --accent-950: 253 227 220;
-      --surface: 22 21 19;
-      --surface-elevated: 31 30 26;
-      --surface-muted: 38 36 31;
-      --surface-inverse: 246 244 239;
-      --success-50: 19 38 26;
-      --success-100: 24 51 33;
-      --success-800: 155 224 182;
-      --success-500: 58 154 94;
-      --success-300: 42 92 57;
-      --success-200: 31 66 41;
-      --success-600: 45 122 74;
-      --success-700: 111 207 151;
-      --warning-50: 42 32 16;
-      --warning-100: 58 44 20;
-      --warning-600: 180 83 9;
-      --warning-700: 245 180 91;
+      --highlight: 20 28 48;
+      --ink-25: 10 14 24;
+      --ink-50: 14 20 34;
+      --ink-100: 24 32 52;
+      --ink-150: 32 42 66;
+      --ink-200: 42 54 82;
+      --ink-300: 80 98 140;
+      --ink-400: 140 158 200;
+      --ink-500: 165 180 215;
+      --ink-600: 185 198 225;
+      --ink-700: 205 214 235;
+      --ink-800: 220 226 240;
+      --ink-900: 232 236 246;
+      --ink-950: 246 248 252;
+      --accent-50: 42 16 22;
+      --accent-100: 58 22 30;
+      --accent-200: 90 28 40;
+      --accent-300: 140 36 52;
+      --accent-400: 200 48 64;
+      --accent-500: 237 41 57;
+      --accent-600: 210 30 48;
+      --accent-700: 248 120 135;
+      --accent-800: 250 160 172;
+      --accent-900: 252 195 202;
+      --accent-950: 254 228 232;
+      --surface: 10 14 24;
+      --surface-elevated: 16 22 38;
+      --surface-muted: 22 30 48;
+      --surface-inverse: 246 248 252;
+      --success-50: 12 32 24;
+      --success-100: 16 42 30;
+      --success-800: 140 230 185;
+      --success-500: 16 160 100;
+      --success-300: 32 80 55;
+      --success-200: 22 55 38;
+      --success-600: 12 130 80;
+      --success-700: 90 210 155;
+      --warning-50: 36 28 14;
+      --warning-100: 50 38 18;
+      --warning-600: 180 100 10;
+      --warning-700: 245 185 90;
     }
   }
 
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) .band-inverse {
-      --surface: 246 244 239;
-      --ink-300: 162 154 140;
-      background-color: rgb(38 36 31);
+      --surface: 246 248 252;
+      --ink-300: 140 158 200;
+      background-color: rgb(22 30 48);
     }
   }
 
   :root[data-theme="dark"] .band-inverse {
-    --surface: 246 244 239;
-    --ink-300: 162 154 140;
-    background-color: rgb(38 36 31);
+    --surface: 246 248 252;
+    --ink-300: 140 158 200;
+    background-color: rgb(22 30 48);
   }
 
   :root[data-theme="dark"] {
     color-scheme: dark;
     --page-gradient:
-      radial-gradient(ellipse 90% 60% at 85% -5%, rgba(224, 106, 84, 0.14), transparent 55%),
-      radial-gradient(ellipse 50% 35% at 50% 110%, rgba(224, 106, 84, 0.06), transparent 55%),
-      linear-gradient(165deg, #1c1a17 0%, #161513 50%, #121110 100%);
+      radial-gradient(ellipse 90% 60% at 85% -5%, rgba(237, 41, 57, 0.12), transparent 55%),
+      radial-gradient(ellipse 50% 35% at 50% 110%, rgba(0, 35, 149, 0.15), transparent 55%),
+      linear-gradient(165deg, #0c1224 0%, #0a101c 50%, #080e18 100%);
     --shadow: 0 0 0;
-    --highlight: 31 30 26;
-    --ink-25: 18 17 16;
-    --ink-50: 26 25 22;
-    --ink-100: 42 40 35;
-    --ink-150: 50 48 42;
-    --ink-200: 58 55 49;
-    --ink-300: 95 90 81;
-    --ink-400: 162 154 140;
-    --ink-500: 176 168 153;
-    --ink-600: 194 187 174;
-    --ink-700: 211 205 194;
-    --ink-800: 226 221 212;
-    --ink-900: 236 232 225;
-    --ink-950: 246 244 239;
-    --accent-50: 42 25 21;
-    --accent-100: 58 33 27;
-    --accent-200: 85 44 34;
-    --accent-300: 122 58 44;
-    --accent-400: 194 83 61;
-    --accent-500: 214 93 70;
-    --accent-600: 196 71 47;
-    --accent-700: 239 138 119;
-    --accent-800: 245 167 150;
-    --accent-900: 248 194 182;
-    --accent-950: 253 227 220;
-    --surface: 22 21 19;
-    --surface-elevated: 31 30 26;
-    --surface-muted: 38 36 31;
-    --surface-inverse: 246 244 239;
-    --success-50: 19 38 26;
-    --success-100: 24 51 33;
-    --success-800: 155 224 182;
-    --success-500: 58 154 94;
-    --success-300: 42 92 57;
-    --success-200: 31 66 41;
-    --success-600: 45 122 74;
-    --success-700: 111 207 151;
-    --warning-50: 42 32 16;
-    --warning-100: 58 44 20;
-    --warning-600: 180 83 9;
-    --warning-700: 245 180 91;
+    --highlight: 20 28 48;
+    --ink-25: 10 14 24;
+    --ink-50: 14 20 34;
+    --ink-100: 24 32 52;
+    --ink-150: 32 42 66;
+    --ink-200: 42 54 82;
+    --ink-300: 80 98 140;
+    --ink-400: 140 158 200;
+    --ink-500: 165 180 215;
+    --ink-600: 185 198 225;
+    --ink-700: 205 214 235;
+    --ink-800: 220 226 240;
+    --ink-900: 232 236 246;
+    --ink-950: 246 248 252;
+    --accent-50: 42 16 22;
+    --accent-100: 58 22 30;
+    --accent-200: 90 28 40;
+    --accent-300: 140 36 52;
+    --accent-400: 200 48 64;
+    --accent-500: 237 41 57;
+    --accent-600: 210 30 48;
+    --accent-700: 248 120 135;
+    --accent-800: 250 160 172;
+    --accent-900: 252 195 202;
+    --accent-950: 254 228 232;
+    --surface: 10 14 24;
+    --surface-elevated: 16 22 38;
+    --surface-muted: 22 30 48;
+    --surface-inverse: 246 248 252;
+    --success-50: 12 32 24;
+    --success-100: 16 42 30;
+    --success-800: 140 230 185;
+    --success-500: 16 160 100;
+    --success-300: 32 80 55;
+    --success-200: 22 55 38;
+    --success-600: 12 130 80;
+    --success-700: 90 210 155;
+    --warning-50: 36 28 14;
+    --warning-100: 50 38 18;
+    --warning-600: 180 100 10;
+    --warning-700: 245 185 90;
   }
 
   html {
@@ -187,17 +188,14 @@
     background-image: var(--page-gradient);
     background-attachment: fixed;
     min-height: 100vh;
-    /* Long words (emails, URLs, names) wrap instead of widening the page */
     overflow-wrap: break-word;
   }
 
-  /* French inside Arabic pages keeps its own direction (punctuation, word order) */
   [dir="rtl"] [lang="fr"] {
     direction: ltr;
     unicode-bidi: isolate;
   }
 
-  /* …but stays aligned with the Arabic layout */
   [dir="rtl"] [lang="fr"]:not([dir]) {
     text-align: right;
   }
@@ -223,7 +221,6 @@
     @apply bg-accent-100 text-ink-950;
   }
 
-  /* Visible keyboard focus everywhere (WCAG 2.4.7 / 2.4.11) */
   :focus-visible {
     outline: 2px solid rgb(var(--accent-600));
     outline-offset: 2px;
@@ -242,16 +239,17 @@
     .hero-3d:hover,
     .step-3d:hover,
     .node-3d:hover,
-    .level-block-3d:hover {
+    .level-block-3d:hover,
+    .float-word {
       transform: none !important;
+      animation: none !important;
     }
   }
 }
 
 @layer components {
-  /* Dark band that stays dark in both themes (vars overridden in dark mode) */
   .band-inverse {
-    background-color: rgb(36 34 29);
+    background: linear-gradient(160deg, rgb(0 35 149) 0%, rgb(10 20 55) 100%);
   }
 
   .btn-primary {
@@ -261,15 +259,15 @@
            focus-visible:ring-2 focus-visible:ring-accent-500 focus-visible:ring-offset-2
            disabled:opacity-50 disabled:pointer-events-none;
     box-shadow:
-      0 3px 0 rgba(0, 0, 0, 0.25),
-      0 10px 24px rgb(var(--shadow) / 0.28),
+      0 3px 0 rgba(0, 35, 149, 0.35),
+      0 10px 24px rgb(var(--shadow) / 0.22),
       inset 0 1px 0 rgb(var(--highlight) / 0.12);
   }
   .btn-primary:hover {
     transform: translateY(-1px);
     box-shadow:
-      0 6px 0 rgba(0, 0, 0, 0.18),
-      0 18px 36px rgb(var(--shadow) / 0.32),
+      0 6px 0 rgba(0, 35, 149, 0.28),
+      0 18px 36px rgb(var(--shadow) / 0.28),
       inset 0 1px 0 rgb(var(--highlight) / 0.15);
   }
   .btn-primary:active {
@@ -283,23 +281,23 @@
            focus-visible:ring-2 focus-visible:ring-accent-500 focus-visible:ring-offset-2
            disabled:opacity-50 disabled:pointer-events-none;
     box-shadow:
-      0 4px 0 #9a3d2c,
-      0 12px 28px rgba(224, 106, 84, 0.45),
+      0 4px 0 #b81e2a,
+      0 12px 28px rgba(237, 41, 57, 0.4),
       inset 0 1px 0 rgb(var(--highlight) / 0.28);
   }
   .btn-accent:hover {
     transform: translateY(-1px);
-    filter: brightness(1.06);
+    filter: brightness(1.05);
     box-shadow:
-      0 7px 0 #823226,
-      0 20px 40px rgba(224, 106, 84, 0.5),
+      0 7px 0 #9a1822,
+      0 20px 40px rgba(237, 41, 57, 0.45),
       inset 0 1px 0 rgb(var(--highlight) / 0.35);
   }
   .btn-accent:active {
     transform: translateY(1px);
     box-shadow:
-      0 1px 0 #9a3d2c,
-      0 4px 12px rgba(224, 106, 84, 0.3);
+      0 1px 0 #b81e2a,
+      0 4px 12px rgba(237, 41, 57, 0.3);
   }
 
   .btn-secondary {
@@ -310,14 +308,15 @@
            disabled:opacity-50 disabled:pointer-events-none;
     box-shadow:
       0 3px 0 rgb(var(--shadow) / 0.08),
-      0 8px 20px rgb(var(--shadow) / 0.1),
+      0 8px 20px rgb(var(--shadow) / 0.08),
       inset 0 1px 0 rgb(var(--highlight));
   }
   .btn-secondary:hover {
     transform: translateY(-1px);
+    border-color: rgb(0 35 149 / 0.35);
     box-shadow:
       0 5px 0 rgb(var(--shadow) / 0.08),
-      0 14px 28px rgb(var(--shadow) / 0.14),
+      0 14px 28px rgb(var(--shadow) / 0.12),
       inset 0 1px 0 rgb(var(--highlight));
   }
 
@@ -327,7 +326,7 @@
            transition-all duration-200
            focus:outline-none focus:ring-2 focus:ring-accent-500 focus:border-transparent;
     box-shadow:
-      inset 0 2px 6px rgb(var(--shadow) / 0.05),
+      inset 0 2px 6px rgb(var(--shadow) / 0.04),
       0 1px 0 rgb(var(--highlight) / 0.8);
   }
 
@@ -336,10 +335,10 @@
     transform-style: preserve-3d;
     box-shadow:
       0 1px 0 rgb(var(--highlight) / 0.95) inset,
-      0 -2px 0 rgb(var(--shadow) / 0.04) inset,
-      0 4px 8px rgb(var(--shadow) / 0.05),
-      0 16px 32px rgb(var(--shadow) / 0.1),
-      0 40px 72px rgb(var(--shadow) / 0.08);
+      0 -2px 0 rgb(var(--shadow) / 0.03) inset,
+      0 4px 8px rgb(var(--shadow) / 0.04),
+      0 16px 32px rgb(var(--shadow) / 0.08),
+      0 40px 72px rgb(var(--shadow) / 0.06);
     transition:
       transform 0.18s ease-out,
       box-shadow 0.18s ease-out;
@@ -353,10 +352,10 @@
     transform: translateY(-2px);
     box-shadow:
       0 1px 0 rgb(var(--highlight)) inset,
-      0 8px 16px rgb(var(--shadow) / 0.08),
-      0 28px 56px rgb(var(--shadow) / 0.14),
-      0 48px 96px rgba(224, 106, 84, 0.16),
-      0 72px 120px rgb(var(--shadow) / 0.1);
+      0 8px 16px rgb(var(--shadow) / 0.07),
+      0 28px 56px rgb(var(--shadow) / 0.12),
+      0 48px 96px rgba(237, 41, 57, 0.1),
+      0 72px 120px rgb(var(--shadow) / 0.08);
   }
 
   .scene-3d {
@@ -376,9 +375,9 @@
     transition: transform 0.2s ease-out;
     box-shadow:
       0 2px 0 rgb(var(--highlight) / 0.95) inset,
-      0 12px 24px rgb(var(--shadow) / 0.1),
-      0 32px 64px rgb(var(--shadow) / 0.14),
-      0 56px 112px rgba(224, 106, 84, 0.2);
+      0 12px 24px rgb(var(--shadow) / 0.08),
+      0 32px 64px rgb(var(--shadow) / 0.12),
+      0 56px 112px rgba(0, 35, 149, 0.12);
   }
 
   .hero-3d:hover {
@@ -389,7 +388,7 @@
     position: absolute;
     inset: 20px -16px -20px 16px;
     border-radius: 1.75rem;
-    background: linear-gradient(145deg, rgba(224, 106, 84, 0.22), rgb(var(--shadow) / 0.12));
+    background: linear-gradient(145deg, rgba(237, 41, 57, 0.18), rgba(0, 35, 149, 0.14));
     transform: translateZ(-56px) rotateY(-3deg);
     z-index: -1;
   }
@@ -404,8 +403,42 @@
     z-index: -1;
   }
 
-  /* Kept as a hook; decorative infinite motion removed (blueprint: purposeful motion) */
   .float-3d {
+  }
+
+  /* Light floating words on landing — mobile-friendly, low cost */
+  .float-word {
+    position: absolute;
+    font-weight: 700;
+    opacity: 0.22;
+    pointer-events: none;
+    user-select: none;
+    animation: float-drift 14s ease-in-out infinite;
+  }
+
+  @keyframes float-drift {
+    0%,
+    100% {
+      transform: translate(0, 0);
+    }
+    50% {
+      transform: translate(8px, -14px);
+    }
+  }
+
+  @keyframes bonjour-pop {
+    from {
+      opacity: 0;
+      transform: translateY(18px) scale(0.96);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  .bonjour-animate {
+    animation: bonjour-pop 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 
   .layer-stack {
@@ -417,7 +450,7 @@
     position: absolute;
     inset: 12px -10px -14px 10px;
     border-radius: 1.25rem;
-    background: linear-gradient(160deg, rgb(var(--shadow) / 0.1), rgba(224, 106, 84, 0.12));
+    background: linear-gradient(160deg, rgba(0, 35, 149, 0.1), rgba(237, 41, 57, 0.1));
     z-index: -1;
     transform: translateZ(-32px);
   }
@@ -438,27 +471,26 @@
     transition: transform 0.18s ease-out, box-shadow 0.18s ease-out;
     box-shadow:
       0 1px 0 rgb(var(--highlight)) inset,
-      0 8px 20px rgb(var(--shadow) / 0.1),
-      0 20px 40px rgb(var(--shadow) / 0.08);
+      0 8px 20px rgb(var(--shadow) / 0.08),
+      0 20px 40px rgb(var(--shadow) / 0.06);
   }
 
   .step-3d:hover {
     transform: translateY(-2px);
     box-shadow:
       0 1px 0 rgb(var(--highlight)) inset,
-      0 16px 32px rgb(var(--shadow) / 0.14),
-      0 32px 64px rgba(224, 106, 84, 0.14);
+      0 16px 32px rgb(var(--shadow) / 0.12),
+      0 32px 64px rgba(0, 35, 149, 0.1);
   }
 
   .panel-3d {
     transform-style: preserve-3d;
     box-shadow:
-      0 1px 0 rgb(var(--highlight) / 0.15) inset,
-      0 16px 48px rgba(0, 0, 0, 0.4),
-      0 48px 96px rgba(0, 0, 0, 0.25);
+      0 1px 0 rgb(var(--highlight) / 0.12) inset,
+      0 16px 48px rgba(0, 0, 0, 0.25),
+      0 48px 96px rgba(0, 0, 0, 0.15);
   }
 
-  /* Path nodes — strong 3D */
   .node-3d {
     transform-style: preserve-3d;
     transition: transform 0.18s ease-out, box-shadow 0.18s ease-out;
@@ -470,30 +502,30 @@
 
   .node-3d-current {
     box-shadow:
-      0 0 0 6px rgba(224, 106, 84, 0.2),
-      0 8px 0 #9a3d2c,
-      0 16px 32px rgba(224, 106, 84, 0.45),
-      0 28px 56px rgb(var(--shadow) / 0.15);
+      0 0 0 6px rgba(237, 41, 57, 0.18),
+      0 8px 0 #b81e2a,
+      0 16px 32px rgba(237, 41, 57, 0.35),
+      0 28px 56px rgb(var(--shadow) / 0.12);
   }
 
   .node-3d-done {
     box-shadow:
-      0 6px 0 #1a7a4c,
-      0 12px 28px rgba(34, 160, 100, 0.35);
+      0 6px 0 #0d7a4c,
+      0 12px 28px rgba(16, 160, 100, 0.3);
   }
 
   .node-3d-locked {
     box-shadow:
-      inset 0 4px 12px rgb(var(--shadow) / 0.12),
-      0 2px 4px rgb(var(--shadow) / 0.06);
+      inset 0 4px 12px rgb(var(--shadow) / 0.1),
+      0 2px 4px rgb(var(--shadow) / 0.05);
   }
 
   .level-block-3d {
     transform-style: preserve-3d;
     box-shadow:
       0 1px 0 rgb(var(--highlight)) inset,
-      0 12px 28px rgb(var(--shadow) / 0.1),
-      0 32px 64px rgb(var(--shadow) / 0.08);
+      0 12px 28px rgb(var(--shadow) / 0.08),
+      0 32px 64px rgb(var(--shadow) / 0.06);
     transition: transform 0.18s ease-out, box-shadow 0.18s ease-out;
   }
 
@@ -501,18 +533,18 @@
     transform: translateY(-2px);
     box-shadow:
       0 1px 0 rgb(var(--highlight)) inset,
-      0 18px 40px rgb(var(--shadow) / 0.14),
-      0 40px 80px rgba(224, 106, 84, 0.1);
+      0 18px 40px rgb(var(--shadow) / 0.12),
+      0 40px 80px rgba(0, 35, 149, 0.08);
   }
 
   .path-rail {
     background: linear-gradient(
       180deg,
-      rgba(224, 106, 84, 0.85) 0%,
-      rgba(224, 106, 84, 0.35) 40%,
+      rgba(237, 41, 57, 0.85) 0%,
+      rgba(0, 35, 149, 0.45) 50%,
       rgb(var(--shadow) / 0.12) 100%
     );
-    box-shadow: 2px 0 8px rgba(224, 106, 84, 0.2);
+    box-shadow: 2px 0 8px rgba(0, 35, 149, 0.15);
   }
 }
 
