@@ -73,7 +73,7 @@ export default function VocabularyPage() {
       : getVocabByLevel(filter).slice(0, 100);
 
   return (
-    <div className="max-w-content mx-auto px-6 py-16 md:py-20">
+    <div className="max-w-content mx-auto px-6 py-10 md:py-14">
       <h1 className="text-title font-serif text-ink-950 mb-2">{t("title")}</h1>
       <p className="text-body text-ink-600 mb-4 text-pretty">{t("subtitle")}</p>
 
@@ -124,11 +124,11 @@ export default function VocabularyPage() {
           <p className="text-caption text-ink-400 mb-2">
             {t("reviewProgress", { current: current + 1, total: due.length })}
           </p>
-          <p className="text-title-sm font-serif text-ink-950 mb-4" dir="ltr">
+          <p className="text-title font-serif text-ink-950 mb-2" lang="fr">
             {item.term}
           </p>
           {item.example && (
-            <p className="text-body-sm text-ink-500 mb-4 italic" dir="ltr">
+            <p className="text-body-sm text-ink-500 mb-5 italic" lang="fr">
               {item.example}
             </p>
           )}

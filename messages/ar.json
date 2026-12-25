@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "بونجور — تعلّم الفرنسية",
-    "description": "منهج متسلسل + استعداد DELF/DALF."
+    "title": "بونجور — اتعلّم الفرنسية من A1 إلى C2",
+    "description": "دروس فرنسية بالترتيب من A1 إلى C2: قواعد، كلمات، استماع، نطق، ومحاكاة امتحانات DELF/DALF."
   },
   "nav": {
     "home": "الرئيسية",
@@ -19,7 +19,9 @@
     "learnSections": "أقسام التعلم",
     "interfaceLanguage": "لغة الواجهة",
     "signOut": "تسجيل الخروج",
-    "signedInAs": "مسجّل الدخول: {email}"
+    "signedInAs": "مسجّل الدخول: {email}",
+    "more": "كل الأقسام",
+    "tabs": "الأقسام الرئيسية"
   },
   "footer": {
     "about": "عن المنصة",
@@ -41,11 +43,11 @@
   },
   "settings": {
     "title": "الإعدادات",
-    "subtitle": "بيانات الجهاز.",
-    "localTitle": "محلية",
-    "localBody": "في المتصفح.",
-    "clear": "مسح",
-    "confirm": "حذف؟",
+    "subtitle": "المظهر والنسخة الاحتياطية والبيانات.",
+    "localTitle": "البيانات على الجهاز ده",
+    "localBody": "ملفك وتقدّمك محفوظين في المتصفح ده.",
+    "clear": "امسح البيانات",
+    "confirm": "تمسح كل التقدّم على الجهاز ده؟ مش هتقدر ترجّعه.",
     "cleared": "تم.",
     "dashboard": "لوحة",
     "home": "الرئيسية",
@@ -93,13 +95,13 @@
   },
   "vocabulary": {
     "title": "المفردات",
-    "subtitle": "مراجعة.",
+    "subtitle": "مراجعة متباعدة: الكلمة بترجعلك قبل ما تنساها.",
     "reviewProgress": "{current} / {total}",
     "reveal": "المعنى",
     "knew": "تذكرت",
-    "forgot": "لا",
+    "forgot": "لسه",
     "caughtUp": "مفيش كلمات مستحقة للمراجعة دلوقتي.",
-    "addTitle": "أضف",
+    "addTitle": "أضف كلمة من عندك",
     "termPlaceholder": "كلمة",
     "translationPlaceholder": "معنى",
     "add": "إضافة",
@@ -114,32 +116,32 @@
     "backup": "نسخ احتياطي"
   },
   "tutor": {
-    "title": "دردشة",
-    "subtitle": "مساعدة.",
-    "welcome": "اسأل…",
+    "title": "مساعدة سريعة",
+    "subtitle": "ردود جاهزة عن التعارف والمقهى والمجاملات وأدوات التعريف. دي مش دردشة ذكاء اصطناعي.",
+    "welcome": "اكتب موضوع، زي « café » أو « article ».",
     "cloudOn": "سحابي",
-    "cloudOff": "محلي",
+    "cloudOff": "شغّالة على جهازك من غير ذكاء اصطناعي.",
     "mode_learn": "تعلّم",
     "mode_conversation": "محادثة",
     "mode_correction": "تصحيح",
-    "placeholder": "…",
+    "placeholder": "اكتب سؤالك…",
     "send": "إرسال",
     "back": "رجوع"
   },
   "grammar": {
     "title": "القواعد",
-    "subtitle": "مرجع.",
-    "mistakes": "خطأ",
+    "subtitle": "كل قاعدة بأمثلتها والغلطة اللي تتجنبها.",
+    "mistakes": "خطأ شائع",
     "back": "رجوع"
   },
   "writing": {
     "title": "الكتابة",
-    "subtitle": "بالفرنسية.",
-    "prompt": "قدّم نفسك.",
-    "placeholder": "…",
+    "subtitle": "اكتب كام جملة بالفرنسية.",
+    "prompt": "قدّم نفسك في 3 أو 4 جمل.",
+    "placeholder": "اكتب هنا…",
     "check": "تحقق",
     "feedback": "ملاحظات",
-    "limitNote": "محلي",
+    "limitNote": "المراجعة دي بتلقط شوية أخطاء شائعة بس، ومش بديل عن مدرّس.",
     "back": "رجوع"
   },
   "achievements": {
@@ -183,7 +185,7 @@
   "exam": {
     "eyebrow": "استعداد للامتحان الرسمي",
     "title": "من الموقع إلى الشهادة المعتمدة",
-    "subtitle": "تدرب على نمط DELF / DALF هنا. الشهادة الرسمية من مدرسة أو مركز معتمد.",
+    "subtitle": "تدرب على نمط DELF/DALF هنا. الشهادة الرسمية من مدرسة أو مركز معتمد.",
     "honestTitle": "بصراحة تامة",
     "honestBody": "بونجور يجهّزك (استماع، قراءة، كتابة، تحدث). الشهادة المعتمدة DELF/DALF تصدر من مركز أو مدرسة رسمية — مش من الموقع لوحده. هدفنا: تقدر تنجح هناك بعد ما تخلّص هنا.",
     "levelCard": "مستوى {level}",
@@ -266,11 +268,11 @@
     "openSpeech": "افتح تمرين النطق"
   },
   "academy": {
-    "eyebrow": "منهج",
-    "title": "أكاديمية",
-    "subtitle": "مسارات.",
-    "onsiteNote": "على الموقع.",
-    "openUnit": "درس",
+    "eyebrow": "منهج على الموقع",
+    "title": "الأكاديمية",
+    "subtitle": "قواعد وصوتيات وكتابة ومحادثة وثقافة.",
+    "onsiteNote": "المحتوى كله هنا. الدروس الكاملة في مسار الدروس.",
+    "openUnit": "افتح الدرس",
     "toLessons": "دروس",
     "toGrammar": "قواعد"
   },
@@ -278,7 +280,7 @@
     "eyebrow": "أكاديمي",
     "title": "الفصول",
     "subtitle": "شرح → أمثلة → تمارين → اختبار",
-    "onsite": "على الموقع.",
+    "onsite": "كل فصل فيه شرح وأمثلة وتمارين واختبار.",
     "openChapter": "ادخل",
     "toDashboard": "لوحة",
     "toAcademy": "مسارات",
@@ -291,7 +293,7 @@
     "typeAnswer": "إجابة…",
     "check": "تحقق",
     "correct": "صح",
-    "tryAgain": "أعد",
+    "tryAgain": "جرّب تاني",
     "hint": "تلميح",
     "nextDrill": "التالي",
     "nextQuiz": "اختبار",
@@ -357,7 +359,7 @@
     "previewSituation": "تقديم النفس",
     "previewLine1": "Bonjour !",
     "previewLine2": "Je m'appelle Sara.",
-    "previewLine3": "Comment vous appellez-vous ?",
+    "previewLine3": "Comment vous appelez-vous ?",
     "previewCanDo": "أقدّم نفسي",
     "previewHonest": "ثم اختبار",
     "heroPhrase": "« Je m'appelle… »",
@@ -386,12 +388,15 @@
     "footerBody": "بعد المستويات: قسم الامتحان."
   },
   "common": {
-    "loading": "…",
-    "error": "خطأ",
-    "retry": "أعد",
+    "loading": "جارٍ التحميل…",
+    "error": "حصل خطأ",
+    "retry": "جرّب تاني",
     "continue": "متابعة",
     "back": "رجوع",
-    "skipToContent": "تخطَّ إلى المحتوى"
+    "skipToContent": "تخطَّ إلى المحتوى",
+    "notFoundTitle": "الصفحة مش موجودة",
+    "notFoundBody": "الرابط ده مش بيوصّل لحاجة. يلا نرجع لدروسك.",
+    "notFoundCta": "ارجع لبونجور"
   },
   "onboarding": {
     "step": "{current} / {total}",
@@ -424,7 +429,8 @@
         "description": "أنهي مواقف حقيقية تهمّك أكتر؟"
       }
     },
-    "defaultName": "متعلّم"
+    "defaultName": "متعلّم",
+    "minutes": "{count} دقيقة"
   },
   "placement": {
     "title": "تقييم",
@@ -460,7 +466,7 @@
   },
   "dashboard": {
     "greeting": "مرحبًا، {name}",
-    "title": "كمّل من المسار",
+    "title": "جاهز للدرس الجاي؟",
     "learningFrench": "الفرنسية",
     "todayLesson": "درس اليوم",
     "lessonFlowHint": "درس → كلمات → تمارين → اختبار",
@@ -508,54 +514,19 @@
     "pathFull": "كامل",
     "pathStarter": "بداية",
     "encourage": "من الدرس للامتحان الرسمي.",
-    "reset": "إعادة",
+    "reset": "ابدأ من جديد",
     "statGoals": "أهداف مُثبتة",
     "statStudyDays": "أيام مذاكرة متتالية",
     "statUnits": "دروس",
     "statReady": "المنهج المُنجز",
-    "hub": {
-      "path": {
-        "title": "مسار الدروس",
-        "body": "درس بعد درس — متسلسل من A1 إلى C2",
-        "cta": "افتح المسار"
-      },
-      "practiceLab": {
-        "title": "تدريب مكثف",
-        "body": "كتابة + استماع + أسئلة",
-        "cta": "ابدأ تدريب"
-      },
-      "vocabulary": {
-        "due": "{count} كلمة للمراجعة",
-        "title": "حفظ الكلمات",
-        "body": "بنك كلمات كبير حسب المستوى",
-        "cta": "راجع الكلمات"
-      },
-      "speech": {
-        "title": "النطق",
-        "body": "سجّل وقارن — تقييم تقريبي من المتصفح",
-        "cta": "تمرين نطق"
-      },
-      "listening": {
-        "title": "استماع أطول",
-        "body": "مقاطع كاملة من A1 إلى C2",
-        "cta": "اسمع"
-      },
-      "exam": {
-        "title": "محاكاة امتحان",
-        "body": "استعداد DELF/DALF — الشهادة من مركز معتمد",
-        "cta": "الاستعداد"
-      },
-      "settings": {
-        "title": "إعدادات ونسخ احتياطي",
-        "body": "حمّل تقدّمك عشان ما يضيعش من الجهاز",
-        "cta": "افتح الإعدادات"
-      }
-    },
     "preparing": "بتجهّز لوحتك… لو أول مرة، هتحوّلك لتسجيل سريع.",
     "sections": "أقسام التعلم",
-    "footerStats": "المنجز من منهج A1: {pct}% · كلمات للمراجعة: {due}",
     "resetConfirm": "تمسح كل التقدّم على الجهاز ده؟ مش هتقدر ترجّعه.",
-    "intro": "كل حاجة في مكانها: مسار → تدريب → كلمات → نطق → امتحان. احفظ نسخة احتياطية من الإعدادات."
+    "dailyTarget": "هدفك اليومي: {minutes} دقيقة",
+    "studiedToday": "ذاكرت النهارده",
+    "notStudiedToday": "لسه ما ذاكرتش النهارده",
+    "allUnitsDoneBody": "خلّصت كل الدروس. حافظ على مستواك بمحاكاة امتحان.",
+    "lessonsDone": "{done} من {total} درس"
   },
   "learn": {
     "notFound": "الهدف مش موجود",
@@ -592,21 +563,25 @@
     "vocab": "مفردات أساسية",
     "listen": "استمع",
     "listenWord": "استمع",
-    "ttsNote": "متصفح",
-    "answerPlaceholder": "…",
+    "ttsNote": "صوت آلي من المتصفح",
+    "answerPlaceholder": "اكتب إجابتك…",
     "check": "تحقق",
     "correct": "صح",
-    "tryAgain": "أعد",
+    "tryAgain": "مش مظبوطة، جرّب تاني",
     "empty": "لسه مفيش مواد للمستوى ده.",
-    "back": "رجوع"
+    "back": "رجوع",
+    "kind_dialogue": "حوار",
+    "kind_text": "نص",
+    "kind_vocabulary": "كلمات",
+    "kind_exercise": "تمرين"
   },
   "realLife": {
-    "title": "الحياة",
+    "title": "الحياة اليومية",
     "subtitle": "سجّل لما تستخدم الفرنساوي برّه التطبيق.",
     "situation": "الموقف",
-    "situationPlaceholder": "…",
+    "situationPlaceholder": "مثلًا: في المخبز",
     "note": "قلت أو فهمت إيه؟",
-    "notePlaceholder": "…",
+    "notePlaceholder": "مثلًا: طلبت croissant وفهمت السعر",
     "save": "حفظ",
     "listTitle": "ملاحظاتك",
     "empty": "لسه مفيش ملاحظات.",
@@ -754,5 +729,93 @@
     "testFailed": "ليس بعد: تحتاج إلى {needed}. الإجابات الخاطئة محدّدة؛ راجع الوحدة وحاول مرة أخرى.",
     "nextUnit": "الوحدة التالية",
     "retryTest": "أعد الاختبار"
+  },
+  "brand": {
+    "tagline": "فرنساوي تستخدمه بجد",
+    "lead": "طريق واضح من أول «بونجور» لحد امتحان DELF/DALF.",
+    "p1": "دروس بالترتيب من A1 لحد C2",
+    "p2": "كلمات واستماع وكتابة ونطق",
+    "p3": "محاكاة امتحانات على نظام DELF/DALF",
+    "situation": "في المقهى · A1"
+  },
+  "sections": {
+    "groups": {
+      "study": "اتعلّم",
+      "train": "اتدرّب",
+      "track": "تابع"
+    },
+    "path": {
+      "title": "مسار الدروس",
+      "body": "درس ورا درس، من A1 لحد C2"
+    },
+    "vocabulary": {
+      "title": "حفظ الكلمات",
+      "body": "بنك كلمات بمراجعة متباعدة",
+      "due": "{count} كلمة للمراجعة"
+    },
+    "grammar": {
+      "title": "القواعد",
+      "body": "القاعدة وأمثلتها والأخطاء الشائعة"
+    },
+    "academic": {
+      "title": "الفصول",
+      "body": "شرح وتمارين وبعدها اختبار"
+    },
+    "teacher": {
+      "title": "مع المعلّم",
+      "body": "جلسات قراءة واستماع وكتابة وحفظ"
+    },
+    "resources": {
+      "title": "المواد",
+      "body": "حوارات ونصوص قصيرة لكل مستوى"
+    },
+    "practiceLab": {
+      "title": "تدريب مكثف",
+      "body": "كتابة واستماع وأسئلة في جلسة واحدة"
+    },
+    "speech": {
+      "title": "النطق",
+      "body": "اتكلم وقارن — تقييم تقريبي من المتصفح"
+    },
+    "listening": {
+      "title": "الاستماع",
+      "body": "مقاطع كاملة وعليها أسئلة"
+    },
+    "writing": {
+      "title": "الكتابة",
+      "body": "اكتب نص قصير وراجع الأخطاء الأساسية"
+    },
+    "tutor": {
+      "title": "مساعدة سريعة",
+      "body": "ردود جاهزة على الأسئلة الشائعة"
+    },
+    "exam": {
+      "title": "محاكاة امتحان",
+      "body": "على نظام DELF/DALF لكل مستوى"
+    },
+    "progress": {
+      "title": "التقدّم",
+      "body": "اللي أثبتّه لحد دلوقتي"
+    },
+    "review": {
+      "title": "مراجعة الأهداف",
+      "body": "اتدرّب تاني على اللي خلّصته"
+    },
+    "achievements": {
+      "title": "الإنجازات",
+      "body": "بتتفتح باللي عملته فعلًا"
+    },
+    "realLife": {
+      "title": "الحياة اليومية",
+      "body": "سجّل كل مرة استخدمت فيها الفرنساوي"
+    },
+    "profile": {
+      "title": "مستواي",
+      "body": "مستوى البداية ومهاراتك"
+    },
+    "settings": {
+      "title": "الإعدادات",
+      "body": "المظهر والنسخة الاحتياطية"
+    }
   }
 }

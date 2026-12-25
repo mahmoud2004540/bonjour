@@ -25,7 +25,7 @@ export default function AcademyPage() {
   const modules = getAllModules();
 
   return (
-    <div className="max-w-content mx-auto px-6 py-16 md:py-20 scene-3d">
+    <div className="max-w-content mx-auto px-6 py-10 md:py-14">
       <p className="text-overline text-accent-700 mb-2">{t("eyebrow")}</p>
       <h1 className="text-title font-serif text-ink-950 mb-3 text-balance">
         {t("title")}
@@ -39,7 +39,7 @@ export default function AcademyPage() {
 
       <div className="grid gap-5 mb-12">
         {modules.map((m) => (
-          <Card key={m.id} className="layer-stack">
+          <Card key={m.id} className="">
             <div className="flex flex-wrap items-center gap-2 mb-2">
               <span className="text-caption px-2 py-0.5 rounded-lg bg-ink-100 text-ink-700">
                 {m.level}

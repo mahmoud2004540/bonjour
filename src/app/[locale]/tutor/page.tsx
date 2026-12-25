@@ -47,7 +47,7 @@ export default function TutorPage() {
   }
 
   return (
-    <div className="max-w-content mx-auto px-6 py-16 md:py-20">
+    <div className="max-w-content mx-auto px-6 py-10 md:py-14">
       <h1 className="text-title font-serif text-ink-950 mb-2">{t("title")}</h1>
       <p className="text-body text-ink-600 mb-4 text-pretty">{t("subtitle")}</p>
 
@@ -79,7 +79,7 @@ export default function TutorPage() {
               key={i}
               className={`text-body-sm rounded-xl px-3 py-2 ${
                 msg.role === "user"
-                  ? "bg-ink-950 text-surface ms-8"
+                  ? "bg-brand text-white ms-8"
                   : "bg-ink-50 text-ink-800 me-8"
               }`}
             >

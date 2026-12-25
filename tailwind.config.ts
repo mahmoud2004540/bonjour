@@ -37,6 +37,12 @@ const config: Config = {
           900: "rgb(var(--accent-900) / <alpha-value>)",
           950: "rgb(var(--accent-950) / <alpha-value>)",
         },
+        brand: {
+          DEFAULT: "rgb(var(--brand) / <alpha-value>)",
+          strong: "rgb(var(--brand-strong) / <alpha-value>)",
+          soft: "rgb(var(--brand-soft) / <alpha-value>)",
+          text: "rgb(var(--brand-text) / <alpha-value>)",
+        },
         surface: {
           DEFAULT: "rgb(var(--surface) / <alpha-value>)",
           elevated: "rgb(var(--surface-elevated) / <alpha-value>)",
@@ -69,7 +75,7 @@ const config: Config = {
         ],
         serif: [
           "var(--font-serif)",
-          "var(--font-arabic-serif)",
+          "var(--font-arabic-sans)",
           "Georgia",
           "serif",
         ],
@@ -89,8 +95,8 @@ const config: Config = {
           { lineHeight: "1.2", letterSpacing: "-0.02em", fontWeight: "500" },
         ],
         title: [
-          "1.625rem",
-          { lineHeight: "1.3", letterSpacing: "-0.015em", fontWeight: "500" },
+          "1.875rem",
+          { lineHeight: "1.3", letterSpacing: "-0.015em", fontWeight: "600" },
         ],
         "title-sm": [
           "1.25rem",
@@ -118,7 +124,7 @@ const config: Config = {
         card: "0 2px 8px -2px rgb(var(--shadow) / 0.05), 0 1px 3px rgb(var(--shadow) / 0.03)",
         elevated:
           "0 8px 30px -8px rgb(var(--shadow) / 0.08), 0 2px 8px -2px rgb(var(--shadow) / 0.04)",
-        focus: "0 0 0 3px rgba(224, 106, 84, 0.28)",
+        focus: "0 0 0 3px rgba(237, 41, 57, 0.28)",
         "focus-ink": "0 0 0 3px rgb(var(--shadow) / 0.12)",
       },
       spacing: {

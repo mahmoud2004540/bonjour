@@ -166,7 +166,7 @@ function LegacyLessonPage({
 
   return (
     <div className="min-h-[100dvh] flex flex-col max-w-lg mx-auto">
-      <header className="sticky top-0 z-20 bg-surface/95 backdrop-blur border-b border-ink-100 px-4 py-3">
+      <header className="sticky top-[4.25rem] z-20 bg-surface/95 backdrop-blur border-b border-ink-100 px-4 py-3">
         <div className="flex items-center gap-3">
           <Link href="/path" className="text-ink-400 hover:text-ink-700 text-xl leading-none px-1" aria-label={t("exit")}>
             ×
@@ -400,7 +400,7 @@ function LegacyLessonPage({
           const passed = quizScore / unit.quiz.length >= unit.passRatio;
           const nextUnit = passed ? getUnitAfter(unit.id) : null;
           return (
-          <div className="text-center pt-8 scene-3d">
+          <div className="text-center pt-8">
             <div className="text-5xl mb-4">{passed ? "🎉" : "💪"}</div>
             <h2 className="text-title-sm font-serif text-ink-950 mb-3">
               {passed ? t("passedTitle") : t("failedTitle")}

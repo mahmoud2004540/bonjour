@@ -7,9 +7,9 @@ export function Footer() {
   const t = useTranslations("footer");
 
   return (
-    <footer className="border-t border-ink-100 mt-auto">
+    <footer className="mt-auto border-t border-ink-100 bg-surface">
       <div className="max-w-wide mx-auto px-6 py-10 flex flex-col sm:flex-row gap-6 sm:items-center sm:justify-between">
-        <p className="font-serif text-ink-800">Bonjour</p>
+        <p className="font-serif text-title-sm text-ink-900" lang="fr">Bonjour</p>
         <nav className="flex flex-wrap gap-4 text-body-sm text-ink-500" aria-label="Footer">
           <Link href="/about" className="hover:text-ink-900 transition-colors">
             {t("about")}
@@ -22,9 +22,6 @@ export function Footer() {
           </Link>
           <Link href="/privacy" className="hover:text-ink-900 transition-colors">
             {t("privacy")}
-          </Link>
-          <Link href="/onboarding" className="hover:text-ink-900 transition-colors">
-            {t("start")}
           </Link>
         </nav>
         <p className="text-caption text-ink-400">{t("tagline")}</p>

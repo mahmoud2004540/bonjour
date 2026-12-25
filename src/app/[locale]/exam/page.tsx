@@ -38,7 +38,7 @@ export default function ExamHubPage() {
   const levels = getAllExamBlueprints();
 
   return (
-    <div className="max-w-content mx-auto px-6 py-16 scene-3d">
+    <div className="max-w-content mx-auto px-6 py-16">
       <p className="text-overline text-accent-700 mb-2">{t("eyebrow")}</p>
       <h1 className="text-title font-serif text-ink-950 mb-3">{t("title")}</h1>
       <p className="text-body text-ink-600 mb-4 text-pretty max-w-2xl">{t("subtitle")}</p>
@@ -64,7 +64,7 @@ export default function ExamHubPage() {
                 );
 
           return (
-            <Card key={bp.level} className="layer-stack">
+            <Card key={bp.level} className="">
               <div className="flex items-start justify-between gap-3 mb-3">
                 <div>
                   <p className="text-overline text-accent-700">{bp.officialName}</p>

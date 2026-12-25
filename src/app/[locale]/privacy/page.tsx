@@ -10,7 +10,7 @@ export default function PrivacyPage() {
   const { configured } = useAuth();
 
   return (
-    <div className="max-w-content mx-auto px-6 py-16 md:py-20">
+    <div className="max-w-content mx-auto px-6 py-10 md:py-14">
       <h1 className="text-title font-serif text-ink-950 mb-4">{t("title")}</h1>
       <div className="space-y-6 text-body text-ink-600 text-pretty">
         <p>{t("p1")}</p>

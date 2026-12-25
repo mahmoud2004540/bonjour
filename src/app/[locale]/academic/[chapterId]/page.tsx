@@ -114,7 +114,7 @@ export default function AcademicChapterPage({
   const phaseIdx = phases.indexOf(phase === "done" ? "quiz" : phase);
 
   return (
-    <div className="max-w-content mx-auto px-6 py-16 md:py-20 scene-3d">
+    <div className="max-w-content mx-auto px-6 py-10 md:py-14">
       <p className="text-caption text-ink-400 mb-1">
         {chapter.level} · {t("academicLabel")}
       </p>

@@ -1,9 +1,11 @@
+import type { Metadata } from "next";
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
 import { isRtl, isValidLocale } from "@/i18n/config";
 import { Header } from "@/components/layout/Header";
+import { TabBar } from "@/components/layout/TabBar";
 import { Footer } from "@/components/layout/Footer";
 import { AuthProvider, RouteGuard } from "@/components/auth/AuthGate";
 
@@ -14,6 +16,20 @@ type Props = {
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { locale } = await params;
+  if (!isValidLocale(locale)) return {};
+  const t = await getTranslations({ locale, namespace: "meta" });
+  const title = t("title");
+  const description = t("description");
+  return {
+    title,
+    description,
+    openGraph: { title, description, siteName: "Bonjour", type: "website", locale },
+    twitter: { card: "summary", title, description },
+  };
 }
 
 export default async function LocaleLayout({ children, params }: Props) {
@@ -33,7 +49,7 @@ export default async function LocaleLayout({ children, params }: Props) {
       <div
         dir={dir}
         lang={locale}
-        className="min-h-screen flex flex-col bg-surface"
+        className="min-h-screen flex flex-col"
       >
         {/* Static export has one root <html>; set the real language and direction on it */}
         <script
@@ -53,6 +69,7 @@ export default async function LocaleLayout({ children, params }: Props) {
             <RouteGuard>{children}</RouteGuard>
           </main>
           <Footer />
+          <TabBar />
         </AuthProvider>
       </div>
     </NextIntlClientProvider>

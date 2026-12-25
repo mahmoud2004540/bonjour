@@ -107,6 +107,20 @@ A complete A2 curriculum in the same format replaces the earlier A2 lessons
 - Without keys the site stays in local mode and the sign-in page says so.
 - Setup: `supabase/README.md`.
 
+## Design and navigation pass (Dec 2026)
+
+- **Brand** — French blue is the main action color, red the accent (`--brand*` / `--accent*`
+  tokens, light and dark). The sign-in screen, which visitors see first, introduces Bonjour.
+- **One section list** — `components/layout/sections.ts` feeds the dashboard and the menu; a
+  browser test checks every section is reachable. Grammar, chapters, writing, quick help,
+  real life, review, progress, achievements and profile had no way in before.
+- **Phones** — tab bar for the main sections, hidden during lessons and exams.
+- **No lost progress** — learners with a profile are never sent back through onboarding.
+- **Honest numbers** — the streak drops to 0 after a missed day; "due" counts only words
+  already seen, not new ones.
+- **Site basics** — icon, home-screen manifest, titles and descriptions per language, translated
+  404, and a start page that follows the browser language.
+
 ## Remaining
 
 - B1–C2 syllabus in the same format (earlier lessons stay in place until then)

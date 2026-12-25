@@ -161,6 +161,14 @@ export function getDueVocab(limit = 40): VocabItem[] {
     .slice(0, limit);
 }
 
+/** Words already seen at least once whose review date has come (new words excluded). */
+export function countDueReviews(): number {
+  const now = Date.now();
+  return ensureSeedVocab().filter(
+    (v) => v.status !== "new" && new Date(v.nextReviewAt).getTime() <= now
+  ).length;
+}
+
 export function getVocabByLevel(level: string): VocabItem[] {
   return ensureSeedVocab().filter((v) => v.level === level);
 }

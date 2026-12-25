@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import {
   createLearner,
+  getStoredProfile,
   updatePreferences,
   startAsBeginner,
 } from "@/application/learner-store";
@@ -51,6 +52,12 @@ export default function OnboardingPage() {
   const [situations, setSituations] = useState<string[]>([]);
   const { session } = useAuth();
 
+  // An existing learner who lands here keeps their progress.
+  useEffect(() => {
+    if (getStoredProfile()?.placementCompleted) router.replace("/dashboard");
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- only on arrival, not after finishing this form
+  }, []);
+
   // Signed-in learners: start from the name and email of their account.
   useEffect(() => {
     if (!session) return;
@@ -92,8 +99,13 @@ export default function OnboardingPage() {
   const totalSteps = 4;
 
   return (
-    <div className="max-w-content mx-auto px-6 py-16 md:py-20">
+    <div className="max-w-xl mx-auto px-4 sm:px-6 py-10 md:py-14">
       <div className="mb-10">
+        <div className="flex gap-1.5 mb-4" aria-hidden="true">
+          {Array.from({ length: totalSteps }, (_, i) => (
+            <span key={i} className={`h-1.5 flex-1 rounded-full ${i <= step ? "bg-brand" : "bg-ink-100"}`} />
+          ))}
+        </div>
         <p className="text-caption text-ink-400 mb-2 tabular-nums">
           {t("step", { current: step + 1, total: totalSteps })}
         </p>
@@ -152,7 +164,7 @@ export default function OnboardingPage() {
                       dailyMinutes === m ? "border-accent-500 bg-accent-50" : "border-ink-200"
                     }`}
                   >
-                    {m} min
+                    {t("minutes", { count: m })}
                   </button>
                 ))}
               </div>

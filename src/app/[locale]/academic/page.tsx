@@ -13,7 +13,7 @@ export default function AcademicIndexPage() {
   const chapters = getAllChapters();
 
   return (
-    <div className="max-w-content mx-auto px-6 py-16 md:py-20 scene-3d">
+    <div className="max-w-content mx-auto px-6 py-10 md:py-14">
       <p className="text-overline text-accent-700 mb-2">{t("eyebrow")}</p>
       <h1 className="text-title font-serif text-ink-950 mb-3">{t("title")}</h1>
       <p className="text-body text-ink-600 mb-2 text-pretty max-w-2xl">{t("subtitle")}</p>
@@ -22,7 +22,7 @@ export default function AcademicIndexPage() {
       <ul className="space-y-4 mb-12">
         {chapters.map((ch) => (
           <li key={ch.id}>
-            <Card className="layer-stack">
+            <Card className="">
               <p className="text-caption text-ink-400 mb-1">{ch.level}</p>
               <h2 className="text-title-sm font-serif text-ink-950 mb-2">
                 {ch.title[locale]}

@@ -56,6 +56,11 @@
     --warning-700: 145 75 10;
     /* Brand blue (France) for gradients / marks */
     --france-blue: 0 35 149;
+    --brand: 0 35 149;
+    --brand-strong: 0 26 112;
+    --brand-soft: 232 238 255;
+    --brand-text: 0 35 149;
+    --accent-edge: 150 18 32;
   }
 
   @media (prefers-color-scheme: dark) {
@@ -107,6 +112,11 @@
       --warning-100: 50 38 18;
       --warning-600: 180 100 10;
       --warning-700: 245 185 90;
+    --brand: 58 92 214;
+    --brand-strong: 40 66 164;
+    --brand-soft: 22 32 66;
+    --brand-text: 158 181 255;
+    --accent-edge: 120 14 26;
     }
   }
 
@@ -172,6 +182,11 @@
     --warning-100: 50 38 18;
     --warning-600: 180 100 10;
     --warning-700: 245 185 90;
+    --brand: 58 92 214;
+    --brand-strong: 40 66 164;
+    --brand-soft: 22 32 66;
+    --brand-text: 158 181 255;
+    --accent-edge: 120 14 26;
   }
 
   html {
@@ -205,11 +220,26 @@
     letter-spacing: 0;
   }
 
+  /* Arabic headings: bold sans. Naskh at UI sizes reads thin, and letter
+     spacing breaks the joins between Arabic letters. */
   [dir="rtl"] .font-serif,
   [dir="rtl"] h1,
   [dir="rtl"] h2,
   [dir="rtl"] h3 {
-    font-family: var(--font-arabic-serif), var(--font-serif), serif;
+    font-family: var(--font-arabic-sans), var(--font-serif), sans-serif;
+    font-weight: 700;
+    letter-spacing: 0;
+  }
+
+  [dir="rtl"] .text-overline,
+  [dir="rtl"] .tracking-tight {
+    letter-spacing: 0;
+  }
+
+  /* French words keep the French display face inside Arabic pages */
+  [dir="rtl"] [lang="fr"].font-serif {
+    font-family: var(--font-serif), Georgia, serif;
+    font-weight: 600;
   }
 
   [dir="ltr"] .font-serif {
@@ -235,7 +265,7 @@
       transition-duration: 0.01ms !important;
       scroll-behavior: auto !important;
     }
-    .card-3d:hover,
+    .card-link:hover,
     .hero-3d:hover,
     .step-3d:hover,
     .node-3d:hover,
@@ -254,7 +284,7 @@
 
   .btn-primary {
     @apply inline-flex items-center justify-center h-11 px-6 rounded-xl
-           bg-ink-950 text-surface font-medium text-body
+           bg-brand text-white font-medium text-body
            transition-[transform,box-shadow,filter] duration-150 ease-out
            focus-visible:ring-2 focus-visible:ring-accent-500 focus-visible:ring-offset-2
            disabled:opacity-50 disabled:pointer-events-none;
@@ -276,12 +306,12 @@
 
   .btn-accent {
     @apply inline-flex items-center justify-center h-11 px-6 rounded-xl
-           bg-accent-600 text-white font-medium text-body
+           bg-accent-600 text-white font-bold text-body
            transition-[transform,box-shadow,filter] duration-150 ease-out
            focus-visible:ring-2 focus-visible:ring-accent-500 focus-visible:ring-offset-2
            disabled:opacity-50 disabled:pointer-events-none;
     box-shadow:
-      0 4px 0 #b81e2a,
+      0 4px 0 rgb(var(--accent-edge)),
       0 12px 28px rgba(237, 41, 57, 0.4),
       inset 0 1px 0 rgb(var(--highlight) / 0.28);
   }
@@ -289,14 +319,14 @@
     transform: translateY(-1px);
     filter: brightness(1.05);
     box-shadow:
-      0 7px 0 #9a1822,
+      0 7px 0 rgb(var(--accent-edge)),
       0 20px 40px rgba(237, 41, 57, 0.45),
       inset 0 1px 0 rgb(var(--highlight) / 0.35);
   }
   .btn-accent:active {
     transform: translateY(1px);
     box-shadow:
-      0 1px 0 #b81e2a,
+      0 1px 0 rgb(var(--accent-edge)),
       0 4px 12px rgba(237, 41, 57, 0.3);
   }
 
@@ -331,31 +361,46 @@
   }
 
   .card {
-    @apply bg-surface-elevated border border-ink-100/90 rounded-2xl p-6 relative;
-    transform-style: preserve-3d;
+    @apply bg-surface-elevated border border-ink-100 rounded-2xl p-6 relative;
     box-shadow:
-      0 1px 0 rgb(var(--highlight) / 0.95) inset,
-      0 -2px 0 rgb(var(--shadow) / 0.03) inset,
-      0 4px 8px rgb(var(--shadow) / 0.04),
-      0 16px 32px rgb(var(--shadow) / 0.08),
-      0 40px 72px rgb(var(--shadow) / 0.06);
+      0 1px 2px rgb(var(--shadow) / 0.04),
+      0 8px 24px -12px rgb(var(--shadow) / 0.12);
+  }
+
+  /* Only for cards that are links */
+  .card-link {
     transition:
       transform 0.18s ease-out,
-      box-shadow 0.18s ease-out;
+      box-shadow 0.18s ease-out,
+      border-color 0.18s ease-out;
   }
 
-  .card-3d {
-    transform-style: preserve-3d;
-  }
-
-  .card-3d:hover {
+  .card-link:hover {
     transform: translateY(-2px);
+    border-color: rgb(var(--brand-text) / 0.45);
     box-shadow:
-      0 1px 0 rgb(var(--highlight)) inset,
-      0 8px 16px rgb(var(--shadow) / 0.07),
-      0 28px 56px rgb(var(--shadow) / 0.12),
-      0 48px 96px rgba(237, 41, 57, 0.1),
-      0 72px 120px rgb(var(--shadow) / 0.08);
+      0 2px 4px rgb(var(--shadow) / 0.05),
+      0 16px 32px -14px rgb(var(--shadow) / 0.22);
+  }
+
+  /* Brand panel: bleu, with a thin tricolore edge */
+  .brand-panel {
+    position: relative;
+    overflow: hidden;
+    color: #fff;
+    background:
+      radial-gradient(circle at 88% 10%, rgb(255 255 255 / 0.16), transparent 42%),
+      linear-gradient(150deg, rgb(8 48 178) 0%, rgb(0 35 149) 45%, rgb(8 18 66) 100%);
+  }
+
+  .tricolore {
+    height: 4px;
+    background: linear-gradient(
+      90deg,
+      rgb(var(--brand)) 0 33.33%,
+      #fff 33.33% 66.66%,
+      rgb(var(--accent-500)) 66.66% 100%
+    );
   }
 
   .scene-3d {
@@ -441,31 +486,6 @@
     animation: bonjour-pop 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 
-  .layer-stack {
-    position: relative;
-  }
-
-  .layer-stack::before {
-    content: "";
-    position: absolute;
-    inset: 12px -10px -14px 10px;
-    border-radius: 1.25rem;
-    background: linear-gradient(160deg, rgba(0, 35, 149, 0.1), rgba(237, 41, 57, 0.1));
-    z-index: -1;
-    transform: translateZ(-32px);
-  }
-
-  .layer-stack::after {
-    content: "";
-    position: absolute;
-    inset: 5px -4px -5px 4px;
-    border-radius: 1.2rem;
-    background: rgb(var(--highlight) / 0.45);
-    border: 1px solid rgb(var(--shadow) / 0.05);
-    z-index: -1;
-    transform: translateZ(-16px);
-  }
-
   .step-3d {
     transform-style: preserve-3d;
     transition: transform 0.18s ease-out, box-shadow 0.18s ease-out;
@@ -503,7 +523,7 @@
   .node-3d-current {
     box-shadow:
       0 0 0 6px rgba(237, 41, 57, 0.18),
-      0 8px 0 #b81e2a,
+      0 8px 0 rgb(var(--accent-edge)),
       0 16px 32px rgba(237, 41, 57, 0.35),
       0 28px 56px rgb(var(--shadow) / 0.12);
   }

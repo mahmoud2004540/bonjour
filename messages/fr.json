@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "Bonjour — Apprendre le français",
-    "description": "Chaque thème : leçon complète, exercices et quiz."
+    "title": "Bonjour — Apprendre le français, de A1 à C2",
+    "description": "Leçons de français progressives de A1 à C2 : grammaire, vocabulaire, écoute, prononciation et examens blancs DELF/DALF."
   },
   "nav": {
     "home": "Accueil",
@@ -19,7 +19,9 @@
     "learnSections": "Apprendre",
     "interfaceLanguage": "Langue de l'interface",
     "signOut": "Se déconnecter",
-    "signedInAs": "Connecté : {email}"
+    "signedInAs": "Connecté : {email}",
+    "more": "Toutes les rubriques",
+    "tabs": "Rubriques principales"
   },
   "footer": {
     "about": "À propos",
@@ -41,11 +43,11 @@
   },
   "settings": {
     "title": "Paramètres",
-    "subtitle": "Données de l'appareil.",
-    "localTitle": "Local",
+    "subtitle": "Apparence, sauvegarde et données.",
+    "localTitle": "Données sur cet appareil",
     "localBody": "Profil et progrès dans le navigateur.",
     "clear": "Effacer",
-    "confirm": "Supprimer les données ?",
+    "confirm": "Supprimer toute la progression sur cet appareil ? Action irréversible.",
     "cleared": "Effacé.",
     "dashboard": "Tableau de bord",
     "home": "Accueil",
@@ -114,11 +116,11 @@
     "backup": "Sauvegarder la progression"
   },
   "tutor": {
-    "title": "Tuteur",
-    "subtitle": "Aide locale.",
-    "welcome": "Posez une question…",
+    "title": "Aide rapide",
+    "subtitle": "Des réponses prêtes sur les présentations, le café, la politesse et les articles. Ce n’est pas une IA.",
+    "welcome": "Demandez un thème, par exemple « café » ou « article ».",
     "cloudOn": "Cloud actif.",
-    "cloudOff": "Local seulement.",
+    "cloudOff": "Fonctionne sur votre appareil, sans IA.",
     "mode_learn": "Apprendre",
     "mode_conversation": "Conversation",
     "mode_correction": "Correction",
@@ -128,18 +130,18 @@
   },
   "grammar": {
     "title": "Grammaire",
-    "subtitle": "A1–A2.",
+    "subtitle": "Chaque règle avec des exemples et l’erreur à éviter.",
     "mistakes": "Erreur fréquente",
     "back": "Retour"
   },
   "writing": {
     "title": "Écriture",
-    "subtitle": "En français.",
+    "subtitle": "Écrivez quelques phrases en français.",
     "prompt": "Présentez-vous.",
     "placeholder": "Écrivez…",
     "check": "Retour",
     "feedback": "Retour",
-    "limitNote": "Local.",
+    "limitNote": "Cette vérification repère seulement quelques erreurs fréquentes. Elle ne remplace pas un professeur.",
     "back": "Retour"
   },
   "achievements": {
@@ -207,7 +209,7 @@
     "previewSituation": "Se présenter",
     "previewLine1": "Bonjour !",
     "previewLine2": "Je m'appelle Sara.",
-    "previewLine3": "Comment vous appellez-vous ?",
+    "previewLine3": "Comment vous appelez-vous ?",
     "previewCanDo": "Je peux me présenter",
     "previewHonest": "Puis un quiz",
     "heroPhrase": "« Je m'appelle… »",
@@ -241,7 +243,10 @@
     "retry": "Réessayer",
     "continue": "Continuer",
     "back": "Retour",
-    "skipToContent": "Aller au contenu"
+    "skipToContent": "Aller au contenu",
+    "notFoundTitle": "Page introuvable",
+    "notFoundBody": "Ce lien ne mène nulle part. Revenons à vos leçons.",
+    "notFoundCta": "Retour à Bonjour"
   },
   "onboarding": {
     "step": "{current} / {total}",
@@ -274,7 +279,8 @@
         "description": "Quelles situations réelles comptent le plus pour vous ?"
       }
     },
-    "defaultName": "Apprenant"
+    "defaultName": "Apprenant",
+    "minutes": "{count} min"
   },
   "placement": {
     "title": "Placement",
@@ -310,7 +316,7 @@
   },
   "dashboard": {
     "greeting": "Bonjour, {name}",
-    "title": "Prochaine étape",
+    "title": "Prêt pour la prochaine leçon ?",
     "learningFrench": "Français",
     "todayLesson": "Leçon du jour",
     "lessonFlowHint": "Leçon complète → mots → exercices → révision → quiz",
@@ -363,49 +369,14 @@
     "statStudyDays": "Jours d'étude d'affilée",
     "statUnits": "Leçons",
     "statReady": "Programme terminé",
-    "hub": {
-      "path": {
-        "title": "Parcours des leçons",
-        "body": "Leçon après leçon — de A1 à C2",
-        "cta": "Ouvrir le parcours"
-      },
-      "practiceLab": {
-        "title": "Labo de pratique",
-        "body": "Exercices d’écriture, d’écoute et quiz",
-        "cta": "Commencer"
-      },
-      "vocabulary": {
-        "due": "{count} à réviser",
-        "title": "Vocabulaire",
-        "body": "Grande banque de mots par niveau",
-        "cta": "Réviser les mots"
-      },
-      "speech": {
-        "title": "Prononciation",
-        "body": "Parlez et comparez — estimation du navigateur",
-        "cta": "S’entraîner"
-      },
-      "listening": {
-        "title": "Écoute",
-        "body": "Textes complets de A1 à C2",
-        "cta": "Écouter"
-      },
-      "exam": {
-        "title": "Examen blanc",
-        "body": "Préparation DELF/DALF — diplôme délivré par un centre",
-        "cta": "Se préparer"
-      },
-      "settings": {
-        "title": "Réglages et sauvegarde",
-        "body": "Exportez votre progression pour ne pas la perdre",
-        "cta": "Ouvrir les réglages"
-      }
-    },
     "preparing": "Préparation de votre tableau de bord… Première visite : inscription rapide.",
     "sections": "Rubriques d’apprentissage",
-    "footerStats": "Programme A1 terminé : {pct} % · Mots à réviser : {due}",
     "resetConfirm": "Supprimer toute la progression sur cet appareil ? Action irréversible.",
-    "intro": "Parcours → pratique → mots → prononciation → examen. Sauvegardez votre progression dans les réglages."
+    "dailyTarget": "Objectif du jour : {minutes} min",
+    "studiedToday": "Étudié aujourd’hui",
+    "notStudiedToday": "Pas encore étudié aujourd’hui",
+    "allUnitsDoneBody": "Vous avez terminé toutes les leçons. Entretenez votre français avec un examen blanc.",
+    "lessonsDone": "{done} leçons sur {total}"
   },
   "learn": {
     "notFound": "Objectif introuvable",
@@ -448,7 +419,11 @@
     "correct": "Oui",
     "tryAgain": "Réessayer",
     "empty": "Pas encore de supports pour ce niveau.",
-    "back": "Retour"
+    "back": "Retour",
+    "kind_dialogue": "Dialogue",
+    "kind_text": "Texte",
+    "kind_vocabulary": "Vocabulaire",
+    "kind_exercise": "Exercice"
   },
   "realLife": {
     "title": "Vraie vie",
@@ -542,7 +517,7 @@
   "exam": {
     "eyebrow": "Préparation à l'examen officiel",
     "title": "Du site au diplôme officiel",
-    "subtitle": "Entraînez-vous au format DELF / DALF ici. Le diplôme officiel est délivré par une école ou un centre agréé.",
+    "subtitle": "Entraînez-vous au format DELF/DALF ici. Le diplôme officiel est délivré par une école ou un centre agréé.",
     "honestTitle": "En toute honnêteté",
     "honestBody": "Bonjour vous prépare (compréhension orale, écrite, production écrite, orale). Le diplôme DELF/DALF est délivré par un centre ou une école officiels — pas par ce site seul. Notre objectif : que vous réussissiez là-bas une fois le parcours terminé ici.",
     "levelCard": "Niveau {level}",
@@ -754,5 +729,93 @@
     "testFailed": "Pas encore : il faut {needed}. Les erreurs sont signalées ; révisez l’unité et recommencez.",
     "nextUnit": "Unité suivante",
     "retryTest": "Refaire le test"
+  },
+  "brand": {
+    "tagline": "Du français vraiment utile",
+    "lead": "Un parcours clair, du premier bonjour à l’examen DELF/DALF.",
+    "p1": "Des leçons progressives, de A1 à C2",
+    "p2": "Mots, écoute, écriture et prononciation",
+    "p3": "Des examens blancs au format DELF/DALF",
+    "situation": "Au café · A1"
+  },
+  "sections": {
+    "groups": {
+      "study": "Étudier",
+      "train": "S’entraîner",
+      "track": "Suivre"
+    },
+    "path": {
+      "title": "Parcours",
+      "body": "Leçon après leçon, de A1 à C2"
+    },
+    "vocabulary": {
+      "title": "Vocabulaire",
+      "body": "Banque de mots et révision espacée",
+      "due": "{count} mots à réviser"
+    },
+    "grammar": {
+      "title": "Grammaire",
+      "body": "Règles, exemples, erreurs fréquentes"
+    },
+    "academic": {
+      "title": "Chapitres",
+      "body": "Explication, exercices, puis quiz"
+    },
+    "teacher": {
+      "title": "Séances guidées",
+      "body": "Lecture, écoute, écriture, mots"
+    },
+    "resources": {
+      "title": "Supports",
+      "body": "Dialogues et textes courts par niveau"
+    },
+    "practiceLab": {
+      "title": "Labo de pratique",
+      "body": "Écriture, écoute et quiz mélangés"
+    },
+    "speech": {
+      "title": "Prononciation",
+      "body": "Parlez et comparez — estimation du navigateur"
+    },
+    "listening": {
+      "title": "Écoute",
+      "body": "Textes complets avec questions"
+    },
+    "writing": {
+      "title": "Écriture",
+      "body": "Écrivez un court texte, vérifications simples"
+    },
+    "tutor": {
+      "title": "Aide rapide",
+      "body": "Réponses prêtes aux questions courantes"
+    },
+    "exam": {
+      "title": "Examen blanc",
+      "body": "Format DELF/DALF, niveau par niveau"
+    },
+    "progress": {
+      "title": "Progrès",
+      "body": "Ce que vous avez déjà démontré"
+    },
+    "review": {
+      "title": "Révision",
+      "body": "Repratiquez les objectifs atteints"
+    },
+    "achievements": {
+      "title": "Réussites",
+      "body": "Débloquées par ce que vous avez fait"
+    },
+    "realLife": {
+      "title": "Vraie vie",
+      "body": "Notez quand vous avez parlé français"
+    },
+    "profile": {
+      "title": "Mon niveau",
+      "body": "Votre niveau de départ et vos compétences"
+    },
+    "settings": {
+      "title": "Réglages",
+      "body": "Apparence et sauvegarde"
+    }
   }
 }

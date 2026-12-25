@@ -68,7 +68,7 @@ export function LandingContent() {
         </span>
       </div>
 
-      <section className="relative px-6 pt-20 pb-20 md:pt-28 md:pb-28 max-w-wide mx-auto scene-3d">
+      <section className="relative px-6 pt-20 pb-20 md:pt-28 md:pb-28 max-w-wide mx-auto">
         <div className="grid lg:grid-cols-[1.15fr_0.85fr] gap-14 lg:gap-16 items-center">
           <div>
             <div className="inline-flex items-center gap-2 mb-6 rounded-full border border-accent-200/80 bg-surface-elevated/90 px-3 py-1 shadow-sm">
@@ -156,7 +156,7 @@ export function LandingContent() {
       </section>
 
       <section className="px-6 py-14 md:py-16 band-inverse text-surface panel-3d relative z-10">
-        <div className="max-w-wide mx-auto grid sm:grid-cols-3 gap-10 scene-3d">
+        <div className="max-w-wide mx-auto grid sm:grid-cols-3 gap-10">
           {["feel1", "feel2", "feel3"].map((key, i) => (
             <div
               key={key}
@@ -175,7 +175,7 @@ export function LandingContent() {
         </div>
       </section>
 
-      <section className="px-6 py-20 md:py-24 scene-3d">
+      <section className="px-6 py-20 md:py-24">
         <div className="max-w-wide mx-auto grid md:grid-cols-2 gap-12 items-start">
           <div>
             <h2 className="text-title font-serif text-ink-950 mb-4">
@@ -193,7 +193,7 @@ export function LandingContent() {
               ))}
             </ul>
           </div>
-          <div className="card card-3d layer-stack rounded-3xl p-8 md:p-10">
+          <div className="card card-3d rounded-3xl p-8 md:p-10">
             <p className="text-overline text-ink-400 mb-4">{t("notLike")}</p>
             <p className="font-serif text-title-sm text-ink-900 mb-3 text-pretty">
               {t("notLikeBody")}
@@ -205,7 +205,7 @@ export function LandingContent() {
 
       <section
         id="how-it-works"
-        className="px-6 py-20 md:py-24 bg-accent-50/60 border-y border-accent-100/60 scene-3d"
+        className="px-6 py-20 md:py-24 bg-accent-50/60 border-y border-accent-100/60"
       >
         <div className="max-w-wide mx-auto">
           <h2 className="text-title font-serif text-ink-950 mb-3">{t("howTitle")}</h2>

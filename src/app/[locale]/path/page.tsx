@@ -18,6 +18,8 @@ import { getStoredProfile } from "@/application/learner-store";
 import type { LearnerProfile } from "@/domain/types";
 import type { Locale } from "@/i18n/config";
 import { cn } from "@/lib/utils";
+import { Icon } from "@/components/ui/Icon";
+import { getCurrentStreak } from "@/application/motivation-store";
 
 const READY_LABEL: Record<
   string,
@@ -76,7 +78,7 @@ export default function PathPage() {
   const labels = READY_LABEL[locale] ?? READY_LABEL.en;
 
   return (
-    <div className="max-w-2xl mx-auto px-4 sm:px-6 py-10 md:py-14">
+    <div className="max-w-3xl mx-auto px-4 sm:px-6 py-8 md:py-12">
       {/* Header — course catalogue style */}
       <header className="mb-10 border-b-2 border-ink-100 pb-8">
         <p className="text-overline text-accent-700 mb-2">{t("eyebrow")}</p>
@@ -91,12 +93,12 @@ export default function PathPage() {
           </span>
           <span className="inline-flex items-center gap-2 rounded-xl border-2 border-ink-200 bg-surface-elevated px-3.5 py-2 text-sm font-bold text-ink-800 shadow-[0_3px_0_rgb(var(--ink-100))]">
             <span className="text-accent-600">{t("studyDays")}</span>{" "}
-            {profile.streakDays ?? 0}
+            {getCurrentStreak(profile)}
           </span>
           {next && (
             <Link
               href={`/lesson/${next.id}`}
-              className="inline-flex items-center rounded-xl bg-accent-600 px-4 py-2 text-sm font-bold text-white shadow-[0_3px_0_#9a3d2c] hover:brightness-95"
+              className="inline-flex items-center rounded-xl bg-accent-600 px-4 py-2 text-sm font-bold text-white shadow-[0_3px_0_rgb(var(--accent-edge))] hover:brightness-95"
             >
               {t("continueHere")}
             </Link>
@@ -126,13 +128,14 @@ export default function PathPage() {
                   ? levelDone
                     ? "border-success-300 shadow-[0_6px_0_rgb(var(--success-100))]"
                     : "border-ink-200 shadow-[0_6px_0_rgb(var(--ink-100))]"
-                  : "border-ink-100 opacity-80"
+                  : "border-ink-100"
               )}
             >
               {/* Chapter header — click to expand */}
               <button
                 type="button"
                 disabled={!unlocked}
+                aria-expanded={unlocked ? isOpen : undefined}
                 onClick={() =>
                   setOpenLevel((cur) => (cur === level ? null : level))
                 }
@@ -147,7 +150,7 @@ export default function PathPage() {
                     levelDone
                       ? "bg-success-600 text-white border-success-500"
                       : unlocked
-                        ? "bg-ink-950 text-surface border-ink-800"
+                        ? "bg-brand text-white border-brand"
                         : "bg-ink-100 text-ink-400 border-ink-200"
                   )}
                 >
@@ -199,7 +202,9 @@ export default function PathPage() {
                     )}
                     aria-hidden
                   >
-                    ▾
+                    <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M6 9l6 6 6-6" />
+                    </svg>
                   </span>
                 )}
               </button>
@@ -219,7 +224,6 @@ export default function PathPage() {
                         <div
                           className={cn(
                             "flex items-center gap-3 px-5 py-3.5",
-                            locked && "opacity-50",
                             isCurrent && "bg-accent-50",
                             done && !isCurrent && "bg-success-50/40"
                           )}
@@ -238,17 +242,20 @@ export default function PathPage() {
                                       : "bg-surface-elevated text-ink-700 border-ink-200"
                             )}
                           >
-                            {done ? "✓" : locked ? "–" : isExam ? "E" : i + 1}
+                            {done ? <Icon name="check" className="h-4 w-4" /> : locked ? <Icon name="lock" className="h-4 w-4" /> : isExam ? <Icon name="exam" className="h-4 w-4" /> : i + 1}
                           </span>
                           <div className="flex-1 min-w-0">
                             <p
                               className={cn(
-                                "text-body-sm font-semibold truncate",
+                                "text-body-sm font-semibold",
                                 locked ? "text-ink-400" : "text-ink-900"
                               )}
                             >
                               {u.title[locale]}
                             </p>
+                            {locale !== "fr" && u.title.fr !== u.title[locale] && (
+                              <p className="text-caption text-ink-400" lang="fr">{u.title.fr}</p>
+                            )}
                             {isExam && (
                               <p className="text-caption text-ink-400">
                                 {t("endOfLevel")}

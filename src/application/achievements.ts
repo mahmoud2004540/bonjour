@@ -1,6 +1,7 @@
 /** Local achievements — never invent unlocked badges without real events */
 
 import { getStoredProfile } from "./learner-store";
+import { getCurrentStreak } from "./motivation-store";
 import { getAllVocab } from "./vocab-store";
 import { getAllUnits, isUnitComplete } from "@/domain/lessons/registry";
 
@@ -14,7 +15,7 @@ export function getAchievements(): Achievement[] {
   const vocab = typeof window !== "undefined" ? getAllVocab() : [];
   const completed = p?.completedGoals.length ?? 0;
   const units = p ? getAllUnits().filter((u) => isUnitComplete(u, p)).length : 0;
-  const streak = p?.streakDays ?? 0;
+  const streak = p ? getCurrentStreak(p) : 0;
   const mastered = vocab.filter((v) => v.status === "mastered").length;
 
   return [

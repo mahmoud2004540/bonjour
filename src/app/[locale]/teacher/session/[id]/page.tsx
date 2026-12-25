@@ -119,7 +119,7 @@ export default function TeacherSessionPage({
 
   return (
     <div className="max-w-lg mx-auto min-h-[100dvh] flex flex-col">
-      <header className="sticky top-0 z-10 bg-surface/95 backdrop-blur border-b border-ink-100 px-4 py-3 flex items-center gap-3">
+      <header className="sticky top-[4.25rem] z-10 bg-surface/95 backdrop-blur border-b border-ink-100 px-4 py-3 flex items-center gap-3">
         <Link href="/teacher" className="text-ink-400 text-xl px-1">
           ×
         </Link>

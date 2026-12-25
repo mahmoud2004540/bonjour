@@ -8,7 +8,7 @@ export default function AboutPage() {
   const t = useTranslations("about");
 
   return (
-    <div className="max-w-content mx-auto px-6 py-16 md:py-20">
+    <div className="max-w-content mx-auto px-6 py-10 md:py-14">
       <h1 className="text-title font-serif text-ink-950 mb-4">{t("title")}</h1>
       <p className="text-body-lg text-ink-600 mb-10 text-pretty">{t("intro")}</p>
 

@@ -74,7 +74,7 @@ export default function SettingsPage() {
   }
 
   return (
-    <div className="max-w-content mx-auto px-6 py-16 md:py-20">
+    <div className="max-w-content mx-auto px-6 py-10 md:py-14">
       <h1 className="text-title font-serif text-ink-950 mb-2">{t("title")}</h1>
       <p className="text-body text-ink-600 mb-8 text-pretty">{t("subtitle")}</p>
 
@@ -92,7 +92,7 @@ export default function SettingsPage() {
               onClick={() => chooseTheme(pref)}
               className={`min-h-11 px-4 rounded-xl border-2 text-body-sm font-semibold transition-colors ${
                 theme === pref
-                  ? "border-ink-950 bg-ink-950 text-surface"
+                  ? "border-brand bg-brand text-white"
                   : "border-ink-200 text-ink-800 hover:border-ink-400"
               }`}
             >

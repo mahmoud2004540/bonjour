@@ -52,7 +52,7 @@ export default function ListeningPage() {
   }
 
   return (
-    <div className="max-w-lg mx-auto px-5 py-12 scene-3d">
+    <div className="max-w-lg mx-auto px-5 py-12">
       <div className="mb-8">
         <Link
           href="/dashboard"
@@ -78,7 +78,7 @@ export default function ListeningPage() {
 
       <div className="space-y-4 mb-8">
         {packs.map((pack) => (
-          <Card key={pack.id} className="layer-stack">
+          <Card key={pack.id} className="">
             <div className="flex items-start justify-between gap-3 mb-2">
               <div>
                 <p className="text-overline text-accent-700">{pack.level}</p>

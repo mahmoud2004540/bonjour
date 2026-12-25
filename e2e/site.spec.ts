@@ -1,5 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import { signedIn } from "./helpers";
+import { ALL_SECTIONS } from "../src/components/layout/sections";
 
 const LOCALES = [
   { code: "en", dir: "ltr" },
@@ -95,7 +96,7 @@ test("theme: choosing dark in Settings persists across pages", async ({ page }) 
   await page.goto("fr/");
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
   const bg = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
-  expect(bg).toBe("rgb(22, 21, 19)");
+  expect(bg).toBe("rgb(10, 14, 24)");
   await page.goto("fr/settings/");
   await page.getByRole("radio", { name: "Comme l’appareil" }).click();
   await expect(page.locator("html")).not.toHaveAttribute("data-theme", /.+/);
@@ -110,4 +111,53 @@ test("ar: dashboard is fully Arabic and right-to-left", async ({ page }) => {
   await expect(page).toHaveURL(/\/ar\/dashboard\/$/);
   await expect(page.getByText("أهداف مُثبتة")).toBeVisible();
   await expectHealthyPage(page, "rtl");
+});
+
+test("every learner section is reachable from the dashboard", async ({ page }) => {
+  await signedIn(page);
+  await page.goto("en/onboarding/");
+  await page.getByLabel("Name").fill("Lina");
+  for (let i = 0; i < 3; i++) await page.getByRole("button", { name: "Continue" }).click();
+  await page.getByRole("button", { name: "Beginner — start" }).click();
+  await expect(page).toHaveURL(/\/dashboard\/$/);
+  for (const { href } of ALL_SECTIONS) {
+    await expect(page.locator(`main a[href="/bonjour/en${href}/"]`).first()).toBeVisible();
+  }
+
+  // An existing learner is never sent back through onboarding.
+  await page.goto("en/achievements/");
+  await expect(page.locator('header a[href*="onboarding"]')).toHaveCount(0);
+  await page.goto("en/onboarding/");
+  await expect(page).toHaveURL(/\/dashboard\/$/);
+  await expect(page.getByText("Hello, Lina")).toBeVisible();
+});
+
+test("phone: the tab bar moves between the main sections", async ({ page, isMobile }) => {
+  test.skip(!isMobile, "tab bar is for phones");
+  await signedIn(page);
+  await page.goto("ar/onboarding/");
+  await page.locator("#onb-name").fill("سارة");
+  for (let i = 0; i < 3; i++) await page.getByRole("button", { name: "متابعة" }).click();
+  await page.getByRole("button", { name: "مبتدئ" }).click();
+  const tabs = page.getByRole("navigation", { name: "الأقسام الرئيسية" });
+  await tabs.getByRole("link", { name: "مسار الدروس" }).click();
+  await expect(page).toHaveURL(/\/ar\/path\/$/);
+  await expect(tabs.getByRole("link", { name: "مسار الدروس" })).toHaveAttribute("aria-current", "page");
+});
+
+test("an unknown address shows a translated 404 page", async ({ page }) => {
+  await page.goto("ar/not-a-page/");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("الصفحة مش موجودة");
+  await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
+});
+
+test.describe("start page language", () => {
+  test.use({ locale: "ar-EG" });
+  test("follows the browser language, then the visitor's choice", async ({ page }) => {
+    await page.goto("");
+    await expect(page).toHaveURL(/\/bonjour\/ar\//);
+    await page.evaluate(() => localStorage.setItem("bonjour_locale", "fr"));
+    await page.goto("");
+    await expect(page).toHaveURL(/\/bonjour\/fr\//);
+  });
 });

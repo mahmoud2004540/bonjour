@@ -106,7 +106,7 @@ export default function ExamLevelPage({
 
   return (
     <div className="max-w-lg mx-auto min-h-[100dvh] flex flex-col">
-      <header className="sticky top-0 z-10 bg-surface/95 backdrop-blur border-b border-ink-100 px-4 py-3 flex items-center gap-3">
+      <header className="sticky top-[4.25rem] z-10 bg-surface/95 backdrop-blur border-b border-ink-100 px-4 py-3 flex items-center gap-3">
         <Link href="/exam" className="text-ink-400 text-xl px-1">
           ×
         </Link>
@@ -116,7 +116,7 @@ export default function ExamLevelPage({
         </div>
       </header>
 
-      <div className="flex-1 px-4 py-6 pb-24 scene-3d">
+      <div className="flex-1 px-4 py-6 pb-24">
         <Card className="mb-6">
           <p className="text-body-sm text-ink-700 mb-2 text-pretty">
             {bp.passNote[locale]}
@@ -158,7 +158,7 @@ export default function ExamLevelPage({
         </ul>
 
         {!done && item && (
-          <Card className="layer-stack">
+          <Card className="">
             <p className="text-caption text-ink-400 mb-2">
               {t("mockProgress", {
                 current: mockIdx + 1,

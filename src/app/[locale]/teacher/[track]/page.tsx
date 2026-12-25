@@ -54,7 +54,7 @@ export default function TeacherTrackPage({
   const list = getSessionsByTrack(track);
 
   return (
-    <div className="max-w-content mx-auto px-6 py-16 scene-3d">
+    <div className="max-w-content mx-auto px-6 py-16">
       <p className="text-overline text-accent-700 mb-2">{t(`track_${track}`)}</p>
       <h1 className="text-title font-serif text-ink-950 mb-8">
         {t(`track_${track}`)}

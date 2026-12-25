@@ -10,23 +10,17 @@ https://mahmoud2004540.github.io/bonjour/en/
 
 ## What works now
 
-- Landing (EN / FR / AR + RTL)
-- Onboarding → Placement → Profile → Dashboard
-- A1 scenarios: **Faire connaissance**, **Au café**
-- Deterministic next-action recommendations
-- Progress page (evidence only)
-- Curriculum registry (extensible)
-- Speech domain types (no fake evaluation)
-- Supabase schema + client stub (inactive until keys)
-- Local persistence (device only)
+- Interface in English, French and Arabic (RTL), light and dark
+- Placement → profile → dashboard → sequential path, A1 to C2 (full syllabus for A1 and A2)
+- Vocabulary with spaced review, grammar, listening, writing, pronunciation, DELF/DALF mock exams
+- Accounts and progress sync when Supabase keys are set (`supabase/README.md`); otherwise
+  progress stays on the device, with backup in Settings
 
 ## What is not claimed as working
 
-- Server authentication (needs Supabase keys)
-- Speech recording / automatic pronunciation scoring
-- AI features
-- Payments
-- Human review workflow UI
+- Certified pronunciation scoring (browser estimate only)
+- AI tutoring (quick help uses ready-made answers), payments, human review
+- Recorded audio (browser speech synthesis is used)
 
 ## Stack
 
@@ -38,13 +32,11 @@ Next.js 15 · TypeScript · Tailwind · next-intl · Static export (GitHub Pages
 2. `messages/{locale}.json`
 3. RTL list if needed
 
-## Supabase (next)
+## Checks
 
-1. Create project
-2. Run `src/infrastructure/supabase/schema.sql`
-3. Set env vars from `.env.example`
-4. Wire `@supabase/supabase-js` in `client.ts`
+```bash
+npm run check                      # types, lint, unit tests, content checks
+npm run build && npm run test:e2e  # browser tests
+```
 
-## Blueprint phases remaining
-
-Auth · fuller placement · more A1 · speech assets · human review · AI where valuable · production hardening
+Status and remaining work: `BLUEPRINT_STATUS.md`.

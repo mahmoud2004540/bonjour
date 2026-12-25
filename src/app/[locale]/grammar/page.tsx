@@ -12,7 +12,7 @@ export default function GrammarPage() {
   const locale = useLocale() as Locale;
 
   return (
-    <div className="max-w-content mx-auto px-6 py-16 md:py-20">
+    <div className="max-w-content mx-auto px-6 py-10 md:py-14">
       <h1 className="text-title font-serif text-ink-950 mb-2">{t("title")}</h1>
       <p className="text-body text-ink-600 mb-8 text-pretty">{t("subtitle")}</p>
 
@@ -30,7 +30,7 @@ export default function GrammarPage() {
               <ul className="space-y-2 mb-4">
                 {topic.examples.map((ex, i) => (
                   <li key={i} className="text-body-sm text-ink-800">
-                    <span className="font-medium">{ex.fr}</span>
+                    <span lang="fr" className="font-medium">{ex.fr}</span>
                     <span className="text-ink-500"> — {ex.gloss[locale]}</span>
                   </li>
                 ))}

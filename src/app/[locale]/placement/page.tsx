@@ -65,7 +65,7 @@ export default function PlacementPage() {
       : answers[question.id] !== undefined;
 
   return (
-    <div className="max-w-content mx-auto px-6 py-16 md:py-20">
+    <div className="max-w-content mx-auto px-6 py-10 md:py-14">
       <div className="mb-10">
         <div className="flex items-center justify-between mb-5">
           <p className="text-caption text-ink-400 tabular-nums">

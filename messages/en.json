@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "Bonjour — French Academy",
-    "description": "On-site path: lessons, grammar, phonetics, writing — A1 to C2."
+    "title": "Bonjour — Learn French, A1 to C2",
+    "description": "Step-by-step French lessons from A1 to C2 with grammar, vocabulary, listening, pronunciation and DELF/DALF mock exams."
   },
   "nav": {
     "home": "Home",
@@ -19,7 +19,9 @@
     "learnSections": "Learn",
     "interfaceLanguage": "Interface language",
     "signOut": "Sign out",
-    "signedInAs": "Signed in as {email}"
+    "signedInAs": "Signed in as {email}",
+    "more": "All sections",
+    "tabs": "Main sections"
   },
   "footer": {
     "about": "About",
@@ -41,11 +43,11 @@
   },
   "settings": {
     "title": "Settings",
-    "subtitle": "Device data.",
-    "localTitle": "Local",
-    "localBody": "In browser.",
+    "subtitle": "Appearance, backup and data.",
+    "localTitle": "Data on this device",
+    "localBody": "Your profile and progress are stored in this browser.",
     "clear": "Clear",
-    "confirm": "Delete?",
+    "confirm": "Delete all progress on this device? This cannot be undone.",
     "cleared": "Cleared.",
     "dashboard": "Dashboard",
     "home": "Home",
@@ -114,11 +116,11 @@
     "backup": "Backup progress"
   },
   "tutor": {
-    "title": "Tutor",
-    "subtitle": "Local help.",
-    "welcome": "Ask…",
+    "title": "Quick help",
+    "subtitle": "Ready-made answers about introductions, the café, politeness and articles. This is not an AI chat.",
+    "welcome": "Ask about a topic, e.g. “café” or “article”.",
     "cloudOn": "Cloud on.",
-    "cloudOff": "Local only.",
+    "cloudOff": "Works on your device, without AI.",
     "mode_learn": "Learn",
     "mode_conversation": "Chat",
     "mode_correction": "Correct",
@@ -128,18 +130,18 @@
   },
   "grammar": {
     "title": "Grammar",
-    "subtitle": "A1–C1 reference on site.",
+    "subtitle": "Every rule with examples and the mistake to avoid.",
     "mistakes": "Common mistake",
     "back": "Back"
   },
   "writing": {
     "title": "Writing",
-    "subtitle": "In French.",
+    "subtitle": "Write a few sentences in French.",
     "prompt": "Introduce yourself.",
     "placeholder": "Write…",
     "check": "Feedback",
     "feedback": "Feedback",
-    "limitNote": "Local.",
+    "limitNote": "This check only spots a few common mistakes. It does not replace a teacher.",
     "back": "Back"
   },
   "achievements": {
@@ -216,7 +218,7 @@
     "previewSituation": "Introducing yourself",
     "previewLine1": "Bonjour !",
     "previewLine2": "Je m'appelle Sara.",
-    "previewLine3": "Comment vous appellez-vous ?",
+    "previewLine3": "Comment vous appelez-vous ?",
     "previewCanDo": "I can introduce myself",
     "previewHonest": "Then a quiz",
     "heroPhrase": "« Je m'appelle… »",
@@ -250,7 +252,10 @@
     "retry": "Retry",
     "continue": "Continue",
     "back": "Back",
-    "skipToContent": "Skip to content"
+    "skipToContent": "Skip to content",
+    "notFoundTitle": "Page not found",
+    "notFoundBody": "This link does not lead anywhere. Let’s get you back to your lessons.",
+    "notFoundCta": "Back to Bonjour"
   },
   "onboarding": {
     "step": "{current} / {total}",
@@ -283,7 +288,8 @@
         "description": "Which real-life situations matter most to you?"
       }
     },
-    "defaultName": "Learner"
+    "defaultName": "Learner",
+    "minutes": "{count} min"
   },
   "placement": {
     "title": "Placement",
@@ -319,7 +325,7 @@
   },
   "dashboard": {
     "greeting": "Hello, {name}",
-    "title": "Next step",
+    "title": "Ready for your next lesson?",
     "learningFrench": "French",
     "todayLesson": "Today's lesson",
     "lessonFlowHint": "Full lesson → words → exercises → review → quiz",
@@ -372,49 +378,14 @@
     "statStudyDays": "Study days in a row",
     "statUnits": "Lessons",
     "statReady": "Curriculum done",
-    "hub": {
-      "path": {
-        "title": "Learning path",
-        "body": "Lesson by lesson — A1 to C2",
-        "cta": "Open path"
-      },
-      "practiceLab": {
-        "title": "Practice lab",
-        "body": "Writing, listening and quiz drills",
-        "cta": "Start practice"
-      },
-      "vocabulary": {
-        "due": "{count} due for review",
-        "title": "Vocabulary",
-        "body": "Large word bank by level",
-        "cta": "Review words"
-      },
-      "speech": {
-        "title": "Pronunciation",
-        "body": "Speak & match — browser estimate",
-        "cta": "Practice speech"
-      },
-      "listening": {
-        "title": "Listening",
-        "body": "Full passages A1–C2",
-        "cta": "Listen"
-      },
-      "exam": {
-        "title": "Mock exam",
-        "body": "DELF/DALF prep — certificate from a centre",
-        "cta": "Exam prep"
-      },
-      "settings": {
-        "title": "Settings & backup",
-        "body": "Export progress so it is not lost on this device",
-        "cta": "Open settings"
-      }
-    },
     "preparing": "Preparing your dashboard… First visit goes to signup.",
     "sections": "Learning sections",
-    "footerStats": "A1 curriculum done: {pct}% · Words due: {due}",
     "resetConfirm": "Delete all progress on this device? This cannot be undone.",
-    "intro": "Path → practice → words → speech → exam. Back up progress in Settings."
+    "dailyTarget": "Daily target: {minutes} min",
+    "studiedToday": "Studied today",
+    "notStudiedToday": "Not studied yet today",
+    "allUnitsDoneBody": "You finished every lesson. Keep your French fresh with a mock exam.",
+    "lessonsDone": "{done} of {total} lessons"
   },
   "learn": {
     "notFound": "Goal not found",
@@ -457,7 +428,11 @@
     "correct": "Yes",
     "tryAgain": "Retry",
     "empty": "No materials for this level yet.",
-    "back": "Back"
+    "back": "Back",
+    "kind_dialogue": "Dialogue",
+    "kind_text": "Text",
+    "kind_vocabulary": "Vocabulary",
+    "kind_exercise": "Exercise"
   },
   "realLife": {
     "title": "Real life",
@@ -551,7 +526,7 @@
   "exam": {
     "eyebrow": "Official exam prep",
     "title": "From the site to an accredited certificate",
-    "subtitle": "Practice DELF / DALF-style tasks here. The official certificate comes from an accredited school or centre.",
+    "subtitle": "Practice DELF/DALF-style tasks here. The official certificate comes from an accredited school or centre.",
     "honestTitle": "To be completely honest",
     "honestBody": "Bonjour prepares you (listening, reading, writing, speaking). The accredited DELF/DALF certificate is issued by an official centre or school — not by this site alone. Our goal: you can pass there once you finish here.",
     "levelCard": "Level {level}",
@@ -754,5 +729,93 @@
     "testFailed": "Not yet: you need {needed}. Wrong answers are marked; review the unit and try again.",
     "nextUnit": "Next unit",
     "retryTest": "Take the test again"
+  },
+  "brand": {
+    "tagline": "French you can really use",
+    "lead": "A clear path from your first bonjour to the DELF/DALF exam.",
+    "p1": "Step-by-step lessons, A1 to C2",
+    "p2": "Words, listening, writing and pronunciation",
+    "p3": "Mock exams in DELF/DALF format",
+    "situation": "At the café · A1"
+  },
+  "sections": {
+    "groups": {
+      "study": "Study",
+      "train": "Practise",
+      "track": "Track"
+    },
+    "path": {
+      "title": "Learning path",
+      "body": "Lesson by lesson, A1 to C2"
+    },
+    "vocabulary": {
+      "title": "Vocabulary",
+      "body": "Word bank with spaced review",
+      "due": "{count} words due for review"
+    },
+    "grammar": {
+      "title": "Grammar",
+      "body": "Rules, examples, common mistakes"
+    },
+    "academic": {
+      "title": "Chapters",
+      "body": "Explanation, drills, then a quiz"
+    },
+    "teacher": {
+      "title": "Guided sessions",
+      "body": "Reading, listening, writing, words"
+    },
+    "resources": {
+      "title": "Materials",
+      "body": "Short dialogues and texts by level"
+    },
+    "practiceLab": {
+      "title": "Practice lab",
+      "body": "Mixed writing, listening and quiz drills"
+    },
+    "speech": {
+      "title": "Pronunciation",
+      "body": "Speak and compare — browser estimate"
+    },
+    "listening": {
+      "title": "Listening",
+      "body": "Full passages with questions"
+    },
+    "writing": {
+      "title": "Writing",
+      "body": "Write a short text, get basic checks"
+    },
+    "tutor": {
+      "title": "Quick help",
+      "body": "Ready-made answers to common questions"
+    },
+    "exam": {
+      "title": "Mock exam",
+      "body": "DELF/DALF format, level by level"
+    },
+    "progress": {
+      "title": "Progress",
+      "body": "What you have demonstrated so far"
+    },
+    "review": {
+      "title": "Review goals",
+      "body": "Practise goals you already reached"
+    },
+    "achievements": {
+      "title": "Achievements",
+      "body": "Unlocked by what you really did"
+    },
+    "realLife": {
+      "title": "Real life",
+      "body": "Note when you used French outside"
+    },
+    "profile": {
+      "title": "My level",
+      "body": "Your starting level and skills"
+    },
+    "settings": {
+      "title": "Settings",
+      "body": "Appearance and progress backup"
+    }
   }
 }

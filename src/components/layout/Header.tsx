@@ -4,55 +4,13 @@ import { useEffect, useState } from "react";
 import { useTranslations, useLocale } from "next-intl";
 import { Link, usePathname, useRouter } from "@/i18n/routing";
 import { locales, localeShortNames, type Locale } from "@/i18n/config";
+import { LOCALE_KEY } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/components/auth/AuthGate";
-
-const LEARN_LINKS: {
-  href: string;
-  key: string;
-  label: Record<Locale, string>;
-}[] = [
-  {
-    href: "/dashboard",
-    key: "home",
-    label: { ar: "لوحتي", en: "Dashboard", fr: "Tableau" },
-  },
-  {
-    href: "/path",
-    key: "path",
-    label: { ar: "مسار الدروس", en: "Learning path", fr: "Parcours" },
-  },
-  {
-    href: "/practice-lab",
-    key: "practice",
-    label: { ar: "تدريب مكثف", en: "Practice lab", fr: "Pratique" },
-  },
-  {
-    href: "/vocabulary",
-    key: "words",
-    label: { ar: "حفظ الكلمات", en: "Vocabulary", fr: "Vocabulaire" },
-  },
-  {
-    href: "/speech",
-    key: "speech",
-    label: { ar: "النطق", en: "Pronunciation", fr: "Prononciation" },
-  },
-  {
-    href: "/listening",
-    key: "listen",
-    label: { ar: "الاستماع", en: "Listening", fr: "Écoute" },
-  },
-  {
-    href: "/teacher",
-    key: "teacher",
-    label: { ar: "مع المدرس", en: "With teacher", fr: "Avec prof" },
-  },
-  {
-    href: "/exam",
-    key: "exam",
-    label: { ar: "محاكاة امتحان", en: "Mock exam", fr: "Examen blanc" },
-  },
-];
+import { Icon } from "@/components/ui/Icon";
+import { isPublicPath } from "@/lib/routes";
+import { getStoredProfile } from "@/application/learner-store";
+import { ALL_SECTIONS, SECTION_GROUPS, TOP_SECTIONS } from "./sections";
 
 const MARKETING_LINKS: {
   href: string;
@@ -64,6 +22,7 @@ const MARKETING_LINKS: {
 
 export function Header() {
   const t = useTranslations("nav");
+  const tSections = useTranslations("sections");
   const locale = useLocale() as Locale;
   const pathname = usePathname();
   const router = useRouter();
@@ -72,21 +31,18 @@ export function Header() {
   // With accounts on, a visitor who is not signed in is sent to sign-in first.
   const needsSignIn = configured && !session;
 
-  const inApp =
-    pathname.startsWith("/dashboard") ||
-    pathname.startsWith("/path") ||
-    pathname.startsWith("/lesson") ||
-    pathname.startsWith("/practice") ||
-    pathname.startsWith("/vocabulary") ||
-    pathname.startsWith("/teacher") ||
-    pathname.startsWith("/exam") ||
-    pathname.startsWith("/speech") ||
-    pathname.startsWith("/listening") ||
-    pathname.startsWith("/progress");
+  // Someone who already has a profile must never be offered "Start now":
+  // onboarding is only for new learners.
+  const [hasProfile, setHasProfile] = useState(false);
 
-  // Close menu on route change
+  const isSetup =
+    pathname === "/" || pathname.startsWith("/onboarding") || pathname.startsWith("/placement");
+  const inApp = !isSetup && !isPublicPath(pathname) && (hasProfile || pathname !== "/scenarios");
+
+  // On every page change: close the menu and look again for a profile
   useEffect(() => {
     setOpen(false);
+    setHasProfile(Boolean(getStoredProfile()?.placementCompleted));
   }, [pathname]);
 
   // Escape key
@@ -100,6 +56,11 @@ export function Header() {
   }, [open]);
 
   function switchLocale(nextLocale: string) {
+    try {
+      localStorage.setItem(LOCALE_KEY, nextLocale);
+    } catch {
+      /* storage unavailable: the choice lasts for this visit */
+    }
     router.replace(pathname, { locale: nextLocale });
     setOpen(false);
   }
@@ -108,12 +69,13 @@ export function Header() {
   const closeLabel = t("close");
 
   return (
-    <header className="sticky top-0 z-50 border-b-2 border-ink-200/90 bg-surface/95 backdrop-blur-xl shadow-[0_4px_24px_rgba(36,34,29,0.06)]">
-      <div className="max-w-wide mx-auto px-4 sm:px-6 h-[4.25rem] flex items-center justify-between gap-3">
+    <header className="sticky top-0 z-50 bg-surface/95 backdrop-blur-xl shadow-[0_1px_0_rgb(var(--ink-100))]">
+      <div className="tricolore" aria-hidden="true" />
+      <div className="max-w-wide mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
         {/* Burger — mobile */}
         <button
           type="button"
-          className={cn(inApp ? "lg:hidden" : "md:hidden", "flex h-11 w-11 items-center justify-center rounded-xl border-2 border-ink-200 bg-surface-elevated text-ink-950 shadow-[0_3px_0_rgb(var(--ink-100))] active:translate-y-[1px] active:shadow-[0_1px_0_rgb(var(--ink-100))]")}
+          className={cn(inApp ? "lg:hidden" : "md:hidden", "flex h-11 w-11 items-center justify-center rounded-xl border-2 border-ink-200 bg-surface-elevated text-ink-950")}
           aria-expanded={open}
           aria-controls="site-menu"
           aria-label={open ? closeLabel : menuLabel}
@@ -143,13 +105,13 @@ export function Header() {
         </button>
 
         <Link
-          href={inApp ? "/dashboard" : "/"}
+          href={inApp || hasProfile ? "/dashboard" : "/"}
           className="group flex items-center gap-2.5 text-ink-950 hover:text-ink-800 transition-colors shrink-0"
         >
-          <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-ink-950 text-surface font-serif text-base tracking-tight shadow-[0_4px_0_rgb(var(--shadow))] group-hover:bg-accent-600 group-hover:shadow-[0_4px_0_#9a3d2c] transition-all duration-200">
+          <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-brand text-white font-serif text-lg group-hover:bg-accent-600 transition-colors duration-200" lang="fr">
             B
           </span>
-          <span className="font-serif text-[1.35rem] tracking-tight">
+          <span className="font-serif text-[1.35rem]" lang="fr">
             Bonjour
           </span>
         </Link>
@@ -160,11 +122,7 @@ export function Header() {
             className="hidden lg:flex items-center gap-1 rounded-2xl bg-ink-50 p-1 border border-ink-100"
             aria-label={t("learnSections")}
           >
-            {LEARN_LINKS.filter((l) =>
-              ["/path", "/practice-lab", "/vocabulary", "/exam"].includes(
-                l.href
-              )
-            ).map((link) => {
+            {ALL_SECTIONS.filter((l) => TOP_SECTIONS.includes(l.key)).map((link) => {
               const active =
                 pathname === link.href || pathname.startsWith(link.href + "/");
               return (
@@ -174,11 +132,11 @@ export function Header() {
                   className={cn(
                     "px-3.5 py-2 text-sm font-semibold rounded-xl transition-all",
                     active
-                      ? "bg-ink-950 text-surface shadow-md"
+                      ? "bg-brand text-white shadow-md"
                       : "text-ink-600 hover:text-ink-950 hover:bg-surface-elevated"
                   )}
                 >
-                  {link.label[locale]}
+                  {tSections(`${link.key}.title`)}
                 </Link>
               );
             })}
@@ -211,7 +169,7 @@ export function Header() {
                 className={cn(
                   "px-2.5 py-1.5 text-[0.7rem] font-bold rounded-lg transition-all",
                   locale === code
-                    ? "bg-ink-950 text-surface shadow-sm"
+                    ? "bg-brand text-white shadow-sm"
                     : "text-ink-500 hover:text-ink-900"
                 )}
               >
@@ -231,10 +189,10 @@ export function Header() {
             </button>
           )}
           <Link
-            href={needsSignIn ? "/sign-in" : inApp ? "/dashboard" : "/onboarding"}
-            className="hidden sm:inline-flex items-center h-11 px-4 sm:px-5 rounded-xl bg-accent-600 text-white text-sm font-bold shadow-[0_4px_0_#9a3d2c] hover:brightness-95 transition-all"
+            href={needsSignIn ? "/sign-in" : inApp || hasProfile ? "/dashboard" : "/onboarding"}
+            className="hidden sm:inline-flex items-center h-11 px-4 sm:px-5 rounded-xl bg-accent-600 text-white text-sm font-bold hover:brightness-95 transition-all"
           >
-            {needsSignIn ? t("signIn") : inApp ? t("myDashboard") : t("getStarted")}
+            {needsSignIn ? t("signIn") : inApp || hasProfile ? t("myDashboard") : t("getStarted")}
           </Link>
         </div>
       </div>
@@ -250,52 +208,54 @@ export function Header() {
           />
           <div
             id="site-menu"
-            className={cn("absolute inset-x-0 top-full z-50 border-b-2 border-ink-200 bg-surface-elevated shadow-2xl", inApp ? "lg:hidden" : "md:hidden")}
+            className={cn("absolute inset-x-0 top-full z-50 max-h-[calc(100dvh-4.25rem)] overflow-y-auto border-b border-ink-200 bg-surface-elevated shadow-2xl", inApp ? "lg:hidden" : "md:hidden")}
             role="dialog"
             aria-modal="true"
             aria-label={menuLabel}
           >
             <div className="max-w-wide mx-auto px-4 py-4 space-y-1">
-              <p className="text-caption font-bold text-ink-400 px-3 mb-2">
-                {inApp ? t("learnSections") : t("menu")}
-              </p>
-
-              {(inApp ? LEARN_LINKS : MARKETING_LINKS.map((m) => ({
-                  href: m.href,
-                  key: m.labelKey,
-                  label: {
-                    ar: t(m.labelKey),
-                    en: t(m.labelKey),
-                    fr: t(m.labelKey),
-                  } as Record<Locale, string>,
-                }))).map((link) => {
-                const active =
-                  pathname === link.href ||
-                  pathname.startsWith(link.href + "/");
-                return (
-                  <Link
-                    key={link.href}
-                    href={link.href}
-                    onClick={() => setOpen(false)}
-                    className={cn(
-                      "block rounded-2xl px-4 py-3.5 text-body font-bold transition-colors",
-                      active
-                        ? "bg-ink-950 text-surface"
-                        : "text-ink-800 hover:bg-ink-50"
-                    )}
-                  >
-                    {link.label[locale]}
-                  </Link>
-                );
-              })}
+              {inApp ? (
+                <>
+                  <MenuLink href="/dashboard" active={pathname === "/dashboard"} onClick={() => setOpen(false)}>
+                    <Icon name="home" className="h-5 w-5 shrink-0" />
+                    {t("myDashboard")}
+                  </MenuLink>
+                  {SECTION_GROUPS.map((group) => (
+                    <div key={group.key}>
+                      <p className="text-caption font-bold text-ink-400 px-3 pt-3 pb-1">
+                        {tSections(`groups.${group.key}`)}
+                      </p>
+                      <div className="grid grid-cols-2 gap-1">
+                        {group.items.map((item) => (
+                          <MenuLink
+                            key={item.key}
+                            href={item.href}
+                            active={pathname === item.href || pathname.startsWith(`${item.href}/`)}
+                            onClick={() => setOpen(false)}
+                          >
+                            <Icon name={item.icon} className="h-5 w-5 shrink-0" />
+                            {tSections(`${item.key}.title`)}
+                          </MenuLink>
+                        ))}
+                      </div>
+                    </div>
+                  ))}
+                </>
+              ) : (
+                MARKETING_LINKS.map((m) => (
+                  <MenuLink key={m.href} href={m.href} active={pathname === m.href} onClick={() => setOpen(false)}>
+                    {t(m.labelKey)}
+                  </MenuLink>
+                ))
+              )}
 
               {!inApp && (
                 <Link
-                  href={needsSignIn ? "/sign-in" : "/onboarding"}
+                  href={needsSignIn ? "/sign-in" : hasProfile ? "/dashboard" : "/onboarding"}
                   onClick={() => setOpen(false)}
                   className="block rounded-2xl px-4 py-3.5 text-body font-bold bg-accent-600 text-white text-center mt-2"
                 >
-                  {needsSignIn ? t("signIn") : t("getStarted")}
+                  {needsSignIn ? t("signIn") : hasProfile ? t("myDashboard") : t("getStarted")}
                 </Link>
               )}
 
@@ -330,7 +290,7 @@ export function Header() {
                       className={cn(
                         "flex-1 py-3 rounded-xl text-sm font-bold border-2",
                         locale === code
-                          ? "bg-ink-950 text-surface border-ink-950"
+                          ? "bg-brand text-white border-brand"
                           : "bg-surface-elevated text-ink-700 border-ink-200"
                       )}
                     >
@@ -344,5 +304,31 @@ export function Header() {
         </>
       )}
     </header>
+  );
+}
+
+function MenuLink({
+  href,
+  active,
+  onClick,
+  children,
+}: {
+  href: string;
+  active: boolean;
+  onClick: () => void;
+  children: React.ReactNode;
+}) {
+  return (
+    <Link
+      href={href}
+      onClick={onClick}
+      aria-current={active ? "page" : undefined}
+      className={cn(
+        "flex items-center gap-2.5 min-h-12 rounded-xl px-3 py-2 text-body-sm font-semibold transition-colors",
+        active ? "bg-brand text-white" : "text-ink-800 hover:bg-ink-50"
+      )}
+    >
+      {children}
+    </Link>
   );
 }

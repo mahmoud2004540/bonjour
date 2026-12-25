@@ -6,7 +6,6 @@ import { Link, useRouter } from "@/i18n/routing";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { getAllUnits } from "@/domain/lessons/registry";
-import { SPEECH_CAPABILITIES } from "@/domain/speech/types";
 import { getStoredProfile } from "@/application/learner-store";
 import { recordStudyActivity } from "@/application/motivation-store";
 import { speakFrench, canSpeak } from "@/lib/speech";
@@ -112,7 +111,7 @@ export default function SpeechPracticePage() {
   }
 
   return (
-    <div className="max-w-lg mx-auto px-5 py-12 scene-3d">
+    <div className="max-w-lg mx-auto px-5 py-12">
       <Link
         href="/dashboard"
         className="text-caption text-ink-400 hover:text-ink-600"
@@ -126,9 +125,6 @@ export default function SpeechPracticePage() {
 
       <Card className="mb-4 border-accent-100 bg-accent-50/40">
         <p className="text-body-sm text-ink-700 text-pretty">{disclaimer}</p>
-        <p className="text-caption text-ink-400 mt-2">
-          mode: {SPEECH_CAPABILITIES.automaticEvaluationMode}
-        </p>
       </Card>
 
       {!recOk && (
@@ -139,7 +135,7 @@ export default function SpeechPracticePage() {
         </Card>
       )}
 
-      <Card className="layer-stack mb-6">
+      <Card className=" mb-6">
         <p className="text-caption text-ink-400 mb-1">
           {idx + 1} / {targets.length || 1}
         </p>

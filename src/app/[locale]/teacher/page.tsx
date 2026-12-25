@@ -13,7 +13,7 @@ export default function TeacherHubPage() {
   const sessions = getAllTeacherSessions();
 
   return (
-    <div className="max-w-content mx-auto px-6 py-16 scene-3d">
+    <div className="max-w-content mx-auto px-6 py-16">
       <p className="text-overline text-accent-700 mb-2">{t("eyebrow")}</p>
       <h1 className="text-title font-serif text-ink-950 mb-3">{t("title")}</h1>
       <p className="text-body text-ink-600 mb-2 text-pretty max-w-2xl">{t("subtitle")}</p>
@@ -35,7 +35,7 @@ export default function TeacherHubPage() {
 
       <div className="grid sm:grid-cols-2 gap-4 mb-12">
         {TRACKS.map((track) => (
-          <Card key={track} className="layer-stack">
+          <Card key={track} className="">
             <p className="text-2xl mb-2">{t(`icon_${track}`)}</p>
             <h2 className="text-title-sm font-serif text-ink-950 mb-2">
               {t(`track_${track}`)}

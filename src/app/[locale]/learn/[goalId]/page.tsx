@@ -104,7 +104,7 @@ export default function LearnPage({
   }
 
   return (
-    <div className="max-w-content mx-auto px-6 py-16 md:py-20">
+    <div className="max-w-content mx-auto px-6 py-10 md:py-14">
       <div className="mb-10">
         <p className="text-caption text-ink-400 mb-2">{goal.title[locale]}</p>
         <div className="flex gap-1.5 mb-5" aria-hidden="true">

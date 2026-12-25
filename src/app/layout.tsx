@@ -1,12 +1,12 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import {
   DM_Sans,
   Fraunces,
   IBM_Plex_Sans_Arabic,
-  Noto_Naskh_Arabic,
   JetBrains_Mono,
 } from "next/font/google";
 import "./globals.css";
+import { SITE_ORIGIN } from "@/lib/site";
 import { THEME_BOOT_SCRIPT } from "@/application/theme";
 
 /** Clean modern body for Latin (EN/FR) */
@@ -33,14 +33,6 @@ const ibmArabic = IBM_Plex_Sans_Arabic({
   display: "swap",
 });
 
-/** Elegant Arabic headings */
-const notoNaskh = Noto_Naskh_Arabic({
-  variable: "--font-arabic-serif",
-  subsets: ["arabic"],
-  weight: ["400", "500", "600", "700"],
-  display: "swap",
-});
-
 const jetbrainsMono = JetBrains_Mono({
   variable: "--font-mono",
   subsets: ["latin"],
@@ -48,9 +40,16 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Bonjour — Languages you can actually use",
-  description:
-    "A calm adult language academy. Real situations, honest progress, clear next steps.",
+  metadataBase: new URL(SITE_ORIGIN),
+  title: "Bonjour",
+  description: "Learn French from A1 to C2, step by step.",
+};
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#002395" },
+    { media: "(prefers-color-scheme: dark)", color: "#0a0e18" },
+  ],
 };
 
 export default function RootLayout({
@@ -64,7 +63,7 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: THEME_BOOT_SCRIPT }} />
       </head>
       <body
-        className={`${dmSans.variable} ${fraunces.variable} ${ibmArabic.variable} ${notoNaskh.variable} ${jetbrainsMono.variable} font-sans`}
+        className={`${dmSans.variable} ${fraunces.variable} ${ibmArabic.variable} ${jetbrainsMono.variable} font-sans`}
       >
         {children}
       </body>

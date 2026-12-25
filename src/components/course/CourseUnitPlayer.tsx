@@ -101,7 +101,7 @@ export function CourseUnitPlayer({ unit, nextUnitId, alreadyPassed }: Props) {
             className={cn(
               "shrink-0 min-h-9 px-3 rounded-full text-caption font-semibold border transition-colors",
               i === index
-                ? "bg-ink-950 text-surface border-ink-950"
+                ? "bg-brand text-white border-brand"
                 : "border-ink-200 text-ink-600 hover:border-ink-400"
             )}
           >

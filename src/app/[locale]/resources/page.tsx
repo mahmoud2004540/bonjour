@@ -40,7 +40,7 @@ export default function ResourcesPage() {
     : (list[0] ?? null);
 
   return (
-    <div className="max-w-content mx-auto px-6 py-16 md:py-20">
+    <div className="max-w-content mx-auto px-6 py-10 md:py-14">
       <h1 className="text-title font-serif text-ink-950 mb-2">{t("title")}</h1>
       <p className="text-body text-ink-600 mb-3 text-pretty">{t("subtitle")}</p>
       <p className="text-caption text-ink-400 mb-8">{t("inAppNote")}</p>
@@ -56,7 +56,7 @@ export default function ResourcesPage() {
             }}
             className={`px-3 py-1.5 rounded-full text-caption transition-colors duration-200 ${
               level === l
-                ? "bg-ink-950 text-surface"
+                ? "bg-brand text-white"
                 : "bg-ink-100 text-ink-600 hover:bg-ink-200"
             }`}
           >
@@ -74,15 +74,15 @@ export default function ResourcesPage() {
               onClick={() => setActiveId(m.id)}
               className={`w-full text-start px-4 py-3 rounded-xl border transition-colors duration-200 ${
                 (active?.id ?? "") === m.id
-                  ? "border-ink-950 bg-ink-50"
-                  : "border-ink-100 hover:border-ink-200"
+                  ? "border-brand bg-brand-soft"
+                  : "border-ink-100 bg-surface-elevated hover:border-ink-300"
               }`}
             >
               <span className="text-body-sm font-medium text-ink-900">
                 {m.title[locale]}
               </span>
               <span className="block text-caption text-ink-400 mt-0.5">
-                {m.kind}
+                {t(`kind_${m.kind}`)}
               </span>
             </button>
           ))}
@@ -138,11 +138,11 @@ function MaterialView({
         {item.title[locale]}
       </h2>
       <p className="text-caption text-ink-400 mb-5">
-        {item.level} · {item.kind}
+        {item.level} · {t(`kind_${item.kind}`)}
       </p>
 
       <div className="bg-ink-50 rounded-xl p-5 mb-4">
-        <p className="text-body text-ink-900 whitespace-pre-line leading-relaxed">
+        <p lang="fr" className="text-body text-ink-900 whitespace-pre-line leading-relaxed">
           {item.bodyFr}
         </p>
       </div>
@@ -172,7 +172,7 @@ function MaterialView({
                 key={v.fr}
                 className="flex flex-wrap gap-x-3 gap-y-1 text-body-sm border-b border-ink-50 pb-2"
               >
-                <span className="font-medium text-ink-900 min-w-[7rem]">
+                <span lang="fr" className="font-medium text-ink-900 min-w-[7rem]">
                   {v.fr}
                 </span>
                 <span className="text-ink-600">

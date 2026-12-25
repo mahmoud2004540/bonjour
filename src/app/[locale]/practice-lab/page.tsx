@@ -212,8 +212,8 @@ export default function PracticeLabPage() {
   }
 
   return (
-    <div className="max-w-lg mx-auto min-h-[100dvh] flex flex-col scene-3d">
-      <header className="sticky top-0 z-10 bg-surface/95 backdrop-blur border-b border-ink-100 px-4 py-3">
+    <div className="max-w-lg mx-auto min-h-[100dvh] flex flex-col">
+      <header className="sticky top-[4.25rem] z-10 bg-surface/95 backdrop-blur border-b border-ink-100 px-4 py-3">
         <div className="flex items-center gap-3">
           <Link href="/dashboard" className="text-ink-400 text-xl px-1">
             ×
@@ -242,7 +242,7 @@ export default function PracticeLabPage() {
         </Card>
 
         {!done && drill && (
-          <Card className="layer-stack">
+          <Card className="">
             <p className="text-caption text-ink-400 mb-2">
               {drill.kind === "write"
                 ? c.write
