@@ -69,7 +69,7 @@ vocabulary → grammar (tables, examples, common errors) → pronunciation → c
 self-check → real-life task (self-assessed) → unit test (70% to pass; answers revealed only after a
 pass). Explanations in English, French and Arabic.
 
-- Old A1 to C1 lesson links redirect to the replacing unit; completed old lessons carry over.
+- Old A1 to C2 lesson links redirect to the replacing unit; completed old lessons carry over.
 - Content tests (`tests/course.test.ts`) check translations, item validity and a list of common
   French errors in all model French.
 
@@ -160,6 +160,27 @@ A complete C1 curriculum in the same format replaces the earlier C1 lessons
 | 12 | L'exposé et le débat | signposting, self-correction |
 | 13 | Bilan C1 | DALF C1 format review (four skills) |
 
+## C2 syllabus (Dec 2026)
+
+A complete C2 curriculum in the same format replaces the earlier C2 lessons
+(`src/domain/course/c2/`), 13 units:
+
+| # | Unit | Grammar focus |
+|---|------|---------------|
+| 1 | La nuance juste | place of the adjective, fine degrees |
+| 2 | L'éloquence et ses pièges | oratorical period, expressive inversion |
+| 3 | Débattre sans rompre | refuting from within, mood and meaning |
+| 4 | Questions d'éthique | si tant est que, que je sache, fût-ce / dût-il |
+| 5 | Une histoire, cent styles | sentence length, punctuation |
+| 6 | Les temps du récit | expressive tenses, passé antérieur, surcomposé |
+| 7 | L'essai, une pensée en marche | maxims, que ne…, inversion |
+| 8 | Traduire : fidélité et trahison | false friends, calques, compensation |
+| 9 | Le français au pluriel | regional grammar, norm and usage |
+| 10 | La mémoire des mots | doublets, delicate agreements and plurals |
+| 11 | Le métier de critique | degrees of judgement, voire / sinon |
+| 12 | Du dossier à l'article | oral report, cohesion of long texts |
+| 13 | Bilan C2 | DALF C2 format review (two papers) |
+
 ## Accounts (Oct 2026)
 
 - The first screen is sign-in. With Supabase configured, every page except sign-in, sign-up,
@@ -189,7 +210,7 @@ A complete C1 curriculum in the same format replaces the earlier C1 lessons
 
 ## Remaining
 
-- C2 syllabus in the same format (earlier lessons stay in place until then)
+- Review of the French content by a qualified teacher (A1 to C2)
 - Native-speaker recordings for dialogues (currently browser speech synthesis)
 - Visual regression snapshots (screenshot diffs) once the design stabilises
 

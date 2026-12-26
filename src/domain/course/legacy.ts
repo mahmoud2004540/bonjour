@@ -60,6 +60,12 @@ export const LEGACY_UNIT_GOALS: Record<string, string[]> = {
   "fr-c1-more-policy": ["goal-c1-more-policy"],
   "fr-c1-more-culture": ["goal-c1-more-culture"],
   "fr-c1-exam-core": ["goal-exam-c1-core"],
+  // C2
+  "fr-c2-nuance-unit": ["goal-nuance-register", "goal-precise-claim"],
+  "fr-c2-deep-debate": ["goal-c2-deep-debate"],
+  "fr-c2-more-ethics": ["goal-c2-more-ethics"],
+  "fr-c2-more-rhetoric": ["goal-c2-more-rhetoric"],
+  "fr-c2-exam-core": ["goal-exam-c2-core"],
 };
 
 /** Old lesson ids that may still appear in other modules or saved links. */
