@@ -46,6 +46,13 @@ export const LEGACY_UNIT_GOALS: Record<string, string[]> = {
   "fr-b1-more-story": ["goal-b1-more-story"],
   "fr-b1-more-news": ["goal-b1-more-news"],
   "fr-b1-exam-core": ["goal-exam-b1-core"],
+  // B2
+  "fr-b2-opinion-unit": ["goal-express-opinion", "goal-agree-disagree"],
+  "fr-b2-formal-unit": ["unit-b2-formal"],
+  "fr-b2-deep-media": ["goal-b2-deep-media"],
+  "fr-b2-more-environment": ["goal-b2-more-env"],
+  "fr-b2-more-education": ["goal-b2-more-edu"],
+  "fr-b2-exam-core": ["goal-exam-b2-core"],
 };
 
 /** Old lesson ids that may still appear in other modules or saved links. */

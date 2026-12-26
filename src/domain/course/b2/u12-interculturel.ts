@@ -1,0 +1,157 @@
+import { l10n as t, type CourseUnit } from "../types";
+
+export const B2_U12: CourseUnit = {
+  id: "fr-b2-u12-interculturel",
+  level: "B2",
+  order: 12,
+  title: t("Languages and cultures", "Langues et cultures", "اللغات والثقافات"),
+  theme: t("Discussing cultural differences and the French-speaking world", "Parler des différences culturelles et de la francophonie", "الحديث عن الاختلافات الثقافية والعالم الفرانكوفوني"),
+  canDo: [
+    t("I can explain an intercultural misunderstanding.", "Je peux expliquer un malentendu interculturel.", "أستطيع أن أشرح سوء فهم بين ثقافتين."),
+    t("I can describe precisely what I am looking for or need.", "Je peux décrire avec précision ce que je cherche.", "أستطيع أن أصف بدقة ما أبحث عنه."),
+    t("I can adapt my language to the situation.", "Je peux adapter mon langage à la situation.", "أستطيع أن أكيّف لغتي مع الموقف."),
+  ],
+  context: t("Mariana, a Brazilian student, Aminata, from Dakar, and Simon, from Quebec, have dinner together in Lyon. They compare their first weeks in France.", "Mariana, étudiante brésilienne, Aminata, dakaroise, et Simon, québécois, dînent ensemble à Lyon. Ils comparent leurs premières semaines en France.", "تتناول ماريانا الطالبة البرازيلية وأميناتا من داكار وسيمون من كيبيك العشاء معًا في ليون. ويقارنون أسابيعهم الأولى في فرنسا."),
+  dialogue: {
+    title: t("The same language, really?", "La même langue, vraiment ?", "اللغة نفسها، حقًا؟"),
+    setting: t("At dinner in a shared flat", "Un dîner en colocation", "عشاء في شقة مشتركة"),
+    lines: [
+      { speaker: "Mariana", fr: "Mon premier jour, j'ai fait la bise au directeur de l'école. Il est devenu tout rouge !" },
+      { speaker: "Simon", fr: "Moi, j'ai invité une collègue à « souper ». Elle a cru que je l'invitais à minuit. Chez nous, le souper, c'est à dix-huit heures." },
+      { speaker: "Aminata", fr: "À Dakar, on demande longuement des nouvelles de la famille avant de parler affaires. Ici, on m'a répondu : « Ça va, merci. Le dossier ? » J'ai trouvé cela d'une froideur !" },
+      { speaker: "Mariana", fr: "Et tu l'as mal pris ?" },
+      { speaker: "Aminata", fr: "Au début, oui. Puis j'ai compris qu'il n'y avait rien de personnel. Ce n'est pas qu'ils soient impolis : la politesse ne se place pas au même endroit." },
+      { speaker: "Simon", fr: "Ce qui m'agace, moi, c'est qu'on me demande de répéter à cause de mon accent. Le français est ma langue maternelle !" },
+      { speaker: "Aminata", fr: "Comme s'il n'existait qu'une seule façon correcte de s'exprimer… Il y a plus de francophones en Afrique qu'en Europe." },
+      { speaker: "Mariana", fr: "Moi, je cherche encore un livre qui m'apprenne à comprendre l'ironie. C'est la seule chose qui me manque !" },
+      { speaker: "Simon", fr: "Ça, il n'y a pas un manuel qui puisse te l'enseigner." },
+      { speaker: "Aminata", fr: "Le mieux, c'est de demander : « Tu plaisantes, ou tu es sérieux ? » Au pire, on rit ensemble." },
+      { speaker: "Mariana", fr: "À nos malentendus, alors !" },
+    ],
+  },
+  comprehension: [
+    { kind: "choice", id: "b2u12-c1", prompt: t("Why was the headteacher embarrassed?", "Pourquoi le directeur était-il gêné ?", "لماذا شعر المدير بالحرج؟"), options: ["Mariana lui avait fait la bise.", "Mariana était en retard.", "Mariana l'avait tutoyé."], correctIndex: 0 },
+    { kind: "choice", id: "b2u12-c2", prompt: t("What misunderstanding did Simon experience?", "Quel malentendu Simon a-t-il vécu ?", "ما سوء الفهم الذي عاشه سيمون؟"), options: ["Le mot « souper » n'a pas le même sens partout.", "Il a confondu deux collègues.", "Il a oublié un rendez-vous."], correctIndex: 0 },
+    { kind: "choice", id: "b2u12-c3", prompt: t("What did Aminata finally understand?", "Qu'a fini par comprendre Aminata ?", "ما الذي فهمته أميناتا في النهاية؟"), options: ["La politesse prend d'autres formes.", "Les Français sont impolis.", "Il ne faut pas parler de la famille."], correctIndex: 0 },
+    { kind: "choice", id: "b2u12-c4", prompt: t("What is Simon annoyed about?", "Qu'est-ce qui agace Simon ?", "ما الذي يزعج سيمون؟"), options: ["Les remarques sur son accent", "La nourriture", "Le climat"], correctIndex: 0 },
+  ],
+  vocabulary: [
+    {
+      title: t("Cultures in contact", "Les cultures en contact", "تلاقي الثقافات"),
+      items: [
+        { fr: "un malentendu", gender: "m", meaning: t("misunderstanding", "une mauvaise compréhension", "سوء فهم") },
+        { fr: "un préjugé", gender: "m", meaning: t("prejudice", "jugement fait sans connaître", "حكم مسبق") },
+        { fr: "les mœurs", gender: "pl", meaning: t("customs, ways", "les habitudes d'une société", "العادات والتقاليد") },
+        { fr: "la bise", gender: "f", meaning: t("kiss on the cheek (greeting)", "baiser sur la joue pour saluer", "قبلة على الخد (للتحية)") },
+        { fr: "dépaysant / dépaysante", meaning: t("giving a complete change of scene", "qui change des habitudes", "مختلف تمامًا عن المألوف") },
+        { fr: "s'intégrer", meaning: t("to integrate", "trouver sa place dans un groupe", "يندمج") },
+        { fr: "un tabou", gender: "m", meaning: t("taboo", "sujet dont on ne parle pas", "أمر محظور") },
+        { fr: "mal prendre quelque chose", meaning: t("to take something badly", "être blessé par", "يستاء من شيء") },
+      ],
+    },
+    {
+      title: t("Language", "La langue", "اللغة"),
+      items: [
+        { fr: "la langue maternelle", gender: "f", meaning: t("mother tongue", "la première langue apprise", "اللغة الأم") },
+        { fr: "un accent", gender: "m", meaning: t("accent", "une façon de prononcer", "لكنة") },
+        { fr: "un registre", gender: "m", meaning: t("register", "niveau de langue : familier, courant, soutenu", "مستوى لغوي") },
+        { fr: "un sous-entendu", gender: "m", meaning: t("implied meaning, innuendo", "ce qu'on veut faire comprendre sans le dire", "معنى ضمني") },
+        { fr: "l'ironie", gender: "f", meaning: t("irony", "dire le contraire de ce qu'on pense", "السخرية") },
+        { fr: "plaisanter", meaning: t("to joke", "dire quelque chose pour rire", "يمزح") },
+        { fr: "un francophone / une francophone", gender: "m/f", meaning: t("French speaker", "personne qui parle français", "ناطق / ناطقة بالفرنسية") },
+        { fr: "bilingue", meaning: t("bilingual", "qui parle deux langues", "ثنائي اللغة") },
+      ],
+    },
+  ],
+  grammar: [
+    {
+      id: "b2u12-g1",
+      title: t("Subjunctive or indicative in the relative clause", "Subjonctif ou indicatif dans la relative", "subjonctif أم indicatif في جملة الصلة"),
+      explanation: t("If the person or thing exists and is identified → indicative: « J'ai un livre qui explique l'ironie ». If you are looking for it, wish for it or deny its existence → subjunctive: « Je cherche un livre qui explique bien… / qui m'apprenne… », « Il n'y a personne qui sache ». Also after le seul, le premier, le plus… que: « C'est le plus beau pays que je connaisse ».", "Si la personne ou la chose existe et est identifiée → indicatif : « J'ai un livre qui m'apprend l'ironie ». Si on la cherche, la souhaite ou nie son existence → subjonctif : « Je cherche un livre qui m'apprenne l'ironie », « Il n'y a personne qui sache ». Aussi après le seul, le premier, le plus… que : « C'est le plus beau pays que je connaisse ».", "إذا كان الشخص أو الشيء موجودًا ومحدّدًا ← indicatif: «J'ai un livre qui m'apprend l'ironie». وإذا كنا نبحث عنه أو نتمناه أو ننفي وجوده ← subjonctif: «Je cherche un livre qui m'apprenne l'ironie» و«Il n'y a personne qui sache». وكذلك بعد le seul وle premier وle plus… que: «C'est le plus beau pays que je connaisse»."),
+      table: {
+        head: ["existe", "recherché ou nié"],
+        rows: [
+          ["J'ai un ami qui parle wolof.", "Je cherche quelqu'un qui parle wolof."],
+          ["Il y a un train qui part à midi.", "Y a-t-il un train qui parte à midi ?"],
+          ["Je connais une solution qui plaît à tous.", "Il n'y a pas de solution qui plaise à tous."],
+        ],
+      },
+      examples: [
+        { fr: "Je cherche un appartement qui soit proche du métro.", gloss: t("I'm looking for a flat that is close to the metro.", "on ne l'a pas encore trouvé.", "أبحث عن شقة تكون قريبة من المترو.") },
+        { fr: "C'est la seule personne qui me comprenne.", gloss: t("She's the only person who understands me.", "après « la seule ».", "إنها الشخص الوحيد الذي يفهمني.") },
+      ],
+    },
+    {
+      id: "b2u12-g2",
+      title: t("Three registers", "Trois registres de langue", "ثلاثة مستويات لغوية"),
+      explanation: t("Everyday spoken French drops « ne », shortens words (« t'as », « y a », « chais pas ») and uses familiar words (bouffer, boulot, truc, mec). Recognise it, but write in standard language. Formal French uses inversion, « nous », precise words. The same idea: « T'en veux ? » / « Tu en veux ? » / « En désirez-vous ? »", "Le français parlé familier supprime « ne », raccourcit (« t'as », « y a », « chais pas ») et emploie des mots familiers (bouffer, boulot, truc, mec). Reconnaissez-le, mais écrivez en langue courante. Le registre soutenu utilise l'inversion, « nous » et des mots précis. Une même idée : « T'en veux ? » / « Tu en veux ? » / « En désirez-vous ? »", "تحذف الفرنسية المحكية العامية «ne» وتختصر («t'as» و«y a» و«chais pas») وتستخدم كلمات عامية (bouffer وboulot وtruc وmec). تعرّف عليها لكن اكتب باللغة المعتادة. ويستخدم المستوى الرسمي القلب و«nous» وكلمات دقيقة. الفكرة نفسها: «T'en veux ?» / «Tu en veux ?» / «En désirez-vous ?»"),
+      table: {
+        head: ["familier", "courant", "soutenu"],
+        rows: [
+          ["le boulot", "le travail", "l'activité professionnelle"],
+          ["un truc", "une chose", "un élément"],
+          ["bouffer", "manger", "se restaurer"],
+          ["J'ai pas pigé.", "Je n'ai pas compris.", "Je n'ai pas saisi."],
+        ],
+      },
+      examples: [
+        { fr: "Chais pas, demande à ton pote.", gloss: t("Dunno, ask your mate.", "familier : « je ne sais pas », « ton ami ».", "ما أعرف، اسأل صاحبك (عامية).") },
+        { fr: "Je l'ignore ; adressez-vous à votre conseiller.", gloss: t("I do not know; please speak to your adviser.", "soutenu.", "لا أعلم، توجّه إلى مستشارك (رسمية).") },
+      ],
+    },
+  ],
+  pronunciation: {
+    title: t("Understanding fast speech", "Comprendre le français rapide", "فهم الفرنسية السريعة"),
+    explanation: t("In fast speech: « je suis » → [ʃɥi], « je ne sais pas » → [ʃɛpa], « il y a » → [ja], « tu as » → [ta], « parce que » → [paskə]. Quebec French has its own features, for example « t » and « d » sounding like [ts], [dz] before i and u: « tu dis » [tsydzi]. No accent is « wrong ».", "En parole rapide : « je suis » → [ʃɥi], « je ne sais pas » → [ʃɛpa], « il y a » → [ja], « tu as » → [ta], « parce que » → [paskə]. Le français québécois a ses propres traits, par exemple « t » et « d » prononcés [ts], [dz] devant i et u : « tu dis » [tsydzi]. Aucun accent n'est « faux ».", "في الكلام السريع: «je suis» ← [ʃɥi] و«je ne sais pas» ← [ʃɛpa] و«il y a» ← [ja] و«tu as» ← [ta] و«parce que» ← [paskə]. وللفرنسية الكيبيكية سماتها، مثل نطق «t» و«d» [ts] و[dz] قبل i وu: «tu dis» [tsydzi]. ولا توجد لكنة «خاطئة»."),
+    examples: ["Je ne sais pas ce qu'il y a.", "Tu as compris ou pas ?", "Parce que je suis fatigué.", "Tu plaisantes, ou tu es sérieux ?"],
+  },
+  culture: {
+    title: t("The French-speaking world", "La francophonie", "العالم الفرانكوفوني"),
+    body: t("French is spoken by more than 320 million people on five continents, according to the Organisation internationale de la Francophonie (OIF), and most daily users live in Africa. Words vary: numbers in Belgium and Switzerland (septante, nonante), « char » (car) and « magasiner » (to go shopping) in Quebec, « essencerie » (petrol station) in Senegal. International Francophonie Day is celebrated on 20 March. Great writers such as Léopold Sédar Senghor, Aimé Césaire, Assia Djebar and Mohamed Mbougar Sarr (Prix Goncourt 2021) have enriched literature in French.", "Selon l'Organisation internationale de la Francophonie (OIF), plus de 320 millions de personnes parlent français sur les cinq continents, et la plupart de ceux qui l'utilisent chaque jour vivent en Afrique. Les mots varient : septante et nonante en Belgique et en Suisse, « char » (voiture) et « magasiner » (faire des achats) au Québec, « essencerie » (station-service) au Sénégal. La Journée internationale de la Francophonie a lieu le 20 mars. De grands écrivains comme Léopold Sédar Senghor, Aimé Césaire, Assia Djebar ou Mohamed Mbougar Sarr (prix Goncourt 2021) ont enrichi la littérature en français.", "بحسب المنظمة الدولية للفرانكوفونية (OIF) يتحدث الفرنسية أكثر من 320 مليون شخص في القارات الخمس، ويعيش معظم من يستخدمونها يوميًا في إفريقيا. وتختلف الكلمات: septante وnonante في بلجيكا وسويسرا، و«char» (سيارة) و«magasiner» (التسوّق) في كيبيك، و«essencerie» (محطة وقود) في السنغال. ويُحتفل باليوم الدولي للفرانكوفونية في 20 مارس. وأثرى كتّاب كبار الأدب المكتوب بالفرنسية مثل ليوبولد سيدار سنغور وإيمي سيزير وآسيا جبار ومحمد مبوغار سار (جائزة غونكور 2021)."),
+  },
+  practice: [
+    { kind: "fill", id: "b2u12-p1", prompt: t("Subjunctive or indicative?", "Subjonctif ou indicatif ?", "subjonctif أم indicatif؟"), sentence: "Je cherche quelqu'un qui ___ (savoir) réparer un ordinateur.", answers: ["sache"] },
+    { kind: "fill", id: "b2u12-p2", prompt: t("Subjunctive or indicative?", "Subjonctif ou indicatif ?", "subjonctif أم indicatif؟"), sentence: "J'ai trouvé un voisin qui ___ (savoir) le faire.", answers: ["sait"] },
+    { kind: "fill", id: "b2u12-p3", prompt: t("Subjunctive or indicative?", "Subjonctif ou indicatif ?", "subjonctif أم indicatif؟"), sentence: "Il n'y a rien qui lui ___ (faire) plaisir.", answers: ["fasse"] },
+    { kind: "fill", id: "b2u12-p4", prompt: t("Subjunctive or indicative?", "Subjonctif ou indicatif ?", "subjonctif أم indicatif؟"), sentence: "C'est le meilleur restaurant que nous ___ (connaître).", answers: ["connaissions"] },
+    { kind: "fill", id: "b2u12-p5", prompt: t("Give the standard word.", "Donnez le mot courant.", "اذكر الكلمة المعتادة."), sentence: "« le boulot » → le ___", answers: ["travail"] },
+    { kind: "fill", id: "b2u12-p6", prompt: t("Restore the full sentence.", "Rétablissez la phrase complète.", "أعد الجملة كاملة."), sentence: "« J'ai pas compris. » → Je ___ pas compris.", answers: ["n'ai"] },
+    { kind: "choice", id: "b2u12-p7", prompt: t("Which sentence is formal?", "Quelle phrase est soutenue ?", "أي جملة رسمية؟"), options: ["Auriez-vous l'heure, je vous prie ?", "T'as l'heure ?", "Tu as l'heure ?"], correctIndex: 0 },
+    { kind: "choice", id: "b2u12-p8", prompt: t("« Il pleut à verse : quel temps magnifique ! » C'est…", "« Il pleut à verse : quel temps magnifique ! » C'est…", "«Il pleut à verse : quel temps magnifique !» C'est…"), options: ["de l'ironie", "un préjugé", "un tabou"], correctIndex: 0 },
+    { kind: "choice", id: "b2u12-p9", prompt: t("« J'ai ___ sa remarque : elle m'a blessé. »", "« J'ai ___ sa remarque : elle m'a blessé. »", "«J'ai ___ sa remarque : elle m'a blessé.»"), options: ["mal pris", "mal mis", "pris la bise"], correctIndex: 0 },
+    { kind: "order", id: "b2u12-p10", prompt: t("Put the words in order.", "Remettez les mots dans l'ordre.", "رتّب الكلمات."), answer: "Je cherche un livre qui soit facile." },
+    { kind: "order", id: "b2u12-p11", prompt: t("Put the words in order.", "Remettez les mots dans l'ordre.", "رتّب الكلمات."), answer: "Il n'y a personne qui me comprenne." },
+  ],
+  production: {
+    prompt: t("Write an article for a blog (about 250 words): tell an intercultural misunderstanding (real or imagined), analyse its cause and give two pieces of advice to newcomers.", "Écrivez un article de blog (environ 250 mots) : racontez un malentendu interculturel (réel ou imaginé), analysez-en la cause et donnez deux conseils aux nouveaux arrivants.", "اكتب مقالًا لمدونة (حوالي 250 كلمة): احكِ سوء فهم ثقافيًا (حقيقيًا أو متخيّلًا) وحلّل سببه وقدّم نصيحتين للقادمين الجدد."),
+    model: "« On se fait une bouffe un de ces jours ! »\n\nCette phrase, une collègue me l'a dite à la fin de ma première semaine à Toulouse. Ravie, j'ai sorti mon agenda : « Mardi ou jeudi ? » Elle a souri, un peu gênée, et a répondu qu'elle me tiendrait au courant. Trois semaines plus tard, j'attendais toujours.\nJe l'ai très mal pris. Chez moi, au Maroc, une invitation est presque une promesse. J'en ai conclu que ma collègue était hypocrite et je l'ai évitée. C'est un ami qui m'a éclairée : dans sa bouche, la phrase signifiait seulement « je te trouve sympathique ». Ce n'est pas qu'elle ait menti ; nous ne donnions pas le même sens aux mêmes mots.\nJ'en ai tiré deux leçons. La première : avant de juger, il vaut mieux demander. Aujourd'hui, je réponds avec humour : « C'est une vraie invitation ou une invitation à la française ? » Tout le monde rit, et la réponse est claire. La seconde : il n'existe pas de culture qui soit « normale ». Nos propres habitudes sont tout aussi étranges pour les autres. Ma collègue, invitée chez mes parents, n'a jamais compris pourquoi on remplissait son assiette dès qu'elle la vidait !\nÀ vous qui arrivez, je dirais donc ceci : gardez votre étonnement, il est précieux. Mais transformez-le en question plutôt qu'en jugement. Quant à ma collègue, nous avons fini par manger ensemble. C'est moi qui l'ai invitée.",
+    checklist: [
+      t("I told the anecdote clearly.", "J'ai raconté l'anecdote clairement.", "رويت الحادثة بوضوح."),
+      t("I analysed the cause without a stereotype.", "J'ai analysé la cause sans cliché.", "حلّلت السبب من دون أفكار نمطية."),
+      t("I used a relative clause with the subjunctive.", "J'ai utilisé une relative au subjonctif.", "استخدمت جملة صلة بـsubjonctif."),
+      t("I gave two pieces of advice.", "J'ai donné deux conseils.", "قدّمت نصيحتين."),
+    ],
+  },
+  task: {
+    title: t("Accents of the world", "Les accents du monde", "لكنات العالم"),
+    brief: t("Listen to two short clips in French from two different countries (TV5MONDE, RFI, Radio-Canada…). Note three differences in accent or vocabulary, then tell in two minutes what you understood and which you found easier.", "Écoutez deux courts extraits en français de deux pays différents (TV5MONDE, RFI, Radio-Canada…). Notez trois différences d'accent ou de vocabulaire, puis racontez en deux minutes ce que vous avez compris et lequel vous a paru plus facile.", "استمع إلى مقطعين قصيرين بالفرنسية من بلدين مختلفين (TV5MONDE أو RFI أو Radio-Canada…). دوّن ثلاثة اختلافات في اللكنة أو المفردات، ثم احكِ في دقيقتين ما فهمته وأيهما كان أسهل."),
+    checklist: [
+      t("I listened to two countries.", "J'ai écouté deux pays.", "استمعت إلى بلدين."),
+      t("I noted three differences.", "J'ai noté trois différences.", "دوّنت ثلاثة اختلافات."),
+      t("I summarised what I understood.", "J'ai résumé ce que j'ai compris.", "لخّصت ما فهمته."),
+    ],
+  },
+  test: [
+    { kind: "choice", id: "b2u12-t1", prompt: t("« Y a-t-il quelqu'un qui ___ m'aider ? »", "« Y a-t-il quelqu'un qui ___ m'aider ? »", "«Y a-t-il quelqu'un qui ___ m'aider ?»"), options: ["puisse", "peut-il", "pourra-t-il"], correctIndex: 0 },
+    { kind: "choice", id: "b2u12-t2", prompt: t("« J'ai une amie qui ___ à Montréal. »", "« J'ai une amie qui ___ à Montréal. »", "«J'ai une amie qui ___ à Montréal.»"), options: ["vit", "vive", "vécût"], correctIndex: 0 },
+    { kind: "choice", id: "b2u12-t3", prompt: t("« C'est le seul mot que je ___. »", "« C'est le seul mot que je ___. »", "«C'est le seul mot que je ___.»"), options: ["comprenne", "comprendre", "aie compris pas"], correctIndex: 0 },
+    { kind: "choice", id: "b2u12-t4", prompt: t("« Un truc » appartient au registre…", "« Un truc » appartient au registre…", "«Un truc» appartient au registre…"), options: ["familier", "courant", "soutenu"], correctIndex: 0 },
+    { kind: "choice", id: "b2u12-t5", prompt: t("« Souper » au Québec, c'est manger…", "« Souper » au Québec, c'est manger…", "«Souper» au Québec, c'est manger…"), options: ["le soir", "à midi", "au petit-déjeuner"], correctIndex: 0 },
+    { kind: "choice", id: "b2u12-t6", prompt: t("« Nonante » en Belgique veut dire…", "« Nonante » en Belgique veut dire…", "«Nonante» en Belgique veut dire…"), options: ["90", "70", "80"], correctIndex: 0 },
+    { kind: "choice", id: "b2u12-t7", prompt: t("Un sous-entendu est…", "Un sous-entendu est…", "Un sous-entendu est…"), options: ["une idée suggérée sans être dite", "un mot étranger", "une faute d'accent"], correctIndex: 0 },
+    { kind: "choice", id: "b2u12-t8", prompt: t("Un jugement fait sans connaître est…", "Un jugement fait sans connaître est…", "Un jugement fait sans connaître est…"), options: ["un préjugé", "un registre", "un malentendu"], correctIndex: 0 },
+    { kind: "choice", id: "b2u12-t9", prompt: t("La Journée internationale de la Francophonie a lieu…", "La Journée internationale de la Francophonie a lieu…", "La Journée internationale de la Francophonie a lieu…"), options: ["le 20 mars", "le 14 juillet", "le 1er mai"], correctIndex: 0 },
+    { kind: "choice", id: "b2u12-t10", prompt: t("« Ce n'est pas qu'ils ___ impolis, mais ils sont pressés. »", "« Ce n'est pas qu'ils ___ impolis, mais ils sont pressés. »", "«Ce n'est pas qu'ils ___ impolis, mais ils sont pressés.»"), options: ["soient", "sont", "seront"], correctIndex: 0 },
+  ],
+  passRatio: 0.7,
+};

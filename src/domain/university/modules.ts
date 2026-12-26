@@ -330,7 +330,7 @@ const BASE_MODULES: UniModule[] = [
       fr: ["Ouvrir et clôturer"],
       ar: ["افتتاح وختام"],
     },
-    relatedUnitIds: ["fr-b2-formal-unit"],
+    relatedUnitIds: ["fr-b2-u08-formel"],
     blocks: [
       {
         heading: { en: "Formulas", fr: "Formules", ar: "صيغ" },

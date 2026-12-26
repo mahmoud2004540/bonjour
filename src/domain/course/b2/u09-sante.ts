@@ -1,0 +1,158 @@
+import { l10n as t, type CourseUnit } from "../types";
+
+export const B2_U09: CourseUnit = {
+  id: "fr-b2-u09-sante",
+  level: "B2",
+  order: 9,
+  title: t("Health, science and ethics", "Santé, science et société", "الصحة والعلم والمجتمع"),
+  theme: t("Discussing medical progress and explaining a process", "Discuter des progrès de la médecine et expliquer un processus", "مناقشة التقدّم الطبي وشرح عملية ما"),
+  canDo: [
+    t("I can explain a process step by step.", "Je peux expliquer un processus étape par étape.", "أستطيع أن أشرح عملية خطوة بخطوة."),
+    t("I can discuss the benefits and limits of an innovation.", "Je peux discuter des bénéfices et des limites d'une innovation.", "أستطيع أن أناقش فوائد ابتكار ما وحدوده."),
+    t("I can place actions precisely in time.", "Je peux situer précisément des actions dans le temps.", "أستطيع أن أحدّد الأحداث في الزمن بدقة."),
+  ],
+  context: t("Dr Lemoine, a general practitioner in a rural area, and Thomas, a computer engineer, discuss a tool that helps doctors read X-rays.", "La docteure Lemoine, généraliste en zone rurale, et Thomas, ingénieur en informatique, discutent d'un outil qui aide les médecins à lire les radiographies.", "تتناقش الدكتورة لوموان، وهي طبيبة عامة في منطقة ريفية، وتوما، وهو مهندس معلوماتية، حول أداة تساعد الأطباء على قراءة صور الأشعة."),
+  dialogue: {
+    title: t("A tool or a replacement?", "Un outil ou un remplaçant ?", "أداة أم بديل؟"),
+    setting: t("In a village medical centre", "Dans une maison de santé de village", "في مركز صحي بقرية"),
+    lines: [
+      { speaker: "Thomas", fr: "Avant que vous ne regardiez l'image, le logiciel l'a déjà comparée à des milliers d'autres." },
+      { speaker: "Dre Lemoine", fr: "C'est impressionnant. Mais que se passe-t-il quand il se trompe ?" },
+      { speaker: "Thomas", fr: "Il signale un degré de confiance. En dessous d'un certain seuil, il demande l'avis d'un médecin." },
+      { speaker: "Dre Lemoine", fr: "Encore faut-il que ce médecin ait le temps ! Ici, je suis seule pour quatre mille habitants. Certains patients se sont habitués à attendre trois semaines." },
+      { speaker: "Thomas", fr: "Justement : à mesure que l'outil progressera, vous gagnerez du temps pour les patients." },
+      { speaker: "Dre Lemoine", fr: "Ou bien on me demandera d'en voir deux fois plus… Hier, une patiente et moi, nous nous sommes parlé pendant vingt minutes. Aucun logiciel n'aurait deviné qu'elle avait perdu son mari." },
+      { speaker: "Thomas", fr: "Je n'ai jamais dit que la machine vous remplacerait." },
+      { speaker: "Dre Lemoine", fr: "D'autres le disent. Et les données ? Une fois qu'elles seront enregistrées, qui y aura accès ?" },
+      { speaker: "Thomas", fr: "Elles sont rendues anonymes, puis conservées en Europe." },
+      { speaker: "Dre Lemoine", fr: "Je suis prête à essayer, jusqu'à ce que nous ayons assez de résultats pour juger. À une condition : que chaque patient soit informé et puisse refuser." },
+      { speaker: "Thomas", fr: "C'est prévu. Et la décision finale vous appartiendra toujours." },
+    ],
+  },
+  comprehension: [
+    { kind: "choice", id: "b2u09-c1", prompt: t("What does the software do when it is not confident?", "Que fait le logiciel quand il n'est pas sûr ?", "ماذا يفعل البرنامج عندما لا يكون واثقًا؟"), options: ["Il demande l'avis d'un médecin.", "Il refuse l'image.", "Il recommence le lendemain."], correctIndex: 0 },
+    { kind: "choice", id: "b2u09-c2", prompt: t("What is the doctor's situation?", "Quelle est la situation de la docteure ?", "ما وضع الطبيبة؟"), options: ["Elle est seule pour quatre mille habitants.", "Elle va prendre sa retraite.", "Elle travaille dans un grand hôpital."], correctIndex: 0 },
+    { kind: "choice", id: "b2u09-c3", prompt: t("Why does she mention the patient she saw yesterday?", "Pourquoi parle-t-elle de la patiente d'hier ?", "لماذا تتحدث عن مريضة الأمس؟"), options: ["Pour montrer l'importance de l'échange humain", "Pour critiquer la patiente", "Pour montrer une erreur du logiciel"], correctIndex: 0 },
+    { kind: "choice", id: "b2u09-c4", prompt: t("On what condition does she accept?", "À quelle condition accepte-t-elle ?", "بأي شرط توافق؟"), options: ["Que les patients soient informés et puissent refuser", "Que l'outil soit gratuit", "Que Thomas reste au village"], correctIndex: 0 },
+  ],
+  vocabulary: [
+    {
+      title: t("Medicine", "La médecine", "الطب"),
+      items: [
+        { fr: "un médecin généraliste", gender: "m", meaning: t("general practitioner", "médecin de famille", "طبيب عام") },
+        { fr: "un dépistage", gender: "m", meaning: t("screening", "recherche d'une maladie avant les symptômes", "فحص للكشف المبكر") },
+        { fr: "un traitement", gender: "m", meaning: t("treatment", "les médicaments et les soins", "علاج") },
+        { fr: "guérir", meaning: t("to recover, to cure", "retrouver la santé / rendre la santé", "يشفى / يشفي") },
+        { fr: "un vaccin", gender: "m", meaning: t("vaccine", "produit qui protège d'une maladie", "لقاح") },
+        { fr: "la prévention", gender: "f", meaning: t("prevention", "actions pour éviter une maladie", "الوقاية") },
+        { fr: "un effet secondaire", gender: "m", meaning: t("side effect", "effet non voulu d'un médicament", "أثر جانبي") },
+        { fr: "les urgences", gender: "pl", meaning: t("A&E, emergency department", "service pour les cas graves", "قسم الطوارئ") },
+      ],
+    },
+    {
+      title: t("Science and ethics", "Science et éthique", "العلم والأخلاقيات"),
+      items: [
+        { fr: "un chercheur / une chercheuse", gender: "m/f", meaning: t("researcher", "personne qui fait de la recherche", "باحث / باحثة") },
+        { fr: "une découverte", gender: "f", meaning: t("discovery", "ce qu'on trouve pour la première fois", "اكتشاف") },
+        { fr: "un essai clinique", gender: "m", meaning: t("clinical trial", "test d'un traitement sur des volontaires", "تجربة سريرية") },
+        { fr: "une donnée", gender: "f", meaning: t("piece of data", "information enregistrée", "معطى / بيانات") },
+        { fr: "le consentement", gender: "m", meaning: t("consent", "l'accord donné librement", "الموافقة") },
+        { fr: "fiable", meaning: t("reliable", "à qui ou à quoi on peut faire confiance", "موثوق") },
+        { fr: "un seuil", gender: "m", meaning: t("threshold", "une limite", "عتبة / حدّ") },
+        { fr: "mettre au point", meaning: t("to develop, to perfect", "créer et améliorer", "يطوّر") },
+      ],
+    },
+  ],
+  grammar: [
+    {
+      id: "b2u09-g1",
+      title: t("Precise time relationships", "Situer une action par rapport à une autre", "تحديد زمن حدث بالنسبة إلى آخر"),
+      explanation: t("Before: avant que (+ ne), jusqu'à ce que, en attendant que + subjunctive; avant de + infinitive. At the same time: pendant que, à mesure que, chaque fois que + indicative. After: après que, une fois que, dès que, aussitôt que + indicative (« après que » takes the indicative!); après + past infinitive.", "Avant : avant que (+ ne), jusqu'à ce que, en attendant que + subjonctif ; avant de + infinitif. En même temps : pendant que, à mesure que, chaque fois que + indicatif. Après : après que, une fois que, dès que, aussitôt que + indicatif (« après que » demande l'indicatif !) ; après + infinitif passé.", "قبل: avant que (+ ne) وjusqu'à ce que وen attendant que + subjonctif، وavant de + المصدر. في الوقت نفسه: pendant que وà mesure que وchaque fois que + indicatif. بعد: après que وune fois que وdès que وaussitôt que + indicatif (تتطلّب «après que» صيغة indicatif!)، وaprès + المصدر الماضي."),
+      table: {
+        head: ["rapport", "expression", "mode"],
+        rows: [
+          ["avant", "avant que, jusqu'à ce que", "subjonctif"],
+          ["pendant", "à mesure que, pendant que", "indicatif"],
+          ["après", "après que, une fois que", "indicatif"],
+        ],
+      },
+      examples: [
+        { fr: "Reste ici jusqu'à ce que je revienne.", gloss: t("Stay here until I come back.", "jusqu'à ce que + subjonctif.", "ابقَ هنا حتى أعود.") },
+        { fr: "Après qu'il est parti, nous avons mangé.", gloss: t("After he left, we ate.", "après que + indicatif.", "بعد أن رحل أكلنا.") },
+      ],
+      watchOut: t("You will often hear « après qu'il soit parti », even from French speakers, but careful writing prefers the indicative.", "On entend souvent « après qu'il soit parti », même chez les francophones, mais l'écrit soigné préfère l'indicatif.", "كثيرًا ما نسمع «après qu'il soit parti» حتى من الناطقين بالفرنسية، لكن الكتابة المعتنى بها تفضّل indicatif."),
+    },
+    {
+      id: "b2u09-g2",
+      title: t("Agreement of the participle with reflexive verbs", "L'accord du participe des verbes pronominaux", "مطابقة اسم المفعول في الأفعال الانعكاسية"),
+      explanation: t("Ask: is « se » the direct object? Yes → agreement: « Elle s'est lavée ». If a direct object follows, no agreement: « Elle s'est lavé les mains ». If « se » is indirect (parler à, téléphoner à, plaire à…), no agreement: « Elles se sont parlé ». Verbs that are always reflexive agree with the subject: « Elle s'est souvenue ».", "Demandez-vous : « se » est-il COD ? Oui → accord : « Elle s'est lavée ». Si un COD suit, pas d'accord : « Elle s'est lavé les mains ». Si « se » est COI (parler à, téléphoner à, plaire à…), pas d'accord : « Elles se sont parlé ». Les verbes toujours pronominaux s'accordent avec le sujet : « Elle s'est souvenue ».", "اسأل نفسك: هل «se» مفعول به مباشر؟ نعم ← مطابقة: «Elle s'est lavée». وإذا تبعه مفعول مباشر فلا مطابقة: «Elle s'est lavé les mains». وإذا كانت «se» غير مباشرة (parler à وtéléphoner à وplaire à…) فلا مطابقة: «Elles se sont parlé». والأفعال الانعكاسية دائمًا تتطابق مع الفاعل: «Elle s'est souvenue»."),
+      table: {
+        head: ["phrase", "« se »", "accord"],
+        rows: [
+          ["Elles se sont rencontrées.", "COD", "oui"],
+          ["Elles se sont écrit.", "COI", "non"],
+          ["Elle s'est cassé la jambe.", "COD après le verbe", "non"],
+          ["La jambe qu'elle s'est cassée", "COD avant le verbe", "oui"],
+        ],
+      },
+      examples: [
+        { fr: "Ils se sont téléphoné hier.", gloss: t("They phoned each other yesterday.", "téléphoner à quelqu'un → COI.", "اتصل أحدهما بالآخر أمس.") },
+        { fr: "Nous nous sommes trompés de route.", gloss: t("We took the wrong road.", "accord avec le sujet.", "أخطأنا الطريق.") },
+      ],
+    },
+  ],
+  pronunciation: {
+    title: t("Scientific words", "Les mots scientifiques", "الكلمات العلمية"),
+    explanation: t("-logie is [lɔʒi]: « biologie »; ch may be [k] in words of Greek origin: « psychologie » [psikɔlɔʒi], « technologie », « chronique », but [ʃ] in « chimie », « chirurgie », « recherche ». The p of « psy- » is pronounced.", "-logie se dit [lɔʒi] : « biologie » ; ch se prononce souvent [k] dans les mots d'origine grecque : « psychologie » [psikɔlɔʒi], « technologie », « chronique », mais [ʃ] dans « chimie », « chirurgie », « recherche ». Le p de « psy- » se prononce.", "تُنطق -logie [lɔʒi]: «biologie». وكثيرًا ما تُنطق ch [k] في الكلمات ذات الأصل اليوناني: «psychologie» [psikɔlɔʒi] و«technologie» و«chronique»، لكنها [ʃ] في «chimie» و«chirurgie» و«recherche». ويُنطق حرف p في «psy-»."),
+    examples: ["la technologie médicale", "un psychologue", "la recherche en chimie", "une maladie chronique"],
+  },
+  culture: {
+    title: t("Health care in France", "Se soigner en France", "العلاج في فرنسا"),
+    body: t("The « Sécurité sociale », created in 1945, covers part of the cost of care; a « mutuelle » (complementary insurance) generally pays the rest. You present your « carte Vitale » at the pharmacy or the doctor's. Many areas lack doctors: they are called « déserts médicaux ». Useful numbers: 15 for medical emergencies (SAMU), 112 throughout Europe. Bioethics laws, regularly revised, follow opinions from a National Consultative Ethics Committee, created in 1983.", "La Sécurité sociale, créée en 1945, rembourse une partie des soins ; une mutuelle (assurance complémentaire) paie en général le reste. On présente sa carte Vitale à la pharmacie ou chez le médecin. Beaucoup de régions manquent de médecins : on parle de « déserts médicaux ». Numéros utiles : le 15 pour une urgence médicale (SAMU), le 112 dans toute l'Europe. Les lois de bioéthique, régulièrement révisées, s'appuient sur les avis d'un Comité consultatif national d'éthique, créé en 1983.", "تعوّض «Sécurité sociale» التي أُنشئت عام 1945 جزءًا من تكاليف العلاج، وتدفع «mutuelle» (التأمين التكميلي) الباقي عادةً. وتُقدَّم «carte Vitale» في الصيدلية أو عند الطبيب. وتعاني مناطق كثيرة نقصًا في الأطباء وتُسمى «déserts médicaux». أرقام مفيدة: 15 للطوارئ الطبية (SAMU) و112 في كل أوروبا. وتستند قوانين أخلاقيات الأحياء التي تُراجع بانتظام إلى آراء لجنة وطنية استشارية أُنشئت عام 1983."),
+  },
+  practice: [
+    { kind: "fill", id: "b2u09-p1", prompt: t("Subjunctive.", "Subjonctif.", "subjonctif."), sentence: "Je t'attendrai jusqu'à ce que tu ___ (finir).", answers: ["finisses"] },
+    { kind: "fill", id: "b2u09-p2", prompt: t("Subjunctive.", "Subjonctif.", "subjonctif."), sentence: "Partons avant qu'il ne ___ (pleuvoir).", answers: ["pleuve"] },
+    { kind: "fill", id: "b2u09-p3", prompt: t("Indicative after « une fois que »: future perfect.", "Indicatif après « une fois que » : futur antérieur.", "indicatif بعد «une fois que»: المستقبل التام."), sentence: "Une fois que vous ___ (signer), nous commencerons.", answers: ["aurez signé"] },
+    { kind: "fill", id: "b2u09-p4", prompt: t("Make the participle agree if necessary.", "Accordez le participe si nécessaire.", "طابق اسم المفعول عند الضرورة."), sentence: "Elles se sont ___ (téléphoner) tous les soirs.", answers: ["téléphoné"] },
+    { kind: "fill", id: "b2u09-p5", prompt: t("Make the participle agree if necessary.", "Accordez le participe si nécessaire.", "طابق اسم المفعول عند الضرورة."), sentence: "Marie s'est ___ (couper) le doigt.", answers: ["coupé"] },
+    { kind: "fill", id: "b2u09-p6", prompt: t("Make the participle agree if necessary.", "Accordez le participe si nécessaire.", "طابق اسم المفعول عند الضرورة."), sentence: "Mes sœurs se sont ___ (lever) tôt.", answers: ["levées"] },
+    { kind: "choice", id: "b2u09-p7", prompt: t("« ___ que le temps passait, il s'inquiétait. »", "« ___ que le temps passait, il s'inquiétait. »", "«___ que le temps passait, il s'inquiétait.»"), options: ["À mesure", "Avant", "Jusqu'à"], correctIndex: 0 },
+    { kind: "choice", id: "b2u09-p8", prompt: t("« Après ___, il s'est reposé. »", "« Après ___, il s'est reposé. »", "«Après ___, il s'est reposé.»"), options: ["avoir mangé", "qu'il mange", "manger"], correctIndex: 0 },
+    { kind: "choice", id: "b2u09-p9", prompt: t("Choose the correct sentence.", "Choisissez la phrase correcte.", "اختر الجملة الصحيحة."), options: ["Elles se sont parlé longtemps.", "Elles se sont parlées longtemps.", "Elles s'ont parlé longtemps."], correctIndex: 0 },
+    { kind: "order", id: "b2u09-p10", prompt: t("Put the words in order.", "Remettez les mots dans l'ordre.", "رتّب الكلمات."), answer: "Reste ici jusqu'à ce que je revienne." },
+    { kind: "order", id: "b2u09-p11", prompt: t("Put the words in order.", "Remettez les mots dans l'ordre.", "رتّب الكلمات."), answer: "Nous nous sommes trompés de route." },
+  ],
+  production: {
+    prompt: t("« Peut-on confier notre santé à des machines ? » Write a structured article (about 250 words): context, benefits, risks, conditions to respect, personal conclusion.", "« Peut-on confier notre santé à des machines ? » Écrivez un article structuré (environ 250 mots) : contexte, bénéfices, risques, conditions à respecter, conclusion personnelle.", "«Peut-on confier notre santé à des machines ?» اكتب مقالًا منظّمًا (حوالي 250 كلمة): السياق والفوائد والمخاطر والشروط الواجب احترامها وخاتمة شخصية."),
+    model: "Votre médecin de demain sera-t-il un logiciel ? La question peut faire sourire, et pourtant, certains programmes lisent déjà des radiographies avec une précision étonnante.\nLes bénéfices sont réels. Dans les régions qui manquent de spécialistes, ces outils permettent de repérer plus tôt une maladie, avant même que le patient n'en ressente les effets. Ils ne se fatiguent pas et peuvent comparer en quelques secondes des milliers d'images. À mesure qu'ils progressent, ils pourraient libérer du temps pour l'écoute.\nCependant, une machine n'est jamais neutre. Si elle a été entraînée avec des données incomplètes, elle se trompera plus souvent pour certaines personnes. Par ailleurs, qui serait responsable en cas d'erreur : le médecin, l'hôpital ou le fabricant ? Enfin, soigner ne se réduit pas à calculer. Ma tante s'est souvenue toute sa vie du médecin qui lui avait pris la main avant une opération ; elle avait oublié le nom de l'appareil.\nIl me semble donc que trois conditions s'imposent. Le patient doit être informé et donner son accord. La décision finale doit revenir à un être humain. Quant aux données, elles doivent être protégées jusqu'à ce qu'elles soient effacées.\nÀ ces conditions, je ferais confiance à la machine, comme on fait confiance à un bon instrument. Mais c'est au musicien que je confierais ma santé.",
+    checklist: [
+      t("I presented benefits and risks.", "J'ai présenté des bénéfices et des risques.", "عرضت الفوائد والمخاطر."),
+      t("I used two time conjunctions with the right mood.", "J'ai utilisé deux conjonctions de temps avec le bon mode.", "استخدمت رابطي زمن بالصيغة الصحيحة."),
+      t("I checked reflexive verb agreements.", "J'ai vérifié l'accord des verbes pronominaux.", "راجعت مطابقة الأفعال الانعكاسية."),
+      t("I set out clear conditions.", "J'ai posé des conditions claires.", "وضعت شروطًا واضحة."),
+    ],
+  },
+  task: {
+    title: t("Explain a process", "Expliquer un processus", "اشرح عملية"),
+    brief: t("Choose a process you know (how a vaccine works, how coffee is made, how a phone is repaired). Explain it aloud in two minutes to someone who knows nothing about it, using « avant que », « à mesure que », « une fois que » and « jusqu'à ce que ».", "Choisissez un processus que vous connaissez (l'action d'un vaccin, la fabrication du café, la réparation d'un téléphone). Expliquez-le à voix haute en deux minutes à quelqu'un qui n'y connaît rien, avec « avant que », « à mesure que », « une fois que » et « jusqu'à ce que ».", "اختر عملية تعرفها (كيف يعمل اللقاح أو صنع القهوة أو إصلاح هاتف). اشرحها بصوت عالٍ في دقيقتين لشخص لا يعرف عنها شيئًا مستخدمًا «avant que» و«à mesure que» و«une fois que» و«jusqu'à ce que»."),
+    checklist: [
+      t("The steps are clear.", "Les étapes sont claires.", "الخطوات واضحة."),
+      t("I used the four expressions.", "J'ai utilisé les quatre expressions.", "استخدمت التعابير الأربعة."),
+      t("I explained difficult words.", "J'ai expliqué les mots difficiles.", "شرحت الكلمات الصعبة."),
+    ],
+  },
+  test: [
+    { kind: "choice", id: "b2u09-t1", prompt: t("« Dépêche-toi avant que le magasin ne ___. »", "« Dépêche-toi avant que le magasin ne ___. »", "«Dépêche-toi avant que le magasin ne ___.»"), options: ["ferme", "fermera", "fermait"], correctIndex: 0 },
+    { kind: "choice", id: "b2u09-t2", prompt: t("« Après que le médecin ___, elle s'est endormie. »", "« Après que le médecin ___, elle s'est endormie. »", "«Après que le médecin ___, elle s'est endormie.»"), options: ["est parti", "soit parti", "parte"], correctIndex: 0 },
+    { kind: "choice", id: "b2u09-t3", prompt: t("« Ils se sont ___ la main. »", "« Ils se sont ___ la main. »", "«Ils se sont ___ la main.»"), options: ["serré", "serrés", "serrer"], correctIndex: 0 },
+    { kind: "choice", id: "b2u09-t4", prompt: t("« Elle s'est ___ de son rendez-vous. »", "« Elle s'est ___ de son rendez-vous. »", "«Elle s'est ___ de son rendez-vous.»"), options: ["souvenue", "souvenu", "souvenir"], correctIndex: 0 },
+    { kind: "choice", id: "b2u09-t5", prompt: t("« Attends que je ___ prêt. »", "« Attends que je ___ prêt. »", "«Attends que je ___ prêt.»"), options: ["sois", "suis", "serai"], correctIndex: 0 },
+    { kind: "choice", id: "b2u09-t6", prompt: t("« Chaque fois qu'il ___ malade, il m'appelle. »", "« Chaque fois qu'il ___ malade, il m'appelle. »", "«Chaque fois qu'il ___ malade, il m'appelle.»"), options: ["est", "soit", "serait"], correctIndex: 0 },
+    { kind: "choice", id: "b2u09-t7", prompt: t("Le dépistage sert à…", "Le dépistage sert à…", "Le dépistage sert à…"), options: ["trouver une maladie tôt", "guérir une maladie", "payer des soins"], correctIndex: 0 },
+    { kind: "choice", id: "b2u09-t8", prompt: t("« Mettre au point un vaccin », c'est…", "« Mettre au point un vaccin », c'est…", "«Mettre au point un vaccin», c'est…"), options: ["le créer et l'améliorer", "le refuser", "l'acheter"], correctIndex: 0 },
+    { kind: "choice", id: "b2u09-t9", prompt: t("Un « désert médical » est…", "Un « désert médical » est…", "Un «désert médical» est…"), options: ["une zone qui manque de médecins", "un hôpital fermé le week-end", "une région sans pharmacie en été"], correctIndex: 0 },
+    { kind: "choice", id: "b2u09-t10", prompt: t("En France, pour une urgence médicale, on appelle…", "En France, pour une urgence médicale, on appelle…", "En France, pour une urgence médicale, on appelle…"), options: ["le 15", "le 10", "le 20"], correctIndex: 0 },
+  ],
+  passRatio: 0.7,
+};

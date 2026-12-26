@@ -11,7 +11,7 @@ https://mahmoud2004540.github.io/bonjour/en/
 ## What works now
 
 - Interface in English, French and Arabic (RTL), light and dark
-- Placement → profile → dashboard → sequential path, A1 to C2 (full syllabus for A1, A2 and B1)
+- Placement → profile → dashboard → sequential path, A1 to C2 (full syllabus for A1 to B2)
 - Vocabulary with spaced review, grammar, listening, writing, pronunciation, DELF/DALF mock exams
 - Accounts and progress sync when Supabase keys are set (`supabase/README.md`); otherwise
   progress stays on the device, with backup in Settings

@@ -69,7 +69,7 @@ vocabulary → grammar (tables, examples, common errors) → pronunciation → c
 self-check → real-life task (self-assessed) → unit test (70% to pass; answers revealed only after a
 pass). Explanations in English, French and Arabic.
 
-- Old A1, A2 and B1 lesson links redirect to the replacing unit; completed old lessons carry over.
+- Old A1 to B2 lesson links redirect to the replacing unit; completed old lessons carry over.
 - Content tests (`tests/course.test.ts`) check translations, item validity and a list of common
   French errors in all model French.
 
@@ -118,6 +118,27 @@ A complete B1 curriculum in the same format replaces the earlier B1 lessons
 | 12 | Projets et engagement | future perfect, unreal past, conditions |
 | 13 | Bilan B1 | DELF B1 format review (four skills) |
 
+## B2 syllabus (Dec 2026)
+
+A complete B2 curriculum in the same format replaces the earlier B2 lessons
+(`src/domain/course/b2/`), 13 units:
+
+| # | Unit | Grammar focus |
+|---|------|---------------|
+| 1 | D'une génération à l'autre | past subjunctive, plus… plus… |
+| 2 | S'informer aujourd'hui | conditional for unconfirmed news, citing sources |
+| 3 | Le travail en mutation | participles, gerund, verbal adjective |
+| 4 | La ville de demain | nuanced cause, consequence and intensity |
+| 5 | Climat et responsabilités | conditions beyond « si », que… ou non, tant que |
+| 6 | École et égalité des chances | quel que / quoi que, commenting on figures |
+| 7 | Argumenter et réfuter | degrees of certainty, concession then refutation |
+| 8 | Écrits formels et réclamations | formal register, complaint plan |
+| 9 | Santé, science et société | time clauses, agreement of reflexive verbs |
+| 10 | Histoire et mémoire | recognising the passé simple, past time markers |
+| 11 | Économie et consommation | faire / laisser + infinitive, passive reflexive |
+| 12 | Langues et cultures | subjunctive in relative clauses, registers |
+| 13 | Bilan B2 | DELF B2 format review (four skills) |
+
 ## Accounts (Oct 2026)
 
 - The first screen is sign-in. With Supabase configured, every page except sign-in, sign-up,
@@ -147,7 +168,7 @@ A complete B1 curriculum in the same format replaces the earlier B1 lessons
 
 ## Remaining
 
-- B2–C2 syllabus in the same format (earlier lessons stay in place until then)
+- C1–C2 syllabus in the same format (earlier lessons stay in place until then)
 - Native-speaker recordings for dialogues (currently browser speech synthesis)
 - Visual regression snapshots (screenshot diffs) once the design stabilises
 
