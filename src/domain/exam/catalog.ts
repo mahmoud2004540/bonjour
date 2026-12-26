@@ -55,29 +55,29 @@ export const EXAM_BLUEPRINTS: ExamBlueprint[] = [
     durationMinutes: 80,
     passNote: {
       en: "Official pass is decided by the exam center (typically 50/100 with skill minima).",
-      fr: "La reussite officielle est decidee par le centre d'examen.",
-      ar: "النجاح الرسمي يقرره مركز الامتحان (غالبًا 50/100 مع حد ادنى لكل مهارة).",
+      fr: "La réussite officielle est décidée par le centre d'examen.",
+      ar: "النجاح الرسمي يقرره مركز الامتحان (غالبًا 50/100 مع حد أدنى لكل مهارة).",
     },
     skills: [
-      skillBlock("listening", "Listening", "Comprehension orale", "استماع", "Short audio, simple questions", "Courts enregistrements", "تسجيلات قصيرة"),
-      skillBlock("reading", "Reading", "Comprehension ecrite", "قراءة", "Signs and short texts", "Panneaux et textes courts", "لافتات ونصوص قصيرة"),
-      skillBlock("writing", "Writing", "Production ecrite", "كتابة", "Form or short message", "Formulaire ou message court", "استمارة او رسالة قصيرة"),
-      skillBlock("speaking", "Speaking", "Production orale", "تحدث", "Introduce yourself", "Se presenter", "تقديم النفس"),
+      skillBlock("listening", "Listening", "Compréhension orale", "استماع", "Short audio, simple questions", "Courts enregistrements", "تسجيلات قصيرة"),
+      skillBlock("reading", "Reading", "Compréhension écrite", "قراءة", "Signs and short texts", "Panneaux et textes courts", "لافتات ونصوص قصيرة"),
+      skillBlock("writing", "Writing", "Production écrite", "كتابة", "Form or short message", "Formulaire ou message court", "استمارة أو رسالة قصيرة"),
+      skillBlock("speaking", "Speaking", "Production orale", "تحدث", "Introduce yourself", "Se présenter", "تقديم النفس"),
     ],
     readinessChecklist: {
       en: ["Greet and introduce yourself", "Understand prices and times", "Write 3-5 simple sentences", "Order at a cafe"],
-      fr: ["Saluer et se presenter", "Comprendre prix et horaires", "Ecrire 3 a 5 phrases", "Commander au cafe"],
-      ar: ["تحية وتقديم النفس", "فهم الاسعار والوقت", "كتابة 3-5 جمل", "الطلب في مقهى"],
+      fr: ["Saluer et se présenter", "Comprendre prix et horaires", "Écrire 3 à 5 phrases", "Commander au café"],
+      ar: ["تحية وتقديم النفس", "فهم الأسعار والوقت", "كتابة 3-5 جمل", "الطلب في مقهى"],
     },
     mock: [
       {
         id: "a1-r1",
         skill: "reading",
-        stimulus: "Cafe du Parc — Ouvert de 8h a 19h. Un cafe : 2 euros. Wi-Fi gratuit.",
+        stimulus: "Café du Parc — Ouvert de 8 h à 19 h. Un café : 2 euros. Wi-Fi gratuit.",
         prompt: {
           en: "Until what time is the cafe open?",
-          fr: "Jusqu'a quelle heure le cafe est-il ouvert ?",
-          ar: "المقهى مفتوح حتى اي ساعة؟",
+          fr: "Jusqu'à quelle heure le café est-il ouvert ?",
+          ar: "المقهى مفتوح حتى أي ساعة؟",
         },
         options: {
           en: ["8h", "12h", "19h", "22h"],
@@ -89,11 +89,11 @@ export const EXAM_BLUEPRINTS: ExamBlueprint[] = [
       {
         id: "a1-l1",
         skill: "listening",
-        stimulus: "Bonjour, je m'appelle Nora. J'habite a Lyon. J'ai vingt ans.",
+        stimulus: "Bonjour, je m'appelle Nora. J'habite à Lyon. J'ai vingt ans.",
         prompt: {
           en: "Where does she live?",
-          fr: "Ou habite-t-elle ?",
-          ar: "اين تسكن؟",
+          fr: "Où habite-t-elle ?",
+          ar: "أين تسكن؟",
         },
         options: {
           en: ["Paris", "Lyon", "Nice", "Lille"],
@@ -107,13 +107,13 @@ export const EXAM_BLUEPRINTS: ExamBlueprint[] = [
         skill: "writing",
         prompt: {
           en: "Write a short postcard: name, city, one activity.",
-          fr: "Ecrivez une courte carte : nom, ville, une activite.",
+          fr: "Écrivez une courte carte : nom, ville, une activité.",
           ar: "اكتب بطاقة قصيرة: الاسم، المدينة، نشاط واحد.",
         },
         modelHint: {
-          en: "Example: Bonjour ! Je m'appelle Sara. J'habite au Caire. Aujourd'hui je visite un musee. A bientot !",
+          en: "Example: Bonjour ! Je m'appelle Sara. J'habite àu Caire. Aujourd'hui je visite un musée. À bientôt !",
           fr: "Exemple : Bonjour ! Je m'appelle Sara...",
-          ar: "مثال: Bonjour ! Je m'appelle Sara. J'habite au Caire...",
+          ar: "مثال: Bonjour ! Je m'appelle Sara. J'habite àu Caire...",
         },
       },
       {
@@ -121,13 +121,13 @@ export const EXAM_BLUEPRINTS: ExamBlueprint[] = [
         skill: "speaking",
         prompt: {
           en: "Practice aloud: introduce yourself (name, age, city).",
-          fr: "A voix haute : presente-toi.",
-          ar: "تمرن بصوت عال: قدم نفسك.",
+          fr: "À voix haute : présente-toi.",
+          ar: "تمرن بصوت عالٍ: قدم نفسك.",
         },
         modelHint: {
-          en: "Bonjour, je m'appelle... J'ai ... ans. J'habite a...",
+          en: "Bonjour, je m'appelle... J'ai ... ans. J'habite à...",
           fr: "Bonjour, je m'appelle...",
-          ar: "Bonjour, je m'appelle... J'ai ... ans. J'habite a...",
+          ar: "Bonjour, je m'appelle... J'ai ... ans. J'habite à...",
         },
       },
     ],
@@ -142,22 +142,22 @@ export const EXAM_BLUEPRINTS: ExamBlueprint[] = [
       ar: "الدرجة الرسمية من مركز الامتحان؛ هنا تبني عادة الامتحان.",
     },
     skills: [
-      skillBlock("listening", "Listening", "Comprehension orale", "استماع", "Daily situations", "Situations du quotidien", "مواقف يومية"),
-      skillBlock("reading", "Reading", "Comprehension ecrite", "قراءة", "Emails and ads", "Mails et annonces", "رسائل واعلانات"),
-      skillBlock("writing", "Writing", "Production ecrite", "كتابة", "Short letter or message", "Lettre ou message court", "رسالة قصيرة"),
-      skillBlock("speaking", "Speaking", "Production orale", "تحدث", "Describe and interact", "Decrire et interagir", "وصف وتفاعل"),
+      skillBlock("listening", "Listening", "Compréhension orale", "استماع", "Daily situations", "Situations du quotidien", "مواقف يومية"),
+      skillBlock("reading", "Reading", "Compréhension écrite", "قراءة", "Emails and ads", "Mails et annonces", "رسائل وإعلانات"),
+      skillBlock("writing", "Writing", "Production écrite", "كتابة", "Short letter or message", "Lettre ou message court", "رسالة قصيرة"),
+      skillBlock("speaking", "Speaking", "Production orale", "تحدث", "Describe and interact", "Décrire et interagir", "وصف وتفاعل"),
     ],
     readinessChecklist: {
       en: ["Talk about past weekend", "Book an appointment", "Write a short formal message", "Understand announcements"],
-      fr: ["Parler du week-end", "Prendre rendez-vous", "Ecrire un message simple", "Comprendre une annonce"],
-      ar: ["الحديث عن نهاية الاسبوع", "حجز موعد", "كتابة رسالة بسيطة", "فهم اعلان"],
+      fr: ["Parler du week-end", "Prendre rendez-vous", "Écrire un message simple", "Comprendre une annonce"],
+      ar: ["الحديث عن نهاية الأسبوع", "حجز موعد", "كتابة رسالة بسيطة", "فهم إعلان"],
     },
     mock: [
       {
         id: "a2-r1",
         skill: "reading",
         stimulus:
-          "Madame, Monsieur, Je souhaiterais reserver une chambre pour le 12 mars. Cordialement, Karim.",
+          "Madame, Monsieur, Je souhaiterais réserver une chambre pour le 12 mars. Cordialement, Karim.",
         prompt: {
           en: "What does Karim want?",
           fr: "Que souhaite Karim ?",
@@ -166,7 +166,7 @@ export const EXAM_BLUEPRINTS: ExamBlueprint[] = [
         options: {
           en: ["A job", "A room", "A ticket", "A visa"],
           fr: ["Un travail", "Une chambre", "Un billet", "Un visa"],
-          ar: ["وظيفة", "غرفة", "تذكرة", "تاشيرة"],
+          ar: ["وظيفة", "غرفة", "تذكرة", "تأشيرة"],
         },
         correctIndex: 1,
       },
@@ -174,7 +174,7 @@ export const EXAM_BLUEPRINTS: ExamBlueprint[] = [
         id: "a2-l1",
         skill: "listening",
         stimulus:
-          "Allô ? Oui, bonjour. Je voudrais un rendez-vous mardi matin a dix heures, s'il vous plait.",
+          "Allô ? Oui, bonjour. Je voudrais un rendez-vous mardi matin à dix heures, s'il vous plaît.",
         prompt: {
           en: "When is the appointment?",
           fr: "Quand est le rendez-vous ?",
@@ -183,7 +183,7 @@ export const EXAM_BLUEPRINTS: ExamBlueprint[] = [
         options: {
           en: ["Monday evening", "Tuesday morning", "Friday night", "Sunday"],
           fr: ["Lundi soir", "Mardi matin", "Vendredi soir", "Dimanche"],
-          ar: ["الاثنين مساء", "الثلاثاء صباحًا", "الجمعة ليلًا", "الاحد"],
+          ar: ["الاثنين مساء", "الثلاثاء صباحًا", "الجمعة ليلًا", "الأحد"],
         },
         correctIndex: 1,
       },
@@ -192,11 +192,11 @@ export const EXAM_BLUEPRINTS: ExamBlueprint[] = [
         skill: "writing",
         prompt: {
           en: "Write 40-60 words: invite a friend to the cinema.",
-          fr: "Ecrivez 40 a 60 mots : invitation au cinema.",
+          fr: "Écrivez 40 à 60 mots : invitation au cinéma.",
           ar: "اكتب 40-60 كلمة: دعوة لصديق للسينما.",
         },
         modelHint: {
-          en: "Use: Salut, est-ce que tu es libre..., on se retrouve a...",
+          en: "Use: Salut, est-ce que tu es libre..., on se retrouve à...",
           fr: "Utilisez : Salut, est-ce que tu es libre...",
           ar: "استخدم: Salut, est-ce que tu es libre...",
         },
@@ -206,7 +206,7 @@ export const EXAM_BLUEPRINTS: ExamBlueprint[] = [
         skill: "speaking",
         prompt: {
           en: "Describe your daily routine in 1 minute.",
-          fr: "Decris ta journee en une minute.",
+          fr: "Décris ta journée en une minute.",
           ar: "صف يومك في دقيقة.",
         },
         modelHint: {
@@ -223,35 +223,35 @@ export const EXAM_BLUEPRINTS: ExamBlueprint[] = [
     durationMinutes: 120,
     passNote: {
       en: "B1 is often required for residency or some school paths — take it at an official center.",
-      fr: "Le B1 est souvent exige pour certaines demarches — passez-le en centre officiel.",
-      ar: "B1 مطلوب كثيرًا للاقامة او مسارات دراسية — الامتحان في مركز رسمي.",
+      fr: "Le B1 est souvent exigé pour certaines démarches — passez-le en centre officiel.",
+      ar: "B1 مطلوب كثيرًا للإقامة أو مسارات دراسية — الامتحان في مركز رسمي.",
     },
     skills: [
-      skillBlock("listening", "Listening", "Comprehension orale", "استماع", "Interviews and radio", "Interviews et radio", "مقابلات واذاعة"),
-      skillBlock("reading", "Reading", "Comprehension ecrite", "قراءة", "Articles and opinions", "Articles et opinions", "مقالات واراء"),
-      skillBlock("writing", "Writing", "Production ecrite", "كتابة", "Essay expressing opinion", "Essai d'opinion", "مقال راي"),
-      skillBlock("speaking", "Speaking", "Production orale", "تحدث", "Defend a point of view", "Defendre un point de vue", "الدفاع عن راي"),
+      skillBlock("listening", "Listening", "Compréhension orale", "استماع", "Interviews and radio", "Interviews et radio", "مقابلات وإذاعة"),
+      skillBlock("reading", "Reading", "Compréhension écrite", "قراءة", "Articles and opinions", "Articles et opinions", "مقالات وآراء"),
+      skillBlock("writing", "Writing", "Production écrite", "كتابة", "Essay expressing opinion", "Essai d'opinion", "مقال رأي"),
+      skillBlock("speaking", "Speaking", "Production orale", "تحدث", "Defend a point of view", "Défendre un point de vue", "الدفاع عن رأي"),
     ],
     readinessChecklist: {
       en: ["Argue a simple opinion", "Narrate past events", "Understand news-like texts", "Handle unexpected questions"],
-      fr: ["Argumenter simplement", "Raconter au passe", "Comprendre un texte d'actu", "Gerer des questions"],
-      ar: ["التعبير عن راي بالحجج", "سرد احداث ماضية", "فهم نص اخباري", "التعامل مع اسئلة مفاجئة"],
+      fr: ["Argumenter simplement", "Raconter au passé", "Comprendre un texte d'actu", "Gérer des questions"],
+      ar: ["التعبير عن رأي بالحجج", "سرد أحداث ماضية", "فهم نص إخباري", "التعامل مع أسئلة مفاجئة"],
     },
     mock: [
       {
         id: "b1-r1",
         skill: "reading",
         stimulus:
-          "A mon avis, apprendre une langue demande de la regularite. Il ne suffit pas de memoriser des listes. Il faut aussi parler et ecrire chaque jour.",
+          "À mon avis, apprendre une langue demande de la régularité. Il ne suffit pas de mémoriser des listes. Il faut aussi parler et écrire chaque jour.",
         prompt: {
           en: "Main idea?",
-          fr: "Idee principale ?",
+          fr: "Idée principale ?",
           ar: "الفكرة الرئيسية؟",
         },
         options: {
           en: ["Only lists matter", "Regular multi-skill practice", "Never speak", "Exams are useless"],
-          fr: ["Seules les listes", "Pratique reguliere", "Ne jamais parler", "Examens inutiles"],
-          ar: ["القوائم فقط", "ممارسة منتظمة لمهارات متعددة", "لا تتكلم ابدًا", "الامتحانات بلا فائدة"],
+          fr: ["Seules les listes", "Pratique régulière", "Ne jamais parler", "Examens inutiles"],
+          ar: ["القوائم فقط", "ممارسة منتظمة لمهارات متعددة", "لا تتكلم أبدًا", "الامتحانات بلا فائدة"],
         },
         correctIndex: 1,
       },
@@ -261,12 +261,12 @@ export const EXAM_BLUEPRINTS: ExamBlueprint[] = [
         prompt: {
           en: "160-180 words: Is it better to study alone or in a group? Why?",
           fr: "160-180 mots : seul ou en groupe ?",
-          ar: "160-180 كلمة: الدراسة وحدك ام في مجموعة؟",
+          ar: "160-180 كلمة: الدراسة وحدك أم في مجموعة؟",
         },
         modelHint: {
-          en: "Structure: intro, two arguments, conclusion with 'a mon avis'.",
+          en: "Structure: intro, two arguments, conclusion with 'à mon avis'.",
           fr: "Structure : intro, deux arguments, conclusion.",
-          ar: "مقدمة، حجيتان، خاتمة مع a mon avis.",
+          ar: "مقدمة، حجتان، خاتمة مع à mon avis.",
         },
       },
       {
@@ -274,7 +274,7 @@ export const EXAM_BLUEPRINTS: ExamBlueprint[] = [
         skill: "speaking",
         prompt: {
           en: "Defend: 'Social media helps language learning.' 2 minutes.",
-          fr: "Defendez : les reseaux aident a apprendre. 2 minutes.",
+          fr: "Défendez : les réseaux aident à apprendre. 2 minutes.",
           ar: "دافع عن: وسائل التواصل تساعد على تعلم اللغة. دقيقتان.",
         },
         modelHint: {
@@ -291,34 +291,34 @@ export const EXAM_BLUEPRINTS: ExamBlueprint[] = [
     durationMinutes: 150,
     passNote: {
       en: "B2 is a common university entry level in French-speaking contexts.",
-      fr: "Le B2 est un niveau frequent pour l'universite.",
+      fr: "Le B2 est un niveau fréquent pour l'université.",
       ar: "B2 شائع لدخول الجامعات الناطقة بالفرنسية.",
     },
     skills: [
-      skillBlock("listening", "Listening", "Comprehension orale", "استماع", "Longer documents", "Documents longs", "مقاطع اطول"),
-      skillBlock("reading", "Reading", "Comprehension ecrite", "قراءة", "Complex argumentation", "Argumentation complexe", "حجاج معقد"),
-      skillBlock("writing", "Writing", "Production ecrite", "كتابة", "Structured essay", "Essai structure", "مقال منظم"),
-      skillBlock("speaking", "Speaking", "Production orale", "تحدث", "Present and debate", "Expose et debat", "عرض ونقاش"),
+      skillBlock("listening", "Listening", "Compréhension orale", "استماع", "Longer documents", "Documents longs", "مقاطع أطول"),
+      skillBlock("reading", "Reading", "Compréhension écrite", "قراءة", "Complex argumentation", "Argumentation complexe", "حجاج معقد"),
+      skillBlock("writing", "Writing", "Production écrite", "كتابة", "Structured essay", "Essai structuré", "مقال منظم"),
+      skillBlock("speaking", "Speaking", "Production orale", "تحدث", "Present and debate", "Exposé et débat", "عرض ونقاش"),
     ],
     readinessChecklist: {
       en: ["Synthesize two documents", "Clear oral presentation", "Nuanced opinion writing", "Follow fast speech"],
-      fr: ["Synthetiser deux documents", "Expose clair", "Opinion nuancee", "Suivre un debit rapide"],
-      ar: ["تلخيص وثيقتين", "عرض شفهي واضح", "كتابة راي متوازن", "متابعة كلام سريع"],
+      fr: ["Synthétiser deux documents", "Exposé clair", "Opinion nuancée", "Suivre un débit rapide"],
+      ar: ["تلخيص وثيقتين", "عرض شفهي واضح", "كتابة رأي متوازن", "متابعة كلام سريع"],
     },
     mock: [
       {
         id: "b2-r1",
         skill: "reading",
         stimulus:
-          "Si le teletravail offre de la flexibilite, il peut aussi isoler les salaries. Les entreprises doivent donc trouver un equilibre entre liberte et cohesion d'equipe.",
+          "Si le télétravail offre de la flexibilité, il peut aussi isoler les salariés. Les entreprises doivent donc trouver un équilibre entre liberté et cohésion d'équipe.",
         prompt: {
           en: "The author mainly stresses...",
           fr: "L'auteur insiste surtout sur...",
-          ar: "الكاتب يشدد اساسًا على...",
+          ar: "الكاتب يشدد أساسًا على...",
         },
         options: {
           en: ["Only benefits", "Only risks", "Need for balance", "Banning remote work"],
-          fr: ["Seuls les avantages", "Seuls les risques", "Un equilibre", "Interdire le teletravail"],
+          fr: ["Seuls les avantages", "Seuls les risques", "Un équilibre", "Interdire le télétravail"],
           ar: ["المزايا فقط", "المخاطر فقط", "الحاجة للتوازن", "منع العمل عن بعد"],
         },
         correctIndex: 2,
@@ -332,9 +332,9 @@ export const EXAM_BLUEPRINTS: ExamBlueprint[] = [
           ar: "250 كلمة: هل تُمنع السيارات من وسط المدن؟",
         },
         modelHint: {
-          en: "Use connectors: d'une part, d'autre part, neanmoins, en definitive.",
+          en: "Use connectors: d'une part, d'autre part, néanmoins, en définitive.",
           fr: "Connecteurs : d'une part, d'autre part...",
-          ar: "استخدم: d'une part, d'autre part, neanmoins...",
+          ar: "استخدم: d'une part, d'autre part, néanmoins...",
         },
       },
     ],
@@ -345,19 +345,19 @@ export const EXAM_BLUEPRINTS: ExamBlueprint[] = [
     durationMinutes: 240,
     passNote: {
       en: "C1 is advanced academic/professional French — official exam only at authorized centers.",
-      fr: "Le C1 est avance — examen officiel en centre agree.",
+      fr: "Le C1 est avancé — examen officiel en centre agréé.",
       ar: "C1 مستوى متقدم — الامتحان الرسمي في مركز معتمد فقط.",
     },
     skills: [
-      skillBlock("listening", "Listening", "Comprehension orale", "استماع", "Long conferences", "Conferences longues", "محاضرات طويلة"),
-      skillBlock("reading", "Reading", "Comprehension ecrite", "قراءة", "Abstract texts", "Textes abstraits", "نصوص مجردة"),
-      skillBlock("writing", "Writing", "Production ecrite", "كتابة", "Synthesis + essay", "Synthese + essai", "تلخيص + مقال"),
-      skillBlock("speaking", "Speaking", "Production orale", "تحدث", "Academic presentation", "Expose academique", "عرض اكاديمي"),
+      skillBlock("listening", "Listening", "Compréhension orale", "استماع", "Long conferences", "Conferences longues", "محاضرات طويلة"),
+      skillBlock("reading", "Reading", "Compréhension écrite", "قراءة", "Abstract texts", "Textes abstraits", "نصوص مجردة"),
+      skillBlock("writing", "Writing", "Production écrite", "كتابة", "Synthesis + essay", "Synthèse + essai", "تلخيص + مقال"),
+      skillBlock("speaking", "Speaking", "Production orale", "تحدث", "Academic presentation", "Exposé académique", "عرض أكاديمي"),
     ],
     readinessChecklist: {
       en: ["Synthesize multiple sources", "Precise formal register", "Spontaneous nuanced speech", "Follow specialized topics"],
-      fr: ["Synthese multi-sources", "Registre soutenu", "Oral nuance", "Sujets specialises"],
-      ar: ["تلخيص مصادر متعددة", "اسلوب رسمي دقيق", "كلام عفوي متقن", "مواضيع متخصصة"],
+      fr: ["Synthèse multi-sources", "Registre soutenu", "Oral nuancé", "Sujets spécialisés"],
+      ar: ["تلخيص مصادر متعددة", "أسلوب رسمي دقيق", "كلام عفوي متقن", "مواضيع متخصصة"],
     },
     mock: [
       {
@@ -365,13 +365,13 @@ export const EXAM_BLUEPRINTS: ExamBlueprint[] = [
         skill: "writing",
         prompt: {
           en: "Synthesize (in French) the idea: education must balance skills and critical thinking.",
-          fr: "Synthetisez : equilibre competences / esprit critique.",
+          fr: "Synthétisez : équilibre compétences / esprit critique.",
           ar: "لخّص بالفرنسية: التعليم يوازن بين المهارات والتفكير النقدي.",
         },
         modelHint: {
           en: "Aim for neutral synthesis without personal opinion first.",
-          fr: "Synthese neutre d'abord.",
-          ar: "تلخيص محايد اولًا ثم الراي.",
+          fr: "Synthèse neutre d'abord.",
+          ar: "تلخيص محايد أولًا ثم الرأي.",
         },
       },
     ],
@@ -382,19 +382,19 @@ export const EXAM_BLUEPRINTS: ExamBlueprint[] = [
     durationMinutes: 210,
     passNote: {
       en: "C2 is near-native mastery for official purposes — center exam required.",
-      fr: "Le C2 est une maitrise proche du natif — centre officiel.",
-      ar: "C2 قريب من المتحدث الاصلي — يلزم مركز رسمي.",
+      fr: "Le C2 est une maîtrise proche du natif — centre officiel.",
+      ar: "C2 قريب من المتحدث الأصلي — يلزم مركز رسمي.",
     },
     skills: [
-      skillBlock("listening", "Listening", "Comprehension orale", "استماع", "Any authentic document", "Tout document authentique", "اي وثيقة اصلية"),
-      skillBlock("reading", "Reading", "Comprehension ecrite", "قراءة", "Literary and abstract", "Litteraire et abstrait", "ادبي ومجرد"),
-      skillBlock("writing", "Writing", "Production ecrite", "كتابة", "Sophisticated essay", "Essai elabore", "مقال راق"),
+      skillBlock("listening", "Listening", "Compréhension orale", "استماع", "Any authentic document", "Tout document authentique", "أي وثيقة أصلية"),
+      skillBlock("reading", "Reading", "Compréhension écrite", "قراءة", "Literary and abstract", "Littéraire et abstrait", "أدبي ومجرد"),
+      skillBlock("writing", "Writing", "Production écrite", "كتابة", "Sophisticated essay", "Essai élaboré", "مقال راقٍ"),
       skillBlock("speaking", "Speaking", "Production orale", "تحدث", "High-level interaction", "Interaction de haut niveau", "تفاعل عالي المستوى"),
     ],
     readinessChecklist: {
       en: ["Effortless comprehension", "Stylistic control", "Cultural nuance", "Professional/academic fluency"],
-      fr: ["Comprehension aisee", "Maitrise stylistique", "Nuance culturelle", "Aisance pro/academique"],
-      ar: ["فهم سلس", "تحكم اسلوبي", "حس ثقافي", "طلاقة مهنية/اكاديمية"],
+      fr: ["Compréhension aisée", "Maîtrise stylistique", "Nuance culturelle", "Aisance pro/académique"],
+      ar: ["فهم سلس", "تحكم أسلوبي", "حس ثقافي", "طلاقة مهنية/أكاديمية"],
     },
     mock: [
       {
@@ -402,12 +402,12 @@ export const EXAM_BLUEPRINTS: ExamBlueprint[] = [
         skill: "speaking",
         prompt: {
           en: "Discuss: Can AI replace human teachers in language learning?",
-          fr: "Debattez : l'IA peut-elle remplacer les enseignants ?",
+          fr: "Débattez : l'IA peut-elle remplacer les enseignants ?",
           ar: "ناقش: هل يقدر الذكاء الاصطناعي يستبدل المدرس؟",
         },
         modelHint: {
           en: "Show concessions, precise vocabulary, and a firm conclusion.",
-          fr: "Concessions, lexique precis, conclusion ferme.",
+          fr: "Concessions, lexique précis, conclusion ferme.",
           ar: "تنازلات، مفردات دقيقة، خاتمة واضحة.",
         },
       },
