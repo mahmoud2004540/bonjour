@@ -35,6 +35,17 @@ export const LEGACY_UNIT_GOALS: Record<string, string[]> = {
   "fr-a2-deep-health": ["goal-a2-deep-health"],
   "fr-day-future": ["unit-day-future"],
   "fr-a2-exam-core": ["goal-exam-a2-core"],
+  // B1
+  "fr-b1-travail-unit": ["goal-describe-job", "goal-workplace-request"],
+  "fr-b1-service-unit": ["unit-b1-service"],
+  "fr-b1-advice-unit": ["unit-b1-advice"],
+  "fr-b1-deep-opinion": ["goal-b1-deep-opinion"],
+  "fr-b1-deep-formal": ["goal-b1-deep-formal"],
+  "fr-b1-more-work": ["goal-b1-more-work"],
+  "fr-b1-more-travel": ["goal-b1-more-travel"],
+  "fr-b1-more-story": ["goal-b1-more-story"],
+  "fr-b1-more-news": ["goal-b1-more-news"],
+  "fr-b1-exam-core": ["goal-exam-b1-core"],
 };
 
 /** Old lesson ids that may still appear in other modules or saved links. */

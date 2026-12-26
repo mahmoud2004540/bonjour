@@ -33,34 +33,6 @@ export function LandingContent() {
           Merci
         </span>
         <span
-          className="float-word text-2xl"
-          style={{
-            top: "18%",
-            insetInlineEnd: "10%",
-            animationDelay: "-3s",
-            color: "rgb(0 35 149 / 0.35)",
-          }}
-        >
-          🇫🇷
-        </span>
-        <span
-          className="float-word text-xl"
-          style={{ bottom: "28%", insetInlineStart: "8%", animationDelay: "-5s" }}
-        >
-          🥐
-        </span>
-        <span
-          className="float-word text-xl"
-          style={{
-            bottom: "22%",
-            insetInlineEnd: "12%",
-            animationDelay: "-2s",
-            color: "rgb(0 35 149 / 0.3)",
-          }}
-        >
-          🗼
-        </span>
-        <span
           className="float-word text-accent-400 text-sm"
           style={{ top: "42%", insetInlineEnd: "6%", animationDelay: "-7s" }}
         >

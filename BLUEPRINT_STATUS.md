@@ -69,7 +69,7 @@ vocabulary → grammar (tables, examples, common errors) → pronunciation → c
 self-check → real-life task (self-assessed) → unit test (70% to pass; answers revealed only after a
 pass). Explanations in English, French and Arabic.
 
-- Old A1 and A2 lesson links redirect to the replacing unit; completed old lessons carry over.
+- Old A1, A2 and B1 lesson links redirect to the replacing unit; completed old lessons carry over.
 - Content tests (`tests/course.test.ts`) check translations, item validity and a list of common
   French errors in all model French.
 
@@ -96,6 +96,27 @@ A complete A2 curriculum in the same format replaces the earlier A2 lessons
 
 - Multiple-choice options are shown in a stable shuffled order per question, so the right
   answer is not always in the same place.
+
+## B1 syllabus (Dec 2026)
+
+A complete B1 curriculum in the same format replaces the earlier B1 lessons
+(`src/domain/course/b1/`), 13 units:
+
+| # | Unit | Grammar focus |
+|---|------|---------------|
+| 1 | Parcours de vie | pluperfect and the other past tenses |
+| 2 | Travail | subjunctive, double pronouns |
+| 3 | Consommation | cause and consequence, dont |
+| 4 | Conseils | past conditional |
+| 5 | Imprévus | reported speech, possessive pronouns |
+| 6 | Médias | passive, nominalisation |
+| 7 | Donner et défendre son opinion | indicative or subjunctive, argument connectors |
+| 8 | Courriers et démarches | gerund, formal formulas, time limits |
+| 9 | Environnement | si + imparfait, goal, indefinites |
+| 10 | École et apprentissage | contrast and concession, verb + à / de |
+| 11 | Films, livres et critiques | emphasis, lequel / auquel |
+| 12 | Projets et engagement | future perfect, unreal past, conditions |
+| 13 | Bilan B1 | DELF B1 format review (four skills) |
 
 ## Accounts (Oct 2026)
 
@@ -126,7 +147,7 @@ A complete A2 curriculum in the same format replaces the earlier A2 lessons
 
 ## Remaining
 
-- B1–C2 syllabus in the same format (earlier lessons stay in place until then)
+- B2–C2 syllabus in the same format (earlier lessons stay in place until then)
 - Native-speaker recordings for dialogues (currently browser speech synthesis)
 - Visual regression snapshots (screenshot diffs) once the design stabilises
 

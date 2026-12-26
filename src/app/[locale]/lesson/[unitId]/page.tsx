@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { useTranslations, useLocale } from "next-intl";
 import { useRouter, Link } from "@/i18n/routing";
+import { Icon } from "@/components/ui/Icon";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { getStoredProfile, markGoalCompleted } from "@/application/learner-store";
@@ -155,10 +156,10 @@ function LegacyLessonPage({
       <button
         type="button"
         onClick={() => speakFrench(text)}
-        className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-accent-50 text-accent-800 border border-accent-200 text-body-sm font-medium hover:bg-accent-100 transition-all active:scale-95 shadow-sm"
+        className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-ink-300 text-ink-900 hover:border-ink-500 text-body-sm font-medium transition-colors"
         aria-label={t("listen")}
       >
-        <span className="text-lg">🔊</span>
+        <Icon name="speaker" className="h-5 w-5" />
         {t("listen")}
       </button>
     );
@@ -179,9 +180,11 @@ function LegacyLessonPage({
           </div>
           <div className="flex items-center gap-0.5 text-sm" title={t("lives")}>
             {Array.from({ length: MAX_LIVES }).map((_, i) => (
-              <span key={i} className={i < lives ? "opacity-100" : "opacity-25"}>
-                🧡
-              </span>
+              <Icon
+                key={i}
+                name="heart"
+                className={i < lives ? "h-5 w-5 fill-accent-600 text-accent-600" : "h-5 w-5 text-ink-300"}
+              />
             ))}
           </div>
         </div>
@@ -237,7 +240,7 @@ function LegacyLessonPage({
                     onClick={() => speakFrench(line.replace(/^—\s*/, ""))}
                     aria-label={t("listen")}
                   >
-                    🔊
+                    <Icon name="speaker" className="h-5 w-5" />
                   </button>
                 </div>
               ))}
@@ -353,10 +356,11 @@ function LegacyLessonPage({
                   <span className="text-body text-ink-800 flex-1">{line}</span>
                   <button
                     type="button"
-                    className="text-ink-400 hover:text-accent-600"
+                    className="text-ink-500 hover:text-ink-950"
+                    aria-label={t("listen")}
                     onClick={() => speakFrench(line)}
                   >
-                    🔊
+                    <Icon name="speaker" className="h-5 w-5" />
                   </button>
                 </li>
               ))}
@@ -401,7 +405,7 @@ function LegacyLessonPage({
           const nextUnit = passed ? getUnitAfter(unit.id) : null;
           return (
           <div className="text-center pt-8">
-            <div className="text-5xl mb-4">{passed ? "🎉" : "💪"}</div>
+            <Icon name={passed ? "trophy" : "refresh"} className="mx-auto mb-4 h-14 w-14 text-brand-text" />
             <h2 className="text-title-sm font-serif text-ink-950 mb-3">
               {passed ? t("passedTitle") : t("failedTitle")}
             </h2>

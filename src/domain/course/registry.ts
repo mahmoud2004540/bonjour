@@ -10,8 +10,9 @@ import { unitGoalId } from "./types";
 import { LEGACY_UNIT_GOALS } from "./legacy";
 import { A1_COURSE } from "./a1";
 import { A2_COURSE } from "./a2";
+import { B1_COURSE } from "./b1";
 
-export const COURSE_UNITS: CourseUnit[] = [...A1_COURSE, ...A2_COURSE];
+export const COURSE_UNITS: CourseUnit[] = [...A1_COURSE, ...A2_COURSE, ...B1_COURSE];
 
 /** Levels whose old lessons are fully replaced by the syllabus. */
 export const SYLLABUS_LEVELS = Array.from(new Set(COURSE_UNITS.map((u) => u.level)));

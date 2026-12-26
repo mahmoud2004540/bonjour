@@ -1,0 +1,166 @@
+import { l10n as t, type CourseUnit } from "../types";
+
+export const B1_U11: CourseUnit = {
+  id: "fr-b1-u11-culture",
+  level: "B1",
+  order: 11,
+  title: t("Films, books and reviews", "Films, livres et critiques", "الأفلام والكتب والنقد"),
+  theme: t("Presenting a work, summarising its story and giving a review", "Présenter une œuvre, résumer l'histoire et donner une critique", "تقديم عمل فني وتلخيص قصته ونقده"),
+  canDo: [
+    t("I can summarise the plot of a film or book.", "Je peux résumer l'histoire d'un film ou d'un livre.", "أستطيع أن ألخّص قصة فيلم أو كتاب."),
+    t("I can describe my reactions and give a reasoned review.", "Je peux décrire mes réactions et donner une critique argumentée.", "أستطيع أن أصف انطباعاتي وأن أقدّم نقدًا معلّلًا."),
+    t("I can highlight a piece of information.", "Je peux mettre une information en valeur.", "أستطيع أن أبرز معلومة ما."),
+  ],
+  context: t("Coming out of a small cinema in Lille, Camille and Youssef have very different opinions of the film they have just seen, « Le Dernier Phare ».", "En sortant d'un petit cinéma de Lille, Camille et Youssef ont des avis très différents sur le film qu'ils viennent de voir, « Le Dernier Phare ».", "عند خروجهما من سينما صغيرة في ليل، تختلف كاميل ويوسف كثيرًا في رأيهما بالفيلم الذي شاهداه للتو، «Le Dernier Phare» (المنارة الأخيرة)."),
+  dialogue: {
+    title: t("So, did you like it?", "Alors, ça t'a plu ?", "إذًا، هل أعجبك؟"),
+    setting: t("Outside the cinema", "Devant le cinéma", "أمام السينما"),
+    lines: [
+      { speaker: "Camille", fr: "Quel film ! J'en ai encore les larmes aux yeux." },
+      { speaker: "Youssef", fr: "Ah bon ? Moi, je me suis ennuyé. Il ne se passe presque rien !" },
+      { speaker: "Camille", fr: "Mais c'est justement ce qui est beau : le silence, la mer, cet homme qui vit seul dans son phare." },
+      { speaker: "Youssef", fr: "Ce que je n'ai pas compris, c'est la fin. Pourquoi est-ce qu'il refuse de partir ?" },
+      { speaker: "Camille", fr: "Parce que c'est là qu'il a connu sa femme. La lettre à laquelle il répond, au début, venait d'elle." },
+      { speaker: "Youssef", fr: "Ah ! Je n'avais pas fait attention. En tout cas, l'actrice qui joue la fille est formidable." },
+      { speaker: "Camille", fr: "Oui, c'est elle qui m'a le plus touchée. Et la musique ?" },
+      { speaker: "Youssef", fr: "Magnifique, je l'avoue. Mais deux heures et demie, c'est trop long." },
+      { speaker: "Camille", fr: "Tu sais que c'est adapté d'un roman ? Je te le prête, si tu veux." },
+      { speaker: "Youssef", fr: "Pourquoi pas. Le livre sera peut-être moins lent !" },
+      { speaker: "Camille", fr: "La prochaine fois, c'est toi qui choisis. Mais pas un film de super-héros, s'il te plaît…" },
+    ],
+  },
+  comprehension: [
+    { kind: "choice", id: "b1u11-c1", prompt: t("What did Youssef think of the film?", "Qu'est-ce que Youssef a pensé du film ?", "ما رأي يوسف في الفيلم؟"), optionsL10n: { en: ["He was bored.", "He cried.", "He had already seen it."], fr: ["Il s'est ennuyé.", "Il a pleuré.", "Il l'avait déjà vu."], ar: ["شعر بالملل.", "بكى.", "كان قد شاهده."] }, correctIndex: 0 },
+    { kind: "choice", id: "b1u11-c2", prompt: t("Why does the man refuse to leave?", "Pourquoi l'homme refuse-t-il de partir ?", "لماذا يرفض الرجل الرحيل؟"), optionsL10n: { en: ["He met his wife there.", "He has no money.", "He is ill."], fr: ["Il y a connu sa femme.", "Il n'a pas d'argent.", "Il est malade."], ar: ["تعرّف هناك على زوجته.", "ليس لديه مال.", "هو مريض."] }, correctIndex: 0 },
+    { kind: "choice", id: "b1u11-c3", prompt: t("What do they both like?", "Qu'est-ce qu'ils aiment tous les deux ?", "ما الذي يعجبهما معًا؟"), optionsL10n: { en: ["The music and the actress", "The length", "The ending"], fr: ["La musique et l'actrice", "La durée", "La fin"], ar: ["الموسيقى والممثلة", "المدة", "النهاية"] }, correctIndex: 0 },
+    { kind: "choice", id: "b1u11-c4", prompt: t("The film is adapted from…", "Le film est adapté…", "الفيلم مقتبس من…"), optionsL10n: { en: ["a novel", "a play", "a true story"], fr: ["d'un roman", "d'une pièce de théâtre", "d'une histoire vraie"], ar: ["رواية", "مسرحية", "قصة حقيقية"] }, correctIndex: 0 },
+  ],
+  vocabulary: [
+    {
+      title: t("Works and stories", "Les œuvres et les histoires", "الأعمال والقصص"),
+      items: [
+        { fr: "une œuvre", gender: "f", meaning: t("work (of art)", "film, livre, tableau…", "عمل فني") },
+        { fr: "un roman", gender: "m", meaning: t("novel", "longue histoire écrite", "رواية") },
+        { fr: "un personnage", gender: "m", meaning: t("character", "une personne dans une histoire", "شخصية (في قصة)") },
+        { fr: "un réalisateur / une réalisatrice", gender: "m/f", meaning: t("film director", "personne qui fait un film", "مخرج / مخرجة") },
+        { fr: "l'intrigue", gender: "f", meaning: t("plot", "les événements de l'histoire", "الحبكة") },
+        { fr: "la fin", gender: "f", meaning: t("ending", "le dernier moment", "النهاية") },
+        { fr: "se dérouler", meaning: t("to take place, to be set", "se passer", "تدور (الأحداث)"), example: "L'histoire se déroule en Bretagne." },
+        { fr: "adapté de", meaning: t("adapted from", "fait à partir d'un livre", "مقتبس من") },
+      ],
+    },
+    {
+      title: t("Reviewing", "Critiquer", "النقد"),
+      items: [
+        { fr: "émouvant / émouvante", meaning: t("moving", "qui touche le cœur", "مؤثّر / مؤثّرة") },
+        { fr: "ennuyeux / ennuyeuse", meaning: t("boring", "qui n'intéresse pas", "مملّ / مملّة") },
+        { fr: "passionnant / passionnante", meaning: t("gripping", "très intéressant", "شيّق / شيّقة") },
+        { fr: "décevant / décevante", meaning: t("disappointing", "moins bien que prévu", "مخيّب للآمال") },
+        { fr: "un chef-d'œuvre", gender: "m", meaning: t("masterpiece", "œuvre exceptionnelle", "تحفة فنية") },
+        { fr: "le jeu des acteurs", gender: "m", meaning: t("the acting", "la façon de jouer", "أداء الممثلين") },
+        { fr: "plaire à", meaning: t("to please, to appeal to", "être aimé de", "يعجب"), example: "Ce film m'a beaucoup plu." },
+        { fr: "je vous le recommande", meaning: t("I recommend it", "je vous conseille de le voir", "أنصحكم به") },
+      ],
+    },
+  ],
+  grammar: [
+    {
+      id: "b1u11-g1",
+      title: t("Highlighting: c'est… qui / que, ce qui / ce que… c'est", "La mise en relief", "الإبراز: c'est… qui / que وce qui… c'est"),
+      explanation: t("C'est… qui highlights the subject; c'est… que everything else. The verb after qui agrees with the real subject: « C'est moi qui ai choisi ». Ce qui (subject) / ce que (object) / ce dont (de)… c'est…: « Ce que j'aime, c'est la musique ».", "C'est… qui met en valeur le sujet ; c'est… que, tout le reste. Le verbe après qui s'accorde avec le vrai sujet : « C'est moi qui ai choisi ». Ce qui (sujet) / ce que (COD) / ce dont (de)… c'est… : « Ce que j'aime, c'est la musique ».", "تُبرز c'est… qui الفاعل، وc'est… que كل ما عداه. ويتطابق الفعل بعد qui مع الفاعل الحقيقي: «C'est moi qui ai choisi». وce qui (فاعل) / ce que (مفعول به) / ce dont (مع de)… c'est…: «Ce que j'aime, c'est la musique»."),
+      table: {
+        head: ["phrase neutre", "mise en relief"],
+        rows: [
+          ["Léa a écrit ce livre.", "C'est Léa qui a écrit ce livre."],
+          ["Je préfère la fin.", "C'est la fin que je préfère."],
+          ["La lenteur me gêne.", "Ce qui me gêne, c'est la lenteur."],
+          ["J'ai besoin de calme.", "Ce dont j'ai besoin, c'est de calme."],
+        ],
+      },
+      examples: [
+        { fr: "C'est vous qui avez raison.", gloss: t("You are the one who's right.", "accord avec vous.", "أنتم المحقّون.") },
+        { fr: "Ce que je n'ai pas compris, c'est la fin.", gloss: t("What I didn't understand was the ending.", "ce que = COD.", "ما لم أفهمه هو النهاية.") },
+      ],
+      watchOut: t("« C'est moi qui ai… », not « c'est moi qui a… ».", "« C'est moi qui ai… », pas « c'est moi qui a… ».", "«C'est moi qui ai…» وليس «c'est moi qui a…»."),
+    },
+    {
+      id: "b1u11-g2",
+      title: t("Compound relatives: lequel, auquel, dans laquelle", "Les relatifs composés : lequel, auquel, dans laquelle", "أسماء الموصول المركّبة: lequel وauquel وdans laquelle"),
+      explanation: t("After a preposition, for things: lequel, laquelle, lesquels, lesquelles. They contract with à: auquel, à laquelle, auxquels, auxquelles. For people, use preposition + qui: « l'ami avec qui je suis venu ».", "Après une préposition, pour les choses : lequel, laquelle, lesquels, lesquelles. Ils se contractent avec à : auquel, à laquelle, auxquels, auxquelles. Pour les personnes, on utilise préposition + qui : « l'ami avec qui je suis venu ».", "بعد حرف جر، للأشياء: lequel وlaquelle وlesquels وlesquelles. وتندمج مع à: auquel وà laquelle وauxquels وauxquelles. وللأشخاص نستخدم حرف الجر + qui: «l'ami avec qui je suis venu»."),
+      table: {
+        head: ["", "masculin", "féminin"],
+        rows: [
+          ["singulier", "lequel / auquel", "laquelle / à laquelle"],
+          ["pluriel", "lesquels / auxquels", "lesquelles / auxquelles"],
+        ],
+      },
+      examples: [
+        { fr: "La lettre à laquelle il répond venait d'elle.", gloss: t("The letter he is answering came from her.", "répondre à + la lettre.", "الرسالة التي يردّ عليها كانت منها.") },
+        { fr: "Le film dans lequel elle joue est magnifique.", gloss: t("The film she is in is magnificent.", "jouer dans + le film.", "الفيلم الذي تمثّل فيه رائع.") },
+      ],
+    },
+    {
+      id: "b1u11-g3",
+      title: t("Summarising a story", "Résumer une histoire", "تلخيص قصة"),
+      explanation: t("Summarise in the present tense: « C'est l'histoire de… », « L'action se déroule à… », « Le personnage principal rencontre… ». Give your impressions with « j'ai trouvé… + adjective », and don't reveal the ending!", "On résume au présent : « C'est l'histoire de… », « L'action se déroule à… », « Le personnage principal rencontre… ». Pour vos impressions : « j'ai trouvé… + adjectif ». Et ne racontez pas la fin !", "نلخّص بصيغة الحاضر: «C'est l'histoire de…» و«L'action se déroule à…» و«Le personnage principal rencontre…». وللانطباعات: «j'ai trouvé… + صفة». ولا تكشف النهاية!"),
+      examples: [
+        { fr: "C'est l'histoire d'un homme qui vit seul dans un phare.", gloss: t("It's the story of a man who lives alone in a lighthouse.", "résumé au présent.", "إنها قصة رجل يعيش وحيدًا في منارة.") },
+        { fr: "J'ai trouvé les dialogues très drôles.", gloss: t("I found the dialogue very funny.", "trouver + COD + adjectif accordé.", "وجدت الحوارات مضحكة جدًا.") },
+      ],
+    },
+  ],
+  pronunciation: {
+    title: t("The [œ] and [ø] sounds: œuvre, ennuyeux", "Les sons [œ] et [ø] : œuvre, ennuyeux", "الصوتان [œ] و[ø]: œuvre وennuyeux"),
+    explanation: t("[œ], open, comes before a pronounced consonant: « œuvre » [œvʁ], « acteur » [aktœʁ], « cœur ». [ø], closed, is found at the end of a word and before [z]: « ennuyeux » [ɑ̃nɥijø], « ennuyeuse » [ɑ̃nɥijøz], « deux ». Round your lips for both.", "[œ], ouvert, se trouve devant une consonne prononcée : « œuvre » [œvʁ], « acteur » [aktœʁ], « cœur ». [ø], fermé, se trouve en fin de mot et devant [z] : « ennuyeux » [ɑ̃nɥijø], « ennuyeuse » [ɑ̃nɥijøz], « deux ». Arrondissez les lèvres pour les deux.", "الصوت [œ] المفتوح يأتي قبل حرف ساكن منطوق: «œuvre» [œvʁ] و«acteur» [aktœʁ] و«cœur». والصوت [ø] المغلق يأتي في نهاية الكلمة وقبل [z]: «ennuyeux» [ɑ̃nɥijø] و«ennuyeuse» [ɑ̃nɥijøz] و«deux». دوّر شفتيك في الحالتين."),
+    examples: ["un chef-d'œuvre", "un acteur ennuyeux", "deux heures", "une histoire malheureuse"],
+  },
+  culture: {
+    title: t("The « septième art »", "Le septième art", "الفن السابع"),
+    body: t("The Lumière brothers organised a famous first paid public screening in Paris on 28 December 1895, and the French still call cinema « le septième art ». France produces many films thanks partly to a support system: part of each cinema ticket helps fund new films through the CNC. The Cannes Festival awards the Palme d'or in May; the César awards honour French cinema early in the year. A film shown « en VO » is in the original language, with subtitles.", "Les frères Lumière ont organisé à Paris, le 28 décembre 1895, une célèbre première projection publique payante, et les Français appellent encore le cinéma « le septième art ». La France produit beaucoup de films, en partie grâce à un système d'aide : une part de chaque billet finance de nouveaux films par l'intermédiaire du CNC. Le Festival de Cannes remet la Palme d'or en mai ; les César récompensent le cinéma français en début d'année. Un film « en VO » est en version originale, avec des sous-titres.", "نظّم الأخوان لوميير في باريس يوم 28 ديسمبر 1895 أول عرض عام مدفوع شهير، وما زال الفرنسيون يسمّون السينما «le septième art» (الفن السابع). وتنتج فرنسا أفلامًا كثيرة بفضل نظام دعم من بين أسباب أخرى: فجزء من ثمن كل تذكرة يموّل أفلامًا جديدة عبر CNC. ويمنح مهرجان كان السعفة الذهبية في مايو، وتكرّم جوائز César السينما الفرنسية في بداية السنة. والفيلم «en VO» يُعرض بلغته الأصلية مع ترجمة."),
+  },
+  practice: [
+    { kind: "choice", id: "b1u11-p1", prompt: t("« C'est la musique ___ je préfère. »", "« C'est la musique ___ je préfère. »", "«C'est la musique ___ je préfère.»"), options: ["que", "qui", "dont"], correctIndex: 0 },
+    { kind: "fill", id: "b1u11-p2", prompt: t("Qui or que?", "Qui ou que ?", "qui أم que؟"), sentence: "C'est mon frère ___ a écrit ce roman.", answers: ["qui"] },
+    { kind: "fill", id: "b1u11-p3", prompt: t("Make the verb agree (être, present).", "Accordez le verbe (être, présent).", "طابق الفعل (être في الحاضر)."), sentence: "C'est moi qui ___ responsable.", answers: ["suis"] },
+    { kind: "fill", id: "b1u11-p4", prompt: t("Ce qui or ce que?", "Ce qui ou ce que ?", "ce qui أم ce que؟"), sentence: "___ me plaît, c'est l'humour.", answers: ["ce qui"] },
+    { kind: "fill", id: "b1u11-p5", prompt: t("Ce qui or ce que?", "Ce qui ou ce que ?", "ce qui أم ce que؟"), sentence: "___ j'ai aimé, c'est la fin.", answers: ["ce que"] },
+    { kind: "fill", id: "b1u11-p6", prompt: t("Lequel, laquelle…", "Lequel, laquelle…", "lequel أم laquelle…"), sentence: "La maison dans ___ il vit est un phare.", answers: ["laquelle"] },
+    { kind: "fill", id: "b1u11-p7", prompt: t("Contract with « à ».", "Contractez avec « à ».", "ادمج مع «à»."), sentence: "Le concours ___ elle participe est difficile. (participer à)", answers: ["auquel"] },
+    { kind: "fill", id: "b1u11-p8", prompt: t("Lequel, laquelle…", "Lequel, laquelle…", "lequel أم laquelle…"), sentence: "Les acteurs avec ___ il travaille sont connus. (à l'écrit, ou avec « qui »)", answers: ["lesquels", "qui"] },
+    { kind: "choice", id: "b1u11-p9", prompt: t("Choose the correct sentence.", "Choisissez la phrase correcte.", "اختر الجملة الصحيحة."), options: ["C'est nous qui avons gagné.", "C'est nous qui a gagné.", "C'est nous qui ont gagné."], correctIndex: 0 },
+    { kind: "order", id: "b1u11-p10", prompt: t("Put the words in order.", "Remettez les mots dans l'ordre.", "رتّب الكلمات."), answer: "Ce qui m'a plu, c'est la musique." },
+    { kind: "order", id: "b1u11-p11", prompt: t("Put the words in order.", "Remettez les mots dans l'ordre.", "رتّب الكلمات."), answer: "C'est l'histoire d'un homme qui vit seul." },
+  ],
+  production: {
+    prompt: t("Write a review of a film, series or book for a blog (about 160 words): present it, summarise the story without the ending, give two positive points and one criticism, and recommend it (or not).", "Écrivez pour un blog la critique d'un film, d'une série ou d'un livre (environ 160 mots) : présentez l'œuvre, résumez l'histoire sans la fin, donnez deux points positifs et une critique, et recommandez-la (ou non).", "اكتب لمدونة نقدًا لفيلم أو مسلسل أو كتاب (حوالي 160 كلمة): قدّم العمل، ولخّص القصة من دون النهاية، واذكر نقطتين إيجابيتين ونقدًا واحدًا، وانصح به (أو لا)."),
+    model: "« Le Dernier Phare » : un film qui prend son temps\n\nSamedi, j'ai vu « Le Dernier Phare », un drame adapté d'un roman breton. L'action se déroule sur une petite île. C'est l'histoire de Yann, un gardien de phare de soixante-dix ans. Un jour, il reçoit une lettre à laquelle il n'ose pas répondre. Sa fille, avec qui il ne parle plus depuis longtemps, arrive alors sur l'île pour le convaincre de partir.\nCe qui m'a le plus touchée, c'est le jeu des acteurs. La jeune comédienne est émouvante, surtout dans les scènes sans paroles. Les images de tempête sont magnifiques aussi : on a presque froid dans la salle !\nCe que j'ai moins aimé, c'est la durée. Le film aurait pu être plus court, car le milieu est un peu lent.\nJe vous le recommande quand même, à condition d'aimer les histoires calmes. Allez le voir au cinéma plutôt que sur un petit écran : c'est là que la mer est la plus belle.",
+    checklist: [
+      t("I summarised the story in the present.", "J'ai résumé l'histoire au présent.", "لخّصت القصة بصيغة الحاضر."),
+      t("I didn't reveal the ending.", "Je n'ai pas raconté la fin.", "لم أكشف النهاية."),
+      t("I highlighted two ideas (ce qui… c'est).", "J'ai mis deux idées en relief (ce qui… c'est).", "أبرزت فكرتين (ce qui… c'est)."),
+      t("I gave a clear recommendation.", "J'ai donné une recommandation claire.", "قدّمت توصية واضحة."),
+    ],
+  },
+  task: {
+    title: t("Watch, then tell", "Regarder, puis raconter", "شاهد ثم احكِ"),
+    brief: t("Watch the trailer of a French film (in VO) twice, without subtitles, then with. Summarise what you understood in one minute aloud, and say whether you would like to see it and why.", "Regardez deux fois la bande-annonce d'un film français (en VO), d'abord sans sous-titres, puis avec. Résumez à voix haute en une minute ce que vous avez compris et dites si vous aimeriez le voir, et pourquoi.", "شاهد الإعلان الترويجي لفيلم فرنسي (بنسخته الأصلية) مرتين: أولًا من دون ترجمة ثم معها. لخّص بصوت عالٍ في دقيقة ما فهمته، وقل هل تودّ مشاهدته ولماذا."),
+    checklist: [
+      t("I watched it twice.", "J'ai regardé deux fois.", "شاهدته مرتين."),
+      t("I summarised it in the present tense.", "J'ai résumé au présent.", "لخّصته بصيغة الحاضر."),
+      t("I used « ce qui » or « ce que ».", "J'ai utilisé « ce qui » ou « ce que ».", "استخدمت «ce qui» أو «ce que»."),
+    ],
+  },
+  test: [
+    { kind: "choice", id: "b1u11-t1", prompt: t("« C'est toi qui ___ choisi ce film. »", "« C'est toi qui ___ choisi ce film. »", "«C'est toi qui ___ choisi ce film.»"), options: ["as", "a", "ai"], correctIndex: 0 },
+    { kind: "choice", id: "b1u11-t2", prompt: t("« ___ je déteste, c'est la violence. »", "« ___ je déteste, c'est la violence. »", "«___ je déteste, c'est la violence.»"), options: ["Ce que", "Ce qui", "Qui"], correctIndex: 0 },
+    { kind: "choice", id: "b1u11-t3", prompt: t("« ___ m'étonne, c'est son âge. »", "« ___ m'étonne, c'est son âge. »", "«___ m'étonne, c'est son âge.»"), options: ["Ce qui", "Ce que", "Ce dont"], correctIndex: 0 },
+    { kind: "choice", id: "b1u11-t4", prompt: t("« Le livre ___ je pense est épuisé. » (penser à)", "« Le livre ___ je pense est épuisé. » (penser à)", "«Le livre ___ je pense est épuisé.» (penser à)"), options: ["auquel", "dont", "lequel"], correctIndex: 0 },
+    { kind: "choice", id: "b1u11-t5", prompt: t("« La raison pour ___ je suis venu »", "« La raison pour ___ je suis venu »", "«La raison pour ___ je suis venu»"), options: ["laquelle", "lequel", "que"], correctIndex: 0 },
+    { kind: "choice", id: "b1u11-t6", prompt: t("« L'amie avec ___ je suis allé au cinéma »", "« L'amie avec ___ je suis allé au cinéma »", "«L'amie avec ___ je suis allé au cinéma»"), options: ["qui", "que", "dont"], correctIndex: 0 },
+    { kind: "choice", id: "b1u11-t7", prompt: t("« Cette série m'a beaucoup ___. »", "« Cette série m'a beaucoup ___. »", "«Cette série m'a beaucoup ___.»"), options: ["plu", "plue", "plaît"], correctIndex: 0 },
+    { kind: "choice", id: "b1u11-t8", prompt: t("« Décevant » means…", "« Décevant » veut dire…", "«Décevant» تعني…"), optionsL10n: { en: ["disappointing", "moving", "funny"], fr: ["moins bien que prévu", "très touchant", "très drôle"], ar: ["مخيّب للآمال", "مؤثّر جدًا", "مضحك جدًا"] }, correctIndex: 0 },
+    { kind: "choice", id: "b1u11-t9", prompt: t("A film « en VO » is…", "Un film « en VO » est…", "فيلم «en VO» هو…"), optionsL10n: { en: ["in the original language", "dubbed", "very old"], fr: ["en version originale", "doublé", "très ancien"], ar: ["بلغته الأصلية", "مدبلج", "قديم جدًا"] }, correctIndex: 0 },
+    { kind: "choice", id: "b1u11-t10", prompt: t("« L'action se ___ à Marseille en 1950. »", "« L'action se ___ à Marseille en 1950. »", "«L'action se ___ à Marseille en 1950.»"), options: ["déroule", "trouve à", "fait"], correctIndex: 0 },
+  ],
+  passRatio: 0.7,
+};

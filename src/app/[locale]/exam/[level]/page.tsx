@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { useTranslations, useLocale } from "next-intl";
 import { Link, useRouter } from "@/i18n/routing";
+import { Icon } from "@/components/ui/Icon";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { getExamBlueprint } from "@/domain/exam/catalog";
@@ -256,7 +257,7 @@ export default function ExamLevelPage({
 
         {done && (
           <Card className="text-center">
-            <p className="text-4xl mb-3">🎓</p>
+            <Icon name="exam" className="mx-auto mb-3 h-12 w-12 text-brand-text" />
             <h2 className="text-title-sm font-serif mb-2">{t("mockDone")}</h2>
             {scoredCount > 0 && (
               <p className="text-body text-ink-600 mb-3">

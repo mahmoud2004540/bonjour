@@ -1,0 +1,158 @@
+import { l10n as t, type CourseUnit } from "../types";
+
+export const B1_U09: CourseUnit = {
+  id: "fr-b1-u09-environnement",
+  level: "B1",
+  order: 9,
+  title: t("The environment and everyday choices", "Environnement et gestes quotidiens", "البيئة والسلوك اليومي"),
+  theme: t("Talking about ecological habits, goals and imaginary situations", "Parler de ses habitudes écologiques, de ses objectifs et de situations imaginaires", "الحديث عن العادات البيئية والأهداف والمواقف المتخيّلة"),
+  canDo: [
+    t("I can explain an environmental problem and suggest solutions.", "Je peux expliquer un problème écologique et proposer des solutions.", "أستطيع أن أشرح مشكلة بيئية وأقترح حلولًا."),
+    t("I can imagine a different situation and its consequences.", "Je peux imaginer une situation différente et ses conséquences.", "أستطيع أن أتخيّل وضعًا مختلفًا ونتائجه."),
+    t("I can express a goal.", "Je peux exprimer un but.", "أستطيع أن أعبّر عن هدف."),
+  ],
+  context: t("The residents of a building in Strasbourg meet to discuss waste and energy bills.", "Les habitants d'un immeuble de Strasbourg se réunissent pour parler des déchets et des factures d'énergie.", "يجتمع سكان عمارة في ستراسبورغ للحديث عن النفايات وفواتير الطاقة."),
+  dialogue: {
+    title: t("The residents' meeting", "La réunion des voisins", "اجتماع الجيران"),
+    setting: t("The entrance hall of a building", "Le hall d'un immeuble", "مدخل عمارة"),
+    lines: [
+      { speaker: "Mme Weber", fr: "Merci d'être venus. Nos factures ont augmenté de vingt pour cent et les poubelles débordent. Qu'est-ce qu'on peut faire ?" },
+      { speaker: "Bilal", fr: "Si on triait mieux, on jetterait deux fois moins. Beaucoup de gens mettent le verre avec le reste." },
+      { speaker: "Mme Weber", fr: "C'est vrai. Il faudrait une affiche claire pour que tout le monde comprenne." },
+      { speaker: "Lucie", fr: "Je peux la dessiner ! Et si on installait un compost dans la cour ?" },
+      { speaker: "M. Roche", fr: "Un compost ? Ça va sentir mauvais…" },
+      { speaker: "Lucie", fr: "Pas si on s'en occupe bien. Quelques voisins suffiraient, à tour de rôle." },
+      { speaker: "Bilal", fr: "Moi, je suis volontaire. Et pour l'électricité ?" },
+      { speaker: "Mme Weber", fr: "La lumière de l'escalier reste allumée toute la nuit. Si nous avions des détecteurs, nous ferions des économies." },
+      { speaker: "M. Roche", fr: "Ça coûte combien ? Certains ici ont de petits budgets." },
+      { speaker: "Mme Weber", fr: "J'ai demandé un devis afin de comparer. La ville peut aussi nous aider." },
+      { speaker: "M. Roche", fr: "Dans ce cas, pourquoi pas. Chacun peut faire un petit effort." },
+      { speaker: "Lucie", fr: "Parfait. Je prépare l'affiche pour lundi." },
+    ],
+  },
+  comprehension: [
+    { kind: "choice", id: "b1u09-c1", prompt: t("What two problems does Mrs Weber mention?", "Quels sont les deux problèmes cités par Mme Weber ?", "ما المشكلتان اللتان تذكرهما السيدة فيبر؟"), optionsL10n: { en: ["Higher bills and overflowing bins", "Noise and parking", "A broken lift and cold"], fr: ["Des factures plus chères et des poubelles pleines", "Le bruit et le stationnement", "L'ascenseur en panne et le froid"], ar: ["فواتير أعلى وحاويات ممتلئة", "الضجيج ومواقف السيارات", "المصعد المعطّل والبرد"] }, correctIndex: 0 },
+    { kind: "choice", id: "b1u09-c2", prompt: t("What is Mr Roche afraid of?", "De quoi M. Roche a-t-il peur ?", "ممَّ يخاف السيد روش؟"), optionsL10n: { en: ["The compost will smell.", "The poster will be ugly.", "The neighbours will leave."], fr: ["Que le compost sente mauvais.", "Que l'affiche soit laide.", "Que les voisins partent."], ar: ["أن تكون رائحة السماد كريهة.", "أن يكون الملصق قبيحًا.", "أن يرحل الجيران."] }, correctIndex: 0 },
+    { kind: "choice", id: "b1u09-c3", prompt: t("How could they save electricity?", "Comment pourraient-ils économiser l'électricité ?", "كيف يمكنهم توفير الكهرباء؟"), optionsL10n: { en: ["With motion detectors", "By removing the lift", "By heating less"], fr: ["Avec des détecteurs", "En supprimant l'ascenseur", "En chauffant moins"], ar: ["بأجهزة استشعار", "بإزالة المصعد", "بتقليل التدفئة"] }, correctIndex: 0 },
+    { kind: "choice", id: "b1u09-c4", prompt: t("What will Lucie do?", "Que va faire Lucie ?", "ماذا ستفعل لوسي؟"), optionsL10n: { en: ["Draw a poster", "Ask for a quote", "Clean the yard"], fr: ["Dessiner une affiche", "Demander un devis", "Nettoyer la cour"], ar: ["رسم ملصق", "طلب عرض أسعار", "تنظيف الفناء"] }, correctIndex: 0 },
+  ],
+  vocabulary: [
+    {
+      title: t("Nature and problems", "La nature et les problèmes", "الطبيعة والمشكلات"),
+      items: [
+        { fr: "l'environnement", gender: "m", meaning: t("the environment", "la nature autour de nous", "البيئة") },
+        { fr: "la pollution", gender: "f", meaning: t("pollution", "ce qui salit l'air ou l'eau", "التلوّث") },
+        { fr: "le réchauffement climatique", gender: "m", meaning: t("global warming", "la hausse des températures", "الاحتباس الحراري") },
+        { fr: "les déchets", gender: "pl", meaning: t("waste, rubbish", "ce qu'on jette", "النفايات") },
+        { fr: "le gaspillage", gender: "m", meaning: t("waste (of food, energy)", "le fait d'utiliser trop pour rien", "الهدر") },
+        { fr: "une espèce menacée", gender: "f", meaning: t("endangered species", "animal ou plante en danger", "نوع مهدّد بالانقراض") },
+        { fr: "la sécheresse", gender: "f", meaning: t("drought", "longue période sans pluie", "الجفاف") },
+        { fr: "les énergies renouvelables", gender: "pl", meaning: t("renewable energy", "soleil, vent, eau…", "الطاقات المتجدّدة") },
+      ],
+    },
+    {
+      title: t("Taking action", "Agir", "التصرّف"),
+      items: [
+        { fr: "trier", meaning: t("to sort (waste)", "séparer les déchets", "يفرز") },
+        { fr: "recycler", meaning: t("to recycle", "transformer pour réutiliser", "يعيد التدوير") },
+        { fr: "une poubelle", gender: "f", meaning: t("bin", "où l'on jette", "حاوية نفايات") },
+        { fr: "jeter", meaning: t("to throw away", "mettre à la poubelle", "يرمي") },
+        { fr: "économiser", meaning: t("to save", "utiliser moins", "يوفّر") },
+        { fr: "réduire", meaning: t("to reduce", "rendre plus petit", "يقلّل"), example: "Il faut réduire nos déchets." },
+        { fr: "protéger", meaning: t("to protect", "défendre contre un danger", "يحمي") },
+        { fr: "faire un effort", meaning: t("to make an effort", "essayer sérieusement", "يبذل جهدًا") },
+      ],
+    },
+  ],
+  grammar: [
+    {
+      id: "b1u09-g1",
+      title: t("Imagining: si + imperfect, conditional", "Imaginer : si + imparfait, conditionnel", "التخيّل: si + imparfait وconditionnel"),
+      explanation: t("For an unreal or unlikely situation now: si + imperfect, result in the conditional: « Si on triait mieux, on jetterait moins ». Compare with a real condition: « Si on trie bien, on jettera moins ».", "Pour une situation irréelle ou peu probable aujourd'hui : si + imparfait, résultat au conditionnel : « Si on triait mieux, on jetterait moins ». Comparez avec la condition réelle : « Si on trie bien, on jettera moins ».", "لوضع غير واقعي أو قليل الاحتمال الآن: si + imparfait والنتيجة في conditionnel: «Si on triait mieux, on jetterait moins». قارن مع الشرط الواقعي: «Si on trie bien, on jettera moins»."),
+      table: {
+        head: ["condition", "si…", "résultat"],
+        rows: [
+          ["réelle", "présent", "futur ou présent"],
+          ["imaginaire", "imparfait", "conditionnel présent"],
+        ],
+      },
+      examples: [
+        { fr: "Si j'avais un jardin, je ferais du compost.", gloss: t("If I had a garden, I'd make compost.", "je n'ai pas de jardin.", "لو كانت لديّ حديقة لصنعت السماد.") },
+        { fr: "Que feriez-vous si vous étiez maire ?", gloss: t("What would you do if you were mayor?", "l'ordre peut changer.", "ماذا كنتم ستفعلون لو كنتم رئيس بلدية؟") },
+      ],
+      watchOut: t("Never put a conditional directly after « si »: not « si j'aurais », but « si j'avais ».", "Jamais de conditionnel juste après « si » : pas « si j'aurais », mais « si j'avais ».", "لا نضع conditionnel مباشرة بعد «si»: لا نقول «si j'aurais» بل «si j'avais»."),
+    },
+    {
+      id: "b1u09-g2",
+      title: t("Expressing a goal", "Exprimer le but", "التعبير عن الهدف"),
+      explanation: t("Same subject: pour / afin de + infinitive. Different subjects: pour que / afin que + subjunctive. To avoid something: de peur de + infinitive, de peur que + subjunctive.", "Même sujet : pour / afin de + infinitif. Sujets différents : pour que / afin que + subjonctif. Pour éviter quelque chose : de peur de + infinitif, de peur que + subjonctif.", "الفاعل نفسه: pour / afin de + المصدر. فاعلان مختلفان: pour que / afin que + subjonctif. ولتجنّب شيء: de peur de + المصدر وde peur que + subjonctif."),
+      examples: [
+        { fr: "Je fais une affiche pour que tout le monde comprenne.", gloss: t("I'm making a poster so that everyone understands.", "je ≠ tout le monde → subjonctif.", "أصنع ملصقًا لكي يفهم الجميع.") },
+        { fr: "Elle prend le vélo afin de moins polluer.", gloss: t("She cycles so as to pollute less.", "même sujet → infinitif.", "تركب الدراجة لكي تلوّث أقل.") },
+      ],
+    },
+    {
+      id: "b1u09-g3",
+      title: t("Talking about quantities of people", "Les indéfinis : chacun, certains, la plupart…", "المبهمات: chacun وcertains وla plupart…"),
+      explanation: t("Chaque + singular noun; chacun(e) alone, singular verb. Certains, plusieurs, quelques-uns, la plupart (des) → plural verb. Aucun(e) and personne need ne: « Personne ne trie ».", "Chaque + nom singulier ; chacun(e) seul, verbe au singulier. Certains, plusieurs, quelques-uns, la plupart (des) → verbe au pluriel. Aucun(e) et personne s'utilisent avec ne : « Personne ne trie ».", "chaque + اسم مفرد، وchacun(e) وحدها مع فعل مفرد. وcertains وplusieurs وquelques-uns وla plupart (des) ← فعل في الجمع. وتُستخدم aucun(e) وpersonne مع ne: «Personne ne trie»."),
+      examples: [
+        { fr: "La plupart des voisins sont d'accord.", gloss: t("Most of the neighbours agree.", "verbe au pluriel.", "معظم الجيران موافقون.") },
+        { fr: "Chacun peut faire un effort.", gloss: t("Everyone can make an effort.", "verbe au singulier.", "يستطيع كل واحد أن يبذل جهدًا.") },
+      ],
+    },
+  ],
+  pronunciation: {
+    title: t("Conditional or imperfect: hearing the r", "Conditionnel ou imparfait : entendre le [ʁ]", "conditionnel أم imparfait: سماع [ʁ]"),
+    explanation: t("« Nous trions » / « nous triions » / « nous trierions »: only the conditional has [ʁ] before the ending. Compare « je faisais » [fəzɛ] with « je ferais » [fəʁɛ], « il jetait » with « il jetterait ».", "Seul le conditionnel a un [ʁ] avant la terminaison. Comparez « je faisais » [fəzɛ] et « je ferais » [fəʁɛ], « il jetait » [ʒətɛ] et « il jetterait » [ʒɛtʁɛ].", "يحتوي conditionnel وحده على [ʁ] قبل النهاية. قارن بين «je faisais» [fəzɛ] و«je ferais» [fəʁɛ]، وبين «il jetait» [ʒətɛ] و«il jetterait» [ʒɛtʁɛ]."),
+    examples: ["Si je pouvais, je le ferais.", "Si on triait, on jetterait moins.", "S'il pleuvait, ils viendraient.", "Si vous saviez, vous diriez oui."],
+  },
+  culture: {
+    title: t("Sorting and saving in France", "Trier et économiser en France", "الفرز والتوفير في فرنسا"),
+    body: t("Sorting rules depend on the town, but the yellow bin is generally for packaging and paper, and glass goes into special containers. Since 1 January 2024, local authorities must offer residents a way to sort food waste. Since 2016, large supermarkets may no longer destroy unsold food that is still edible and must offer it to charities. The « indice de réparabilité », shown on some appliances since 2021, tells you how easy they are to repair.", "Les règles de tri dépendent de la ville, mais la poubelle jaune sert en général aux emballages et aux papiers, et le verre va dans des conteneurs spéciaux. Depuis le 1er janvier 2024, les collectivités doivent proposer aux habitants une solution pour trier les déchets alimentaires. Depuis 2016, les grands supermarchés ne peuvent plus détruire la nourriture encore bonne et doivent la proposer à des associations. L'indice de réparabilité, affiché sur certains appareils depuis 2021, indique s'ils sont faciles à réparer.", "تختلف قواعد الفرز حسب المدينة، لكن الحاوية الصفراء مخصصة عادةً للأغلفة والورق، ويوضع الزجاج في حاويات خاصة. ومنذ 1 يناير 2024 يجب على السلطات المحلية أن توفّر للسكان وسيلة لفرز النفايات الغذائية. ومنذ عام 2016 لا يحق للمتاجر الكبرى إتلاف الطعام الصالح ويجب أن تعرضه على الجمعيات. أما «indice de réparabilité» المعروض على بعض الأجهزة منذ عام 2021 فيبيّن سهولة إصلاحها."),
+  },
+  practice: [
+    { kind: "fill", id: "b1u09-p1", prompt: t("Imperfect after « si ».", "Imparfait après « si ».", "imparfait بعد «si»."), sentence: "Si nous ___ (prendre) le train, nous polluerions moins.", answers: ["prenions"] },
+    { kind: "fill", id: "b1u09-p2", prompt: t("Conditional for the result.", "Conditionnel pour le résultat.", "conditionnel للنتيجة."), sentence: "Si j'avais le temps, je ___ (venir) à vélo.", answers: ["viendrais"] },
+    { kind: "fill", id: "b1u09-p3", prompt: t("Conditional for the result.", "Conditionnel pour le résultat.", "conditionnel للنتيجة."), sentence: "S'il y avait moins de voitures, l'air ___ (être) plus pur.", answers: ["serait"] },
+    { kind: "fill", id: "b1u09-p4", prompt: t("Real condition: future.", "Condition réelle : futur.", "شرط واقعي: المستقبل."), sentence: "Si tu éteins la lumière, tu ___ (faire) des économies.", answers: ["feras"] },
+    { kind: "fill", id: "b1u09-p5", prompt: t("Subjunctive after « pour que ».", "Subjonctif après « pour que ».", "subjonctif بعد «pour que»."), sentence: "Je parle lentement pour que vous ___ (comprendre).", answers: ["compreniez"] },
+    { kind: "choice", id: "b1u09-p6", prompt: t("« Elle éteint la télé ___ économiser l'énergie. »", "« Elle éteint la télé ___ économiser l'énergie. »", "«Elle éteint la télé ___ économiser l'énergie.»"), options: ["pour", "pour que", "afin que"], correctIndex: 0 },
+    { kind: "choice", id: "b1u09-p7", prompt: t("« ___ ne veut sortir les poubelles. »", "« ___ ne veut sortir les poubelles. »", "«___ ne veut sortir les poubelles.»"), options: ["Personne", "Chacun", "Certains"], correctIndex: 0 },
+    { kind: "fill", id: "b1u09-p8", prompt: t("Present tense, right number.", "Présent, au bon nombre.", "الحاضر بالعدد الصحيح."), sentence: "La plupart des gens ___ (trier) leurs déchets.", answers: ["trient"] },
+    { kind: "choice", id: "b1u09-p9", prompt: t("Choose the correct sentence.", "Choisissez la phrase correcte.", "اختر الجملة الصحيحة."), options: ["Si j'avais un vélo, je l'utiliserais.", "Si j'aurais un vélo, je l'utiliserais.", "Si j'avais un vélo, je l'utilisais."], correctIndex: 0 },
+    { kind: "order", id: "b1u09-p10", prompt: t("Put the words in order.", "Remettez les mots dans l'ordre.", "رتّب الكلمات."), answer: "Si on triait mieux, on jetterait moins." },
+    { kind: "order", id: "b1u09-p11", prompt: t("Put the words in order.", "Remettez les mots dans l'ordre.", "رتّب الكلمات."), answer: "Chacun peut faire un petit effort." },
+  ],
+  production: {
+    prompt: t("Your town asks residents for ideas: « Si vous étiez maire, que feriez-vous pour l'environnement ? » Answer (about 160 words) with three measures, their goal and a possible difficulty.", "Votre ville demande des idées aux habitants : « Si vous étiez maire, que feriez-vous pour l'environnement ? » Répondez (environ 160 mots) avec trois mesures, leur but et une difficulté possible.", "تطلب مدينتك أفكارًا من السكان: «Si vous étiez maire, que feriez-vous pour l'environnement ?» أجب (حوالي 160 كلمة) بثلاثة إجراءات وهدفها وصعوبة محتملة."),
+    model: "Si j'étais maire de ma ville, je commencerais par les transports. Aujourd'hui, la plupart des habitants prennent leur voiture parce que les bus sont trop rares. Je mettrais donc un bus toutes les dix minutes et je créerais des pistes cyclables pour que les enfants puissent aller à l'école en sécurité.\nEnsuite, je planterais des arbres dans chaque quartier. En été, il fait si chaud dans le centre que personne ne sort l'après-midi. Avec plus d'ombre, les places seraient plus agréables et les commerçants auraient plus de clients.\nEnfin, j'organiserais un marché de la réparation une fois par mois afin de lutter contre le gaspillage. Des bénévoles apprendraient aux habitants à réparer un vélo, une lampe ou un pantalon.\nBien sûr, tout cela coûterait cher, et certains ne seraient pas contents de perdre des places de parking. C'est pourquoi je demanderais l'avis des habitants avant de décider. Si chacun faisait un petit effort, notre ville changerait vraiment.",
+    checklist: [
+      t("I used si + imperfect and the conditional.", "J'ai utilisé si + imparfait et le conditionnel.", "استخدمت si + imparfait وconditionnel."),
+      t("I presented three measures.", "J'ai présenté trois mesures.", "قدّمت ثلاثة إجراءات."),
+      t("I explained the goal of each one.", "J'ai expliqué le but de chacune.", "شرحت هدف كل منها."),
+      t("I mentioned a difficulty.", "J'ai cité une difficulté.", "ذكرت صعوبة."),
+    ],
+  },
+  task: {
+    title: t("My ecological week", "Ma semaine écolo", "أسبوعي البيئي"),
+    brief: t("For three days, note in French what you throw away and how you travel. Then record a two-minute summary: what you noticed, two habits you could change, and what would happen if everyone did the same.", "Pendant trois jours, notez en français ce que vous jetez et comment vous vous déplacez. Enregistrez ensuite un bilan de deux minutes : ce que vous avez remarqué, deux habitudes à changer et ce qui se passerait si tout le monde faisait la même chose.", "على مدى ثلاثة أيام، دوّن بالفرنسية ما ترميه وكيف تتنقّل. ثم سجّل ملخصًا مدته دقيقتان: ما لاحظته، وعادتان يمكنك تغييرهما، وماذا سيحدث لو فعل الجميع الشيء نفسه."),
+    checklist: [
+      t("I kept notes for three days.", "J'ai pris des notes pendant trois jours.", "دوّنت ملاحظات لثلاثة أيام."),
+      t("I used at least two sentences with « si ».", "J'ai fait au moins deux phrases avec « si ».", "كوّنت جملتين على الأقل بـ«si»."),
+      t("I spoke for about two minutes.", "J'ai parlé environ deux minutes.", "تحدثت نحو دقيقتين."),
+    ],
+  },
+  test: [
+    { kind: "choice", id: "b1u09-t1", prompt: t("« Si j'___ plus d'argent, j'achèterais une voiture électrique. »", "« Si j'___ plus d'argent, j'achèterais une voiture électrique. »", "«Si j'___ plus d'argent, j'achèterais une voiture électrique.»"), options: ["avais", "aurais", "ai"], correctIndex: 0 },
+    { kind: "choice", id: "b1u09-t2", prompt: t("« Si tout le monde recyclait, il y ___ moins de déchets. »", "« Si tout le monde recyclait, il y ___ moins de déchets. »", "«Si tout le monde recyclait, il y ___ moins de déchets.»"), options: ["aurait", "avait", "aura"], correctIndex: 0 },
+    { kind: "choice", id: "b1u09-t3", prompt: t("« S'il fait beau, nous ___ à pied. »", "« S'il fait beau, nous ___ à pied. »", "«S'il fait beau, nous ___ à pied.»"), options: ["irons", "irions", "allions"], correctIndex: 0 },
+    { kind: "choice", id: "b1u09-t4", prompt: t("« Je t'explique pour que tu ___. »", "« Je t'explique pour que tu ___. »", "«Je t'explique pour que tu ___.»"), options: ["saches", "sais", "sauras"], correctIndex: 0 },
+    { kind: "choice", id: "b1u09-t5", prompt: t("« Il ferme le robinet ___ gaspiller l'eau. »", "« Il ferme le robinet ___ gaspiller l'eau. »", "«Il ferme le robinet ___ gaspiller l'eau.»"), options: ["pour ne pas", "pour que ne pas", "afin que"], correctIndex: 0 },
+    { kind: "choice", id: "b1u09-t6", prompt: t("« La plupart des magasins ___ fermés. »", "« La plupart des magasins ___ fermés. »", "«La plupart des magasins ___ fermés.»"), options: ["sont", "est", "soit"], correctIndex: 0 },
+    { kind: "choice", id: "b1u09-t7", prompt: t("« Chacun ___ responsable. »", "« Chacun ___ responsable. »", "«Chacun ___ responsable.»"), options: ["est", "sont", "êtes"], correctIndex: 0 },
+    { kind: "choice", id: "b1u09-t8", prompt: t("« Aucun voisin ___ d'accord. »", "« Aucun voisin ___ d'accord. »", "«Aucun voisin ___ d'accord.»"), options: ["n'est", "est", "ne sont"], correctIndex: 0 },
+    { kind: "choice", id: "b1u09-t9", prompt: t("« Trier ses déchets » means…", "« Trier ses déchets », c'est…", "«Trier ses déchets» تعني…"), optionsL10n: { en: ["to sort your waste", "to throw everything away", "to burn waste"], fr: ["les séparer", "tout jeter ensemble", "les brûler"], ar: ["فرز النفايات", "رمي كل شيء معًا", "حرق النفايات"] }, correctIndex: 0 },
+    { kind: "choice", id: "b1u09-t10", prompt: t("Drought is called…", "Une longue période sans pluie, c'est…", "فترة طويلة بلا مطر هي…"), options: ["la sécheresse", "l'inondation", "le gaspillage"], correctIndex: 0 },
+  ],
+  passRatio: 0.7,
+};

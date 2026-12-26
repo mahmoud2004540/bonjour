@@ -266,7 +266,7 @@ const BASE_MODULES: UniModule[] = [
       fr: ["Court paragraphe structuré"],
       ar: ["فقرة قصيرة منظّمة"],
     },
-    relatedUnitIds: ["fr-b1-advice-unit"],
+    relatedUnitIds: ["fr-b1-u07-opinion", "fr-b1-u04-conseils"],
     blocks: [
       {
         heading: { en: "Frame", fr: "Cadre", ar: "إطار" },

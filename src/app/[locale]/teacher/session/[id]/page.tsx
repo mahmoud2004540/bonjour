@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { useTranslations, useLocale } from "next-intl";
 import { Link, useRouter } from "@/i18n/routing";
+import { Icon } from "@/components/ui/Icon";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { getTeacherSession } from "@/domain/teacher/sessions";
@@ -135,8 +136,8 @@ export default function TeacherSessionPage({
 
       <div className="flex-1 px-4 py-6 pb-24">
         <div className="flex gap-3 mb-6">
-          <div className="w-11 h-11 rounded-full bg-accent-100 border border-accent-200 flex items-center justify-center text-lg shrink-0 shadow-sm">
-            👩‍🏫
+          <div className="w-11 h-11 rounded-full bg-brand text-white flex items-center justify-center shrink-0">
+            <Icon name="teacher" className="h-6 w-6" />
           </div>
           <div className="rounded-2xl rounded-ss-md bg-surface-elevated border border-ink-100 px-4 py-3 shadow-sm text-body-sm text-ink-800 text-pretty">
             {session.coach[locale]}
@@ -296,9 +297,10 @@ export default function TeacherSessionPage({
               <button
                 type="button"
                 onClick={() => speakFrench(words[vocabIndex].term)}
-                className="mb-6 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-accent-50 border border-accent-200 text-accent-800 text-body-sm"
+                className="mb-6 inline-flex items-center gap-2 px-4 py-2 rounded-full border border-ink-300 text-ink-900 hover:border-ink-500 text-body-sm"
               >
-                🔊 {t("listen")}
+                <Icon name="speaker" className="h-5 w-5" />
+                {t("listen")}
               </button>
             )}
             {!vocabShow ? (
