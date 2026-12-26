@@ -69,7 +69,7 @@ vocabulary → grammar (tables, examples, common errors) → pronunciation → c
 self-check → real-life task (self-assessed) → unit test (70% to pass; answers revealed only after a
 pass). Explanations in English, French and Arabic.
 
-- Old A1 to B2 lesson links redirect to the replacing unit; completed old lessons carry over.
+- Old A1 to C1 lesson links redirect to the replacing unit; completed old lessons carry over.
 - Content tests (`tests/course.test.ts`) check translations, item validity and a list of common
   French errors in all model French.
 
@@ -139,6 +139,27 @@ A complete B2 curriculum in the same format replaces the earlier B2 lessons
 | 12 | Langues et cultures | subjunctive in relative clauses, registers |
 | 13 | Bilan B2 | DELF B2 format review (four skills) |
 
+## C1 syllabus (Dec 2026)
+
+A complete C1 curriculum in the same format replaces the earlier C1 lessons
+(`src/domain/course/c1/`), 13 units:
+
+| # | Unit | Grammar focus |
+|---|------|---------------|
+| 1 | Le pouvoir des mots | modulating a claim, precise verbs |
+| 2 | L'argumentation rigoureuse | si… n'en… pas moins, quand bien même, pour… que |
+| 3 | Et si… ? Hypothèses et fictions | hypothesis without « si », recognising eût / fût |
+| 4 | Le travail a-t-il un sens ? | detachment, ce dont / ce à quoi…, inversion |
+| 5 | Décrypter les politiques publiques | nominalisation, impersonal phrases |
+| 6 | L'art de la synthèse | neutral reporting verbs, reformulation |
+| 7 | Culture et identités | definitions, refined negation |
+| 8 | Sciences et techniques en question | strength of causal links, comme si |
+| 9 | Justice et responsabilité | obligation and prohibition, autant… autant |
+| 10 | Lire la littérature | free indirect speech, imperfect subjunctive (recognition) |
+| 11 | L'humour et l'implicite | presupposition, irony, registers |
+| 12 | L'exposé et le débat | signposting, self-correction |
+| 13 | Bilan C1 | DALF C1 format review (four skills) |
+
 ## Accounts (Oct 2026)
 
 - The first screen is sign-in. With Supabase configured, every page except sign-in, sign-up,
@@ -168,7 +189,7 @@ A complete B2 curriculum in the same format replaces the earlier B2 lessons
 
 ## Remaining
 
-- C1–C2 syllabus in the same format (earlier lessons stay in place until then)
+- C2 syllabus in the same format (earlier lessons stay in place until then)
 - Native-speaker recordings for dialogues (currently browser speech synthesis)
 - Visual regression snapshots (screenshot diffs) once the design stabilises
 

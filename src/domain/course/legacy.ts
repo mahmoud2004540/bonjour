@@ -53,6 +53,13 @@ export const LEGACY_UNIT_GOALS: Record<string, string[]> = {
   "fr-b2-more-environment": ["goal-b2-more-env"],
   "fr-b2-more-education": ["goal-b2-more-edu"],
   "fr-b2-exam-core": ["goal-exam-b2-core"],
+  // C1
+  "fr-c1-argument-unit": ["goal-structure-argument", "goal-concede-point"],
+  "fr-c1-hypothesis-unit": ["unit-c1-hypothesis"],
+  "fr-c1-deep-synth": ["goal-c1-deep-synth"],
+  "fr-c1-more-policy": ["goal-c1-more-policy"],
+  "fr-c1-more-culture": ["goal-c1-more-culture"],
+  "fr-c1-exam-core": ["goal-exam-c1-core"],
 };
 
 /** Old lesson ids that may still appear in other modules or saved links. */

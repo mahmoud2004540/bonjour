@@ -362,7 +362,7 @@ const BASE_MODULES: UniModule[] = [
       fr: ["Si nous avions… / Cela dépendrait…"],
       ar: ["Si nous avions… / Cela dépendrait…"],
     },
-    relatedUnitIds: ["fr-c1-hypothesis-unit"],
+    relatedUnitIds: ["fr-c1-u03-hypotheses", "fr-c1-u02-argumentation"],
     blocks: [
       {
         heading: { en: "Patterns", fr: "Schémas", ar: "أنماط" },

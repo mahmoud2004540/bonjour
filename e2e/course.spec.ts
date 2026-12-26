@@ -59,7 +59,7 @@ test("a failed unit test does not reveal the answers or record progress", async 
   await expect(page.locator("button.bg-success-50")).toHaveCount(0);
 });
 
-test("old A1 to B2 lesson links redirect to the new unit", async ({ page }) => {
+test("old A1 to C1 lesson links redirect to the new unit", async ({ page }) => {
   await startAsBeginner(page);
   await page.goto("en/lesson/fr-a1-intro-unit/");
   await expect(page).toHaveURL(new RegExp(`/lesson/${A1_U01.id}/$`));
@@ -69,6 +69,8 @@ test("old A1 to B2 lesson links redirect to the new unit", async ({ page }) => {
   await expect(page).toHaveURL(/\/lesson\/fr-b1-exam-bilan\/$/);
   await page.goto("en/lesson/fr-b2-formal-unit/");
   await expect(page).toHaveURL(/\/lesson\/fr-b2-u08-formel\/$/);
+  await page.goto("en/lesson/fr-c1-deep-synth/");
+  await expect(page).toHaveURL(/\/lesson\/fr-c1-u06-synthese\/$/);
 });
 
 test("ar: the unit reads right-to-left with French kept left-to-right", async ({ page }) => {

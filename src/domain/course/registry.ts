@@ -12,8 +12,9 @@ import { A1_COURSE } from "./a1";
 import { A2_COURSE } from "./a2";
 import { B1_COURSE } from "./b1";
 import { B2_COURSE } from "./b2";
+import { C1_COURSE } from "./c1";
 
-export const COURSE_UNITS: CourseUnit[] = [...A1_COURSE, ...A2_COURSE, ...B1_COURSE, ...B2_COURSE];
+export const COURSE_UNITS: CourseUnit[] = [...A1_COURSE, ...A2_COURSE, ...B1_COURSE, ...B2_COURSE, ...C1_COURSE];
 
 /** Levels whose old lessons are fully replaced by the syllabus. */
 export const SYLLABUS_LEVELS = Array.from(new Set(COURSE_UNITS.map((u) => u.level)));
