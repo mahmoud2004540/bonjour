@@ -1,5 +1,5 @@
 /** Poster-style drawings for the practice tiles. They bleed off the tile's bottom edge. */
-const FONT = { fontFamily: "var(--font-sans), sans-serif" };
+const FONT = { fontFamily: "var(--font-latin-serif), serif" };
 
 const ART = {
   vocabulary: (
@@ -13,8 +13,8 @@ const ART = {
       </g>
       <g transform="rotate(8 142 100)">
         <rect x="100" y="34" width="92" height="124" rx="10" fill="#0b1533" opacity=".18" />
-        <rect x="94" y="28" width="92" height="124" rx="10" fill="#002395" />
-        <text x="140" y="94" textAnchor="middle" direction="ltr" fill="#fff" fontSize="20" fontWeight="700" style={FONT}>
+        <rect x="94" y="28" width="92" height="124" rx="10" fill="#0b2265" />
+        <text x="140" y="94" textAnchor="middle" direction="ltr" fill="#fff" fontSize="25" fontWeight="700" style={FONT}>
           pomme
         </text>
       </g>
@@ -46,7 +46,7 @@ const ART = {
     <g transform="rotate(-6 100 100)">
       <rect x="42" y="22" width="126" height="160" rx="6" fill="#0b1533" opacity=".18" />
       <rect x="36" y="16" width="126" height="160" rx="6" fill="#fff" />
-      <text x="51" y="50" direction="ltr" fill="#002395" fontSize="23" fontWeight="700" style={FONT}>
+      <text x="51" y="50" direction="ltr" fill="#0b2265" fontSize="26" fontWeight="700" style={FONT}>
         DELF
       </text>
       <path d="M53 70h92M53 86h92M53 102h40" stroke="#b9c4da" strokeWidth="6" strokeLinecap="round" />
@@ -69,9 +69,9 @@ const ART = {
       <rect x="28" y="36" width="126" height="140" rx="6" fill="#0b1533" opacity=".18" />
       <rect x="22" y="30" width="126" height="140" rx="6" fill="#fff" />
       <path d="M38 62h92M38 84h92" stroke="#b9c4da" strokeWidth="5" strokeLinecap="round" />
-      <path d="M38 112c10-16 16-14 14 0 10-16 18-14 16 0 8-10 14-10 20-2" fill="none" stroke="#002395" strokeWidth="6" strokeLinecap="round" />
+      <path d="M38 112c10-16 16-14 14 0 10-16 18-14 16 0 8-10 14-10 20-2" fill="none" stroke="#0b2265" strokeWidth="6" strokeLinecap="round" />
       <g transform="rotate(38 96 112)">
-        <path d="M86 96h20l-10 24z" fill="#f3d9b1" />
+        <path d="M86 96h20l-10 24z" fill="#dfe6ee" />
         <path d="M92.500 111h7L96 120z" fill="#0b1533" />
         <rect x="86" y="14" width="20" height="82" fill="#d21e30" />
         <rect x="98" y="14" width="8" height="82" fill="#a01424" />

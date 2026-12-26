@@ -19,13 +19,11 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
           "disabled:opacity-50 disabled:pointer-events-none",
           {
             "bg-brand text-white hover:bg-brand-strong":
-              variant === "primary",
-            "border-2 border-ink-300 bg-surface-elevated text-ink-900 hover:border-ink-400 hover:bg-ink-50":
+              variant === "primary" || variant === "accent",
+            "border border-ink-300 bg-surface-elevated text-ink-900 hover:border-ink-400 hover:bg-ink-50":
               variant === "secondary",
             "text-ink-600 hover:text-ink-950 hover:bg-ink-100/80":
               variant === "ghost",
-            "bg-accent-600 text-white hover:bg-accent-500":
-              variant === "accent",
           },
           {
             "h-10 px-4 text-sm rounded-xl": size === "sm",

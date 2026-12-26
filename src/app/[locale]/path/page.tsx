@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { useTranslations, useLocale } from "next-intl";
 import { useRouter, Link } from "@/i18n/routing";
 import { LineBullet } from "@/components/course/LineBullet";
-import { getLine } from "@/components/course/lines";
+import { getTerminus } from "@/components/course/lines";
 import {
   LEVEL_SEQUENCE,
   getAllUnits,
@@ -81,21 +81,21 @@ export default function PathPage() {
 
   return (
     <>
-      <header className="line-band">
+      <header className="border-b border-ink-150">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 py-8 sm:py-11">
           <h1 className="text-display-sm sm:text-display">{t("title")}</h1>
-          <p className="mt-2 text-body text-white/85 max-w-xl">{t("subtitle")}</p>
+          <p className="mt-2 text-body text-ink-600 max-w-xl">{t("subtitle")}</p>
           <div className="mt-6 flex flex-wrap items-center gap-x-7 gap-y-4">
             {next && (
               <Link href={`/lesson/${next.id}`} className="btn-accent">
                 {t("continueHere")}
               </Link>
             )}
-            <p className="text-body-sm text-white/85">
-              {t("lessonsDone")}: <strong className="text-white" dir="ltr">{unitsDone}/{allUnits.length}</strong>
+            <p className="text-body-sm text-ink-600">
+              {t("lessonsDone")}: <strong className="text-ink-950" dir="ltr">{unitsDone}/{allUnits.length}</strong>
             </p>
-            <p className="text-body-sm text-white/85">
-              {t("studyDays")}: <strong className="text-white">{getCurrentStreak(profile)}</strong>
+            <p className="text-body-sm text-ink-600">
+              {t("studyDays")}: <strong className="text-ink-950">{getCurrentStreak(profile)}</strong>
             </p>
           </div>
         </div>
@@ -112,7 +112,6 @@ export default function PathPage() {
           const nextLevel = LEVEL_SEQUENCE[levelIdx + 1];
           const readiness = getLevelReadiness(profile, level);
           const isOpen = unlocked && openLevel === level;
-          const line = getLine(level);
 
           return (
             <section key={level} className="border-b border-ink-150">
@@ -125,8 +124,8 @@ export default function PathPage() {
               >
                 <LineBullet level={level} className="h-14 w-14 text-lg" />
                 <span className="flex-1 min-w-0">
-                  <span className="block text-title-sm font-bold text-ink-950">
-                    {tLine("direction", { terminus: line.terminus })}
+                  <span className="block font-serif text-title font-bold text-ink-950">
+                    {tLine("direction", { terminus: getTerminus(level) })}
                   </span>
                   <span className="block text-body-sm text-ink-500">
                     {unlocked
@@ -163,7 +162,7 @@ export default function PathPage() {
 
                       const names = (
                         <>
-                          <span className={cn("block font-semibold", isCurrent ? "text-title-sm" : "text-body")} lang="fr">
+                          <span className={cn("block font-semibold", isCurrent ? "font-serif text-title" : "text-body")} lang="fr">
                             {u.title.fr}
                           </span>
                           {locale !== "fr" && (
@@ -184,18 +183,17 @@ export default function PathPage() {
                           <span className="relative flex w-14 shrink-0 self-stretch items-center justify-center" aria-hidden="true">
                             <span
                               className={cn(
-                                "absolute w-3",
+                                "absolute w-1 bg-brand-text",
                                 i === 0 ? "top-1/2" : "top-0",
                                 i === units.length - 1 ? "bottom-1/2" : "bottom-0"
                               )}
-                              style={{ background: line.color }}
                             />
                             <span
                               className={cn(
-                                "relative flex items-center justify-center rounded-full border-[3px] border-[#0b1533]",
-                                isCurrent ? "h-9 w-9 bg-accent-600 text-white" : "h-6 w-6 text-[#0b1533]"
+                                "relative flex items-center justify-center rounded-full border-[3px]",
+                                isCurrent ? "h-8 w-8 border-accent-600 bg-accent-600"
+                                  : cn("h-6 w-6 border-brand-text text-surface", done ? "bg-brand-text" : "bg-surface")
                               )}
-                              style={isCurrent ? undefined : { background: done ? line.color : "#fff" }}
                             >
                               {done && <Icon name="check" className="h-3.5 w-3.5" />}
                             </span>
@@ -203,7 +201,7 @@ export default function PathPage() {
                           {isCurrent ? (
                             <span className="station-plate my-3 flex-1 min-w-0 rounded-md px-6 py-5 flex flex-wrap items-center justify-between gap-3">
                               <span className="min-w-0">{names}</span>
-                              <span className="rounded-full bg-white px-3 py-1 text-caption font-bold text-[#002395]">
+                              <span className="rounded-full bg-white px-3 py-1 text-caption font-bold text-[#0b2265]">
                                 {t("now")}
                               </span>
                             </span>

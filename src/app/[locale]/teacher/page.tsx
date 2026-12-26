@@ -7,11 +7,11 @@ import { Card } from "@/components/ui/Card";
 import { SectionArt, type ArtKey } from "@/components/illustrations/SectionArt";
 import { getAllTeacherSessions, type TeacherTrack } from "@/domain/teacher/sessions";
 
-const TRACKS: { track: TeacherTrack; art: ArtKey; color: string }[] = [
-  { track: "reading", art: "reading", color: "#6eca97" },
-  { track: "listening", art: "listening", color: "#6ec4e8" },
-  { track: "writing", art: "writing", color: "#e2a3df" },
-  { track: "vocab", art: "vocabulary", color: "#ffcd1c" },
+const TRACKS: { track: TeacherTrack; art: ArtKey }[] = [
+  { track: "reading", art: "reading" },
+  { track: "listening", art: "listening" },
+  { track: "writing", art: "writing" },
+  { track: "vocab", art: "vocabulary" },
 ];
 
 export default function TeacherHubPage() {
@@ -39,14 +39,13 @@ export default function TeacherHubPage() {
       </Card>
 
       <ul className="grid grid-cols-2 gap-3 sm:gap-4 mb-12">
-        {TRACKS.map(({ track, art, color }) => (
+        {TRACKS.map(({ track, art }) => (
           <li key={track}>
             <Link
               href={`/teacher/${track}`}
-              className="group flex h-full min-h-[16rem] flex-col overflow-hidden rounded-2xl p-4 sm:p-5 text-[#0b1533]"
-              style={{ background: color }}
+              className="group flex h-full min-h-[16rem] flex-col overflow-hidden poster rounded-2xl p-4 sm:p-5"
             >
-              <h2 className="text-body-lg sm:text-title-sm font-bold">{t(`track_${track}`)}</h2>
+              <h2 className="text-title-sm sm:text-title">{t(`track_${track}`)}</h2>
               <p className="text-caption sm:text-body-sm">{t(`trackBody_${track}`)}</p>
               <p className="text-caption">
                 {t("sessionCount", { count: sessions.filter((s) => s.track === track).length })}

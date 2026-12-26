@@ -23,7 +23,7 @@ export function AuthShell({
       </div>
       <div className="flex items-center px-4 sm:px-8 py-8 lg:py-12">
         <div className="w-full max-w-md mx-auto">
-          <p className="text-display-sm sm:text-display text-ink-950 text-balance">{tBrand("tagline")}</p>
+          <p className="font-serif text-display-sm sm:text-display text-ink-950 text-balance">{tBrand("tagline")}</p>
           <p className="mt-2 mb-8 text-body-lg text-ink-600 text-pretty">{tBrand("lead")}</p>
           <h1 className="text-title-sm text-ink-950">{title}</h1>
           {subtitle && <p className="text-body-sm text-ink-600 text-pretty">{subtitle}</p>}

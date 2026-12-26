@@ -68,8 +68,7 @@ const config: Config = {
       },
       fontFamily: {
         sans: ["var(--font-sans)", "system-ui", "sans-serif"],
-        // Headings use the same family; the class name is kept across the pages.
-        serif: ["var(--font-sans)", "system-ui", "sans-serif"],
+        serif: ["var(--font-latin-serif)", "var(--font-arabic-serif)", "Georgia", "serif"],
         mono: ["var(--font-mono)", "ui-monospace", "monospace"],
       },
       fontSize: {
@@ -102,14 +101,7 @@ const config: Config = {
           { lineHeight: "1.4", letterSpacing: "0", fontWeight: "600" },
         ],
       },
-      borderRadius: {
-        sm: "0.375rem",
-        md: "0.5rem",
-        lg: "0.75rem",
-        xl: "1rem",
-        "2xl": "1.25rem",
-        "3xl": "1.5rem",
-      },
+      borderRadius: { lg: "4px", xl: "4px", "2xl": "6px", "3xl": "8px" },
       boxShadow: {
         soft: "0 1px 3px rgb(var(--shadow) / 0.04), 0 1px 2px rgb(var(--shadow) / 0.03)",
         card: "0 2px 8px -2px rgb(var(--shadow) / 0.05), 0 1px 3px rgb(var(--shadow) / 0.03)",

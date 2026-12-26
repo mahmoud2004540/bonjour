@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 @layer base {
-  /* French palette: bleu #002395 · blanc · rouge #ED2939 — friendly learning feel */
+  /* Navy and white, with red kept for the one thing to notice */
   :root {
     color-scheme: light;
     --shadow: 20 28 55;
@@ -51,10 +51,10 @@
     --warning-700: 145 75 10;
     /* Brand blue (France) for gradients / marks */
     --france-blue: 0 35 149;
-    --brand: 0 35 149;
-    --brand-strong: 0 26 112;
+    --brand: 11 34 101;
+    --brand-strong: 6 22 70;
     --brand-soft: 232 238 255;
-    --brand-text: 0 35 149;
+    --brand-text: 11 34 101;
     --accent-edge: 150 18 32;
   }
 
@@ -210,6 +210,18 @@
     line-height: 1.45;
   }
 
+  h1,
+  h2,
+  .font-serif {
+    font-family: var(--font-latin-serif), var(--font-arabic-serif), Georgia, serif;
+    font-variant-numeric: lining-nums;
+  }
+
+  /* Amiri is drawn small on its body, so short Arabic headings go up a step */
+  [dir="rtl"] :is(h1, h2).text-title-sm:not([lang="fr"]) {
+    font-size: 1.5rem;
+  }
+
   ::selection {
     @apply bg-accent-100 text-ink-950;
   }
@@ -258,7 +270,7 @@
   }
 
   .btn-secondary {
-    @apply inline-flex items-center justify-center h-12 px-7 rounded-xl border-2 border-ink-200 bg-surface-elevated text-ink-900 hover:border-ink-400
+    @apply inline-flex items-center justify-center h-12 px-7 rounded-xl border border-ink-300 bg-surface-elevated text-ink-900 hover:border-ink-500
            font-semibold text-body transition-colors duration-150
            disabled:opacity-50 disabled:pointer-events-none;
   }
@@ -282,17 +294,17 @@
     @apply transition-colors duration-150 hover:border-brand-text;
   }
 
-  /* Station plate: white on deep blue inside a white line, like the real signs */
+  /* Station plate: white on deep blue inside a thin white line, like the real signs */
   .station-plate {
-    background: #002395;
+    background: #0b2265;
     color: #fff;
-    box-shadow: inset 0 0 0 4px #002395, inset 0 0 0 6px #fff;
+    box-shadow: inset 0 0 0 5px #0b2265, inset 0 0 0 6px rgb(255 255 255 / 0.75);
   }
 
-  /* Full-width blue field behind the line map */
-  .line-band {
-    background: #001a70;
-    color: #fff;
+  /* Illustrated tiles share one quiet ground */
+  .poster {
+    background: #e9edf5;
+    color: #0b1533;
   }
 
   .scene-3d {

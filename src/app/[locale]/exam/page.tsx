@@ -6,7 +6,6 @@ import { Link, useRouter } from "@/i18n/routing";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { LineBullet } from "@/components/course/LineBullet";
-import { getLine } from "@/components/course/lines";
 import { getAllExamBlueprints } from "@/domain/exam/catalog";
 import {
   getUnitsByLevel,
@@ -44,7 +43,7 @@ export default function ExamHubPage() {
       <h1 className="text-title font-serif text-ink-950 mb-3">{t("title")}</h1>
       <p className="text-body text-ink-600 mb-4 text-pretty max-w-2xl">{t("subtitle")}</p>
 
-      <Card className="mb-8 border-accent-200 bg-accent-50/40">
+      <Card className="mb-8 border-ink-150 bg-surface-muted">
         <p className="text-body-sm text-ink-800 text-pretty mb-2">{t("honestTitle")}</p>
         <p className="text-body-sm text-ink-600 text-pretty">{t("honestBody")}</p>
       </Card>
@@ -66,15 +65,15 @@ export default function ExamHubPage() {
                 <LineBullet level={bp.level} className="h-14 w-14 text-lg" />
                 <span className="flex-1 min-w-0">
                   <span className="flex flex-wrap items-baseline justify-between gap-x-4">
-                    <span className="text-title-sm font-bold text-ink-950 group-hover:underline underline-offset-4" dir="ltr">
+                    <span className="font-serif text-title font-bold text-ink-950 group-hover:underline underline-offset-4" dir="ltr">
                       {bp.officialName}
                     </span>
                     <span className="text-body-sm text-ink-500">{t("duration", { min: bp.durationMinutes })}</span>
                   </span>
-                  <span className="mt-2 block h-2 rounded-full bg-ink-100 overflow-hidden" aria-hidden="true">
+                  <span className="mt-2 block h-1 rounded-full bg-ink-150 overflow-hidden" aria-hidden="true">
                     <span
-                      className="block h-full rounded-full"
-                      style={{ width: `${progress}%`, background: getLine(bp.level).color }}
+                      className="block h-full rounded-full bg-brand-text"
+                      style={{ width: `${progress}%` }}
                     />
                   </span>
                   <span className="mt-1.5 block text-caption text-ink-500">

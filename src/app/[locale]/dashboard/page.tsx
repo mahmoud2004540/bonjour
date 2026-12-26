@@ -7,7 +7,7 @@ import { Icon } from "@/components/ui/Icon";
 import { SectionArt, type ArtKey } from "@/components/illustrations/SectionArt";
 import { LineBullet } from "@/components/course/LineBullet";
 import { LineMap } from "@/components/course/LineMap";
-import { getLine, shortTitle } from "@/components/course/lines";
+import { getTerminus, shortTitle } from "@/components/course/lines";
 import { SECTION_GROUPS } from "@/components/layout/sections";
 import { getCurrentStreak, hasStudiedToday } from "@/application/motivation-store";
 import { getStoredProfile, clearLearner } from "@/application/learner-store";
@@ -22,11 +22,11 @@ import type { LearnerProfile } from "@/domain/types";
 import type { Locale } from "@/i18n/config";
 
 /** The four things to practise most, as posters. */
-const FEATURED: { key: ArtKey; href: string; color: string }[] = [
-  { key: "vocabulary", href: "/vocabulary", color: "#ffcd1c" },
-  { key: "listening", href: "/listening", color: "#6ec4e8" },
-  { key: "speech", href: "/speech", color: "#f5934a" },
-  { key: "exam", href: "/exam", color: "#6eca97" },
+const FEATURED: { key: ArtKey; href: string }[] = [
+  { key: "vocabulary", href: "/vocabulary" },
+  { key: "listening", href: "/listening" },
+  { key: "speech", href: "/speech" },
+  { key: "exam", href: "/exam" },
 ];
 
 export default function DashboardPage() {
@@ -69,7 +69,6 @@ export default function DashboardPage() {
   const doneCount = allUnits.filter((u) => isUnitComplete(u, profile)).length;
   const studiedToday = hasStudiedToday(profile);
   const dailyMinutes = profile.preferences.dailyMinutes;
-  const line = nextUnit ? getLine(nextUnit.level) : null;
 
   const stats = [
     { label: t("statUnits"), value: `${doneCount}/${allUnits.length}` },
@@ -79,23 +78,23 @@ export default function DashboardPage() {
 
   return (
     <>
-      <section className="line-band">
+      <section>
         <div className="max-w-wide mx-auto px-4 sm:px-6 pt-7 sm:pt-10 pb-6">
           <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
             <h1 className="text-title sm:text-display-sm">{t("greeting", { name: profile.displayName })}</h1>
-            <p className="text-body-sm text-white/80">
+            <p className="text-body-sm text-ink-600">
               {studiedToday ? t("studiedToday") : t("notStudiedToday")}
               {dailyMinutes ? ` · ${t("dailyTarget", { minutes: dailyMinutes })}` : ""}
             </p>
           </div>
 
-          {nextUnit && line ? (
+          {nextUnit ? (
             <>
               <div className="station-plate mt-6 rounded-md px-6 py-7 sm:px-10 sm:py-9 flex flex-col sm:flex-row sm:items-center gap-6">
                 <div className="flex-1 min-w-0">
                   <p className="flex items-center gap-3 text-body-sm text-white/85">
                     <LineBullet level={nextUnit.level} />
-                    {tLine("direction", { terminus: line.terminus })}
+                    {tLine("direction", { terminus: getTerminus(nextUnit.level) })}
                   </p>
                   <h2 className="mt-4 text-display-sm sm:text-display text-balance" lang="fr">
                     {shortTitle(nextUnit.title.fr)}
@@ -121,11 +120,11 @@ export default function DashboardPage() {
       </section>
 
       <div className="max-w-wide mx-auto px-4 sm:px-6">
-        <dl className="grid grid-cols-3 divide-x rtl:divide-x-reverse divide-ink-150 border-b border-ink-150 py-7">
+        <dl className="grid grid-cols-3 divide-x rtl:divide-x-reverse divide-ink-150 border-y border-ink-150 py-7">
           {stats.map((s) => (
             <div key={s.label} className="flex flex-col-reverse px-3 sm:px-8 first:ps-0">
               <dt className="text-caption sm:text-body-sm text-ink-500">{s.label}</dt>
-              <dd className="text-title sm:text-display-sm text-ink-950 tabular-nums">
+              <dd className="font-serif text-title sm:text-display-sm text-ink-950 tabular-nums">
                 <span dir="ltr">{s.value}</span>
               </dd>
             </div>
@@ -141,10 +140,9 @@ export default function DashboardPage() {
               <li key={f.key}>
                 <Link
                   href={f.href}
-                  className="group flex h-full min-h-[15rem] sm:min-h-[18rem] flex-col overflow-hidden rounded-2xl p-4 sm:p-5 text-[#0b1533]"
-                  style={{ background: f.color }}
+                  className="group flex h-full min-h-[15rem] sm:min-h-[18rem] flex-col overflow-hidden poster rounded-2xl p-4 sm:p-5"
                 >
-                  <span className="text-body-lg sm:text-title-sm font-bold">{tSections(`${f.key}.title`)}</span>
+                  <span className="font-serif text-title-sm sm:text-title">{tSections(`${f.key}.title`)}</span>
                   <span className="text-caption sm:text-body-sm">
                     {f.key === "vocabulary" && dueCount > 0
                       ? tSections("vocabulary.due", { count: dueCount })
@@ -163,7 +161,7 @@ export default function DashboardPage() {
         <div className="grid md:grid-cols-3 gap-x-10 gap-y-8 pt-12 pb-10">
           {SECTION_GROUPS.map((group) => (
             <section key={group.key} aria-labelledby={`group-${group.key}`}>
-              <h2 id={`group-${group.key}`} className="text-title-sm text-ink-950 pb-3 border-b-4 border-ink-950">
+              <h2 id={`group-${group.key}`} className="text-title-sm text-ink-950 pb-3 border-b border-ink-950">
                 {tSections(`groups.${group.key}`)}
               </h2>
               <ul>

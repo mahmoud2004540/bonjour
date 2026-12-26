@@ -6,12 +6,11 @@ import { Link } from "@/i18n/routing";
 import { cn } from "@/lib/utils";
 import { getUnitsByLevel, isUnitAccessible, isUnitComplete } from "@/domain/lessons/registry";
 import type { LearnerProfile } from "@/domain/types";
-import { getLine, shortTitle } from "./lines";
+import { shortTitle } from "./lines";
 
 /** The strip map above the métro doors: every station of the current line. */
 export function LineMap({ level, currentId, profile }: { level: string; currentId: string; profile: LearnerProfile }) {
   const t = useTranslations("line");
-  const line = getLine(level);
   const units = getUnitsByLevel(level);
   const scroller = useRef<HTMLDivElement>(null);
   const current = useRef<HTMLLIElement>(null);
@@ -42,7 +41,7 @@ export function LineMap({ level, currentId, profile }: { level: string; currentI
                 dir="ltr"
                 className={cn(
                   "absolute bottom-[calc(100%+0.35rem)] left-1/2 origin-bottom-left -rotate-[38deg] whitespace-nowrap text-sm",
-                  isCurrent ? "font-bold text-white" : open ? "text-white" : "text-white/75"
+                  isCurrent ? "font-bold text-ink-950" : open ? "text-ink-700" : "text-ink-500"
                 )}
               >
                 {shortTitle(u.title.fr)}
@@ -51,9 +50,10 @@ export function LineMap({ level, currentId, profile }: { level: string; currentI
                 aria-hidden="true"
                 className={cn(
                   "relative block rounded-full border-[3px]",
-                  isCurrent ? "h-8 w-8 border-white" : "h-5 w-5 border-white"
+                  isCurrent
+                    ? "h-7 w-7 border-accent-600 bg-accent-600 ring-4 ring-surface"
+                    : cn("h-4 w-4 border-brand-text", done ? "bg-brand-text" : "bg-surface")
                 )}
-                style={{ background: isCurrent ? "#d21e30" : done ? line.color : "#001a70" }}
               />
               <span className="sr-only">
                 {done ? t("stationDone") : isCurrent ? t("stationCurrent") : open ? "" : t("stationLocked")}
@@ -64,13 +64,13 @@ export function LineMap({ level, currentId, profile }: { level: string; currentI
             <li key={u.id} ref={isCurrent ? current : undefined} className="relative flex h-10 flex-1 items-center justify-center">
               {/* Track: half before the station, half after it */}
               {i > 0 && (
-                <span aria-hidden="true" className="absolute start-0 w-1/2 h-2.5" style={{ background: line.color }} />
+                <span aria-hidden="true" className="absolute start-0 w-1/2 h-1 bg-brand-text" />
               )}
               {i < units.length - 1 && (
-                <span aria-hidden="true" className="absolute end-0 w-1/2 h-2.5" style={{ background: line.color }} />
+                <span aria-hidden="true" className="absolute end-0 w-1/2 h-1 bg-brand-text" />
               )}
               {open ? (
-                <Link href={`/lesson/${u.id}`} className="relative flex h-10 w-10 items-center justify-center rounded-full focus-visible:outline-white">
+                <Link href={`/lesson/${u.id}`} className="relative flex h-10 w-10 items-center justify-center rounded-full">
                   {station}
                 </Link>
               ) : (

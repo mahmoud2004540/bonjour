@@ -107,10 +107,10 @@ export function Header() {
           href={inApp || hasProfile ? "/dashboard" : "/"}
           className="group flex items-center gap-2.5 text-ink-950 hover:text-ink-800 transition-colors shrink-0"
         >
-          <span className="flex h-10 w-10 items-center justify-center rounded-full bg-brand text-white font-bold text-lg group-hover:bg-accent-600 transition-colors duration-200" lang="fr">
+          <span className="flex h-10 w-10 items-center justify-center rounded-full bg-brand text-white font-serif font-semibold text-xl group-hover:bg-accent-600 transition-colors duration-200" lang="fr">
             B
           </span>
-          <span className="font-bold text-[1.3rem]" lang="fr">
+          <span className="font-serif font-semibold text-[1.65rem]" lang="fr">
             Bonjour
           </span>
         </Link>
@@ -131,8 +131,8 @@ export function Header() {
                   className={cn(
                     "px-3.5 py-2 text-sm font-semibold rounded-xl transition-all",
                     active
-                      ? "bg-brand text-white"
-                      : "text-ink-600 hover:text-ink-950 hover:bg-surface-elevated"
+                      ? "text-ink-950 underline decoration-accent-600 decoration-2 underline-offset-8"
+                      : "text-ink-600 hover:text-ink-950"
                   )}
                 >
                   {tSections(`${link.key}.title`)}
@@ -156,7 +156,7 @@ export function Header() {
 
         <div className="flex items-center gap-2 sm:gap-3">
           <div
-            className="hidden sm:flex items-center gap-0.5 rounded-xl bg-ink-50 p-1 border border-ink-100"
+            className="hidden sm:flex items-center gap-0.5"
             role="group"
             aria-label={t("interfaceLanguage")}
           >
@@ -168,7 +168,7 @@ export function Header() {
                 className={cn(
                   "px-2.5 py-1.5 text-[0.7rem] font-bold rounded-lg transition-all",
                   locale === code
-                    ? "bg-brand text-white shadow-sm"
+                    ? "text-ink-950 underline underline-offset-4"
                     : "text-ink-500 hover:text-ink-900"
                 )}
               >
@@ -189,7 +189,7 @@ export function Header() {
           )}
           <Link
             href={needsSignIn ? "/sign-in" : inApp || hasProfile ? "/dashboard" : "/onboarding"}
-            className="hidden sm:inline-flex items-center h-11 px-4 sm:px-5 rounded-xl bg-accent-600 text-white text-sm font-bold hover:brightness-95 transition-all"
+            className="hidden sm:inline-flex items-center h-11 px-4 sm:px-5 rounded-xl border border-ink-950 text-ink-950 text-sm font-semibold hover:bg-ink-950 hover:text-surface transition-all"
           >
             {needsSignIn ? t("signIn") : inApp || hasProfile ? t("myDashboard") : t("getStarted")}
           </Link>
