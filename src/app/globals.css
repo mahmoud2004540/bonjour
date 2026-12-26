@@ -6,11 +6,6 @@
   /* French palette: bleu #002395 · blanc · rouge #ED2939 — friendly learning feel */
   :root {
     color-scheme: light;
-    --page-gradient:
-      radial-gradient(ellipse 90% 55% at 90% -8%, rgba(237, 41, 57, 0.14), transparent 55%),
-      radial-gradient(ellipse 70% 50% at 0% 20%, rgba(0, 35, 149, 0.1), transparent 50%),
-      radial-gradient(ellipse 45% 30% at 50% 105%, rgba(0, 35, 149, 0.06), transparent 55%),
-      linear-gradient(165deg, #ffffff 0%, #f7f9fd 40%, #f0f3fa 100%);
     --shadow: 20 28 55;
     --highlight: 255 255 255;
     --ink-25: 250 251 254;
@@ -66,10 +61,6 @@
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
       color-scheme: dark;
-      --page-gradient:
-        radial-gradient(ellipse 90% 60% at 85% -5%, rgba(237, 41, 57, 0.12), transparent 55%),
-        radial-gradient(ellipse 50% 35% at 50% 110%, rgba(0, 35, 149, 0.15), transparent 55%),
-        linear-gradient(165deg, #0c1224 0%, #0a101c 50%, #080e18 100%);
       --shadow: 0 0 0;
       --highlight: 20 28 48;
       --ink-25: 10 14 24;
@@ -136,10 +127,6 @@
 
   :root[data-theme="dark"] {
     color-scheme: dark;
-    --page-gradient:
-      radial-gradient(ellipse 90% 60% at 85% -5%, rgba(237, 41, 57, 0.12), transparent 55%),
-      radial-gradient(ellipse 50% 35% at 50% 110%, rgba(0, 35, 149, 0.15), transparent 55%),
-      linear-gradient(165deg, #0c1224 0%, #0a101c 50%, #080e18 100%);
     --shadow: 0 0 0;
     --highlight: 20 28 48;
     --ink-25: 10 14 24;
@@ -200,8 +187,6 @@
     font-family: var(--font-sans), system-ui, sans-serif;
     font-feature-settings: "kern" 1, "liga" 1, "ss01" 1;
     background-color: rgb(var(--surface));
-    background-image: var(--page-gradient);
-    background-attachment: fixed;
     min-height: 100vh;
     overflow-wrap: break-word;
   }
@@ -215,36 +200,14 @@
     text-align: right;
   }
 
-  [dir="rtl"] body {
-    font-family: var(--font-arabic-sans), var(--font-sans), system-ui, sans-serif;
+  /* Letter spacing breaks the joins between Arabic letters */
+  [dir="rtl"] :is(body, h1, h2, h3, p, span, button, a) {
     letter-spacing: 0;
   }
 
-  /* Arabic headings: bold sans. Naskh at UI sizes reads thin, and letter
-     spacing breaks the joins between Arabic letters. */
-  [dir="rtl"] .font-serif,
-  [dir="rtl"] h1,
-  [dir="rtl"] h2,
-  [dir="rtl"] h3 {
-    font-family: var(--font-arabic-sans), var(--font-serif), sans-serif;
-    font-weight: 700;
-    letter-spacing: 0;
-  }
-
-  [dir="rtl"] .text-overline,
-  [dir="rtl"] .tracking-tight {
-    letter-spacing: 0;
-  }
-
-  /* French words keep the French display face inside Arabic pages */
-  [dir="rtl"] [lang="fr"].font-serif {
-    font-family: var(--font-serif), Georgia, serif;
-    font-weight: 600;
-  }
-
-  [dir="ltr"] .font-serif {
-    font-family: var(--font-serif), Georgia, serif;
-    font-optical-sizing: auto;
+  /* Arabic needs more line height for its marks */
+  [dir="rtl"] :is(h1, h2, h3, .text-display-sm):not([lang="fr"]) {
+    line-height: 1.45;
   }
 
   ::selection {
@@ -283,71 +246,21 @@
   }
 
   .btn-primary {
-    @apply inline-flex items-center justify-center h-11 px-6 rounded-xl
-           bg-brand text-white font-medium text-body
-           transition-[transform,box-shadow,filter] duration-150 ease-out
-           focus-visible:ring-2 focus-visible:ring-accent-500 focus-visible:ring-offset-2
+    @apply inline-flex items-center justify-center h-12 px-7 rounded-xl bg-brand text-white hover:bg-brand-strong
+           font-semibold text-body transition-colors duration-150
            disabled:opacity-50 disabled:pointer-events-none;
-    box-shadow:
-      0 3px 0 rgba(0, 35, 149, 0.35),
-      0 10px 24px rgb(var(--shadow) / 0.22),
-      inset 0 1px 0 rgb(var(--highlight) / 0.12);
-  }
-  .btn-primary:hover {
-    transform: translateY(-1px);
-    box-shadow:
-      0 6px 0 rgba(0, 35, 149, 0.28),
-      0 18px 36px rgb(var(--shadow) / 0.28),
-      inset 0 1px 0 rgb(var(--highlight) / 0.15);
-  }
-  .btn-primary:active {
-    transform: translateY(0);
   }
 
   .btn-accent {
-    @apply inline-flex items-center justify-center h-11 px-6 rounded-xl
-           bg-accent-600 text-white font-bold text-body
-           transition-[transform,box-shadow,filter] duration-150 ease-out
-           focus-visible:ring-2 focus-visible:ring-accent-500 focus-visible:ring-offset-2
+    @apply inline-flex items-center justify-center h-12 px-7 rounded-xl bg-accent-600 text-white hover:bg-accent-500
+           font-semibold text-body transition-colors duration-150
            disabled:opacity-50 disabled:pointer-events-none;
-    box-shadow:
-      0 4px 0 rgb(var(--accent-edge)),
-      0 12px 28px rgba(237, 41, 57, 0.4),
-      inset 0 1px 0 rgb(var(--highlight) / 0.28);
-  }
-  .btn-accent:hover {
-    transform: translateY(-1px);
-    filter: brightness(1.05);
-    box-shadow:
-      0 7px 0 rgb(var(--accent-edge)),
-      0 20px 40px rgba(237, 41, 57, 0.45),
-      inset 0 1px 0 rgb(var(--highlight) / 0.35);
-  }
-  .btn-accent:active {
-    transform: translateY(1px);
-    box-shadow:
-      0 1px 0 rgb(var(--accent-edge)),
-      0 4px 12px rgba(237, 41, 57, 0.3);
   }
 
   .btn-secondary {
-    @apply inline-flex items-center justify-center h-11 px-6 rounded-xl
-           border border-ink-200 text-ink-800 font-medium text-body bg-surface-elevated
-           transition-[transform,box-shadow,filter] duration-150 ease-out
-           focus-visible:ring-2 focus-visible:ring-accent-500 focus-visible:ring-offset-2
+    @apply inline-flex items-center justify-center h-12 px-7 rounded-xl border-2 border-ink-200 bg-surface-elevated text-ink-900 hover:border-ink-400
+           font-semibold text-body transition-colors duration-150
            disabled:opacity-50 disabled:pointer-events-none;
-    box-shadow:
-      0 3px 0 rgb(var(--shadow) / 0.08),
-      0 8px 20px rgb(var(--shadow) / 0.08),
-      inset 0 1px 0 rgb(var(--highlight));
-  }
-  .btn-secondary:hover {
-    transform: translateY(-1px);
-    border-color: rgb(0 35 149 / 0.35);
-    box-shadow:
-      0 5px 0 rgb(var(--shadow) / 0.08),
-      0 14px 28px rgb(var(--shadow) / 0.12),
-      inset 0 1px 0 rgb(var(--highlight));
   }
 
   .input-field {
@@ -361,46 +274,25 @@
   }
 
   .card {
-    @apply bg-surface-elevated border border-ink-100 rounded-2xl p-6 relative;
-    box-shadow:
-      0 1px 2px rgb(var(--shadow) / 0.04),
-      0 8px 24px -12px rgb(var(--shadow) / 0.12);
+    @apply bg-surface-elevated border border-ink-150 rounded-2xl p-6 relative;
   }
 
   /* Only for cards that are links */
   .card-link {
-    transition:
-      transform 0.18s ease-out,
-      box-shadow 0.18s ease-out,
-      border-color 0.18s ease-out;
+    @apply transition-colors duration-150 hover:border-brand-text;
   }
 
-  .card-link:hover {
-    transform: translateY(-2px);
-    border-color: rgb(var(--brand-text) / 0.45);
-    box-shadow:
-      0 2px 4px rgb(var(--shadow) / 0.05),
-      0 16px 32px -14px rgb(var(--shadow) / 0.22);
-  }
-
-  /* Brand panel: bleu, with a thin tricolore edge */
-  .brand-panel {
-    position: relative;
-    overflow: hidden;
+  /* Station plate: white on deep blue inside a white line, like the real signs */
+  .station-plate {
+    background: #002395;
     color: #fff;
-    background:
-      radial-gradient(circle at 88% 10%, rgb(255 255 255 / 0.16), transparent 42%),
-      linear-gradient(150deg, rgb(8 48 178) 0%, rgb(0 35 149) 45%, rgb(8 18 66) 100%);
+    box-shadow: inset 0 0 0 4px #002395, inset 0 0 0 6px #fff;
   }
 
-  .tricolore {
-    height: 4px;
-    background: linear-gradient(
-      90deg,
-      rgb(var(--brand)) 0 33.33%,
-      #fff 33.33% 66.66%,
-      rgb(var(--accent-500)) 66.66% 100%
-    );
+  /* Full-width blue field behind the line map */
+  .line-band {
+    background: #001a70;
+    color: #fff;
   }
 
   .scene-3d {

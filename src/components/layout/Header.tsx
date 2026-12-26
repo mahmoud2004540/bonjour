@@ -69,9 +69,8 @@ export function Header() {
   const closeLabel = t("close");
 
   return (
-    <header className="sticky top-0 z-50 bg-surface/95 backdrop-blur-xl shadow-[0_1px_0_rgb(var(--ink-100))]">
-      <div className="tricolore" aria-hidden="true" />
-      <div className="max-w-wide mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+    <header className="sticky top-0 z-50 bg-surface border-b border-ink-150">
+      <div className="max-w-wide mx-auto px-4 sm:px-6 h-[calc(4.25rem-1px)] flex items-center justify-between gap-3">
         {/* Burger — mobile */}
         <button
           type="button"
@@ -108,10 +107,10 @@ export function Header() {
           href={inApp || hasProfile ? "/dashboard" : "/"}
           className="group flex items-center gap-2.5 text-ink-950 hover:text-ink-800 transition-colors shrink-0"
         >
-          <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-brand text-white font-serif text-lg group-hover:bg-accent-600 transition-colors duration-200" lang="fr">
+          <span className="flex h-10 w-10 items-center justify-center rounded-full bg-brand text-white font-bold text-lg group-hover:bg-accent-600 transition-colors duration-200" lang="fr">
             B
           </span>
-          <span className="font-serif text-[1.35rem]" lang="fr">
+          <span className="font-bold text-[1.3rem]" lang="fr">
             Bonjour
           </span>
         </Link>
@@ -119,7 +118,7 @@ export function Header() {
         {/* Desktop nav */}
         {inApp ? (
           <nav
-            className="hidden lg:flex items-center gap-1 rounded-2xl bg-ink-50 p-1 border border-ink-100"
+            className="hidden lg:flex items-center gap-1 p-1"
             aria-label={t("learnSections")}
           >
             {ALL_SECTIONS.filter((l) => TOP_SECTIONS.includes(l.key)).map((link) => {
@@ -132,7 +131,7 @@ export function Header() {
                   className={cn(
                     "px-3.5 py-2 text-sm font-semibold rounded-xl transition-all",
                     active
-                      ? "bg-brand text-white shadow-md"
+                      ? "bg-brand text-white"
                       : "text-ink-600 hover:text-ink-950 hover:bg-surface-elevated"
                   )}
                 >

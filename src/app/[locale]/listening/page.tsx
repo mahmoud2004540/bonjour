@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Link, useRouter } from "@/i18n/routing";
 import { Button } from "@/components/ui/Button";
+import { LineBullet } from "@/components/course/LineBullet";
 import { Card } from "@/components/ui/Card";
 import {
   getAllListeningPacks,
@@ -81,7 +82,7 @@ export default function ListeningPage() {
           <Card key={pack.id} className="">
             <div className="flex items-start justify-between gap-3 mb-2">
               <div>
-                <p className="text-overline text-accent-700">{pack.level}</p>
+                <LineBullet level={pack.level} className="mb-2" />
                 <h2 className="text-body-lg font-medium text-ink-900">
                   {pack.title[locale]}
                 </h2>

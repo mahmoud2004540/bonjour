@@ -376,7 +376,8 @@
     "studiedToday": "Étudié aujourd’hui",
     "notStudiedToday": "Pas encore étudié aujourd’hui",
     "allUnitsDoneBody": "Vous avez terminé toutes les leçons. Entretenez votre français avec un examen blanc.",
-    "lessonsDone": "{done} leçons sur {total}"
+    "lessonsDone": "{done} leçons sur {total}",
+    "practiseTitle": "Pratiquez entre deux stations"
   },
   "learn": {
     "notFound": "Objectif introuvable",
@@ -490,8 +491,8 @@
   },
   "path": {
     "eyebrow": "Parcours structuré",
-    "title": "Programme progressif",
-    "subtitle": "Chaque leçon débloque la suivante — et chaque niveau mène au suivant.",
+    "title": "Votre trajet, station par station",
+    "subtitle": "Chaque niveau est une ligne, chaque leçon une station. Terminez-en une, la suivante s’ouvre.",
     "chainHint": "Pas de saut : terminez la leçon en cours pour débloquer la suivante.",
     "start": "Commencer la leçon",
     "locked": "Verrouillé jusqu'à la fin de la précédente",
@@ -563,10 +564,6 @@
     "trackBody_listening": "Audio + questions.",
     "trackBody_writing": "Écrire + retours.",
     "trackBody_vocab": "Cartes + prononciation.",
-    "icon_reading": "📖",
-    "icon_listening": "🎧",
-    "icon_writing": "✍️",
-    "icon_vocab": "🧠",
     "sessionCount": "{count} séances",
     "openTrack": "Ouvrir",
     "startSession": "Commencer",
@@ -732,11 +729,7 @@
   },
   "brand": {
     "tagline": "Du français vraiment utile",
-    "lead": "Un parcours clair, du premier bonjour à l’examen DELF/DALF.",
-    "p1": "Des leçons progressives, de A1 à C2",
-    "p2": "Mots, écoute, écriture et prononciation",
-    "p3": "Des examens blancs au format DELF/DALF",
-    "situation": "Au café · A1"
+    "lead": "Un parcours clair, du premier bonjour à l’examen DELF/DALF."
   },
   "sections": {
     "groups": {
@@ -817,5 +810,12 @@
       "title": "Réglages",
       "body": "Apparence et sauvegarde"
     }
+  },
+  "line": {
+    "direction": "Direction {terminus}",
+    "mapLabel": "Stations de la ligne {level}",
+    "stationDone": "terminée",
+    "stationCurrent": "vous êtes ici",
+    "stationLocked": "pas encore ouverte"
   }
 }

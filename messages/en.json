@@ -385,7 +385,8 @@
     "studiedToday": "Studied today",
     "notStudiedToday": "Not studied yet today",
     "allUnitsDoneBody": "You finished every lesson. Keep your French fresh with a mock exam.",
-    "lessonsDone": "{done} of {total} lessons"
+    "lessonsDone": "{done} of {total} lessons",
+    "practiseTitle": "Practise between stations"
   },
   "learn": {
     "notFound": "Goal not found",
@@ -499,8 +500,8 @@
   },
   "path": {
     "eyebrow": "Structured path",
-    "title": "Sequential curriculum",
-    "subtitle": "Each lesson unlocks the next — and each level leads into the next.",
+    "title": "Your route, station by station",
+    "subtitle": "Each level is a line and each lesson a station. Finish one and the next opens.",
     "chainHint": "No skipping: finish the current lesson to unlock the next one.",
     "start": "Start lesson",
     "locked": "Locked until you finish the previous one",
@@ -572,10 +573,6 @@
     "trackBody_listening": "Audio + questions.",
     "trackBody_writing": "Write + feedback.",
     "trackBody_vocab": "Cards + pronunciation.",
-    "icon_reading": "📖",
-    "icon_listening": "🎧",
-    "icon_writing": "✍️",
-    "icon_vocab": "🧠",
     "sessionCount": "{count} sessions",
     "openTrack": "Open",
     "startSession": "Start",
@@ -732,11 +729,7 @@
   },
   "brand": {
     "tagline": "French you can really use",
-    "lead": "A clear path from your first bonjour to the DELF/DALF exam.",
-    "p1": "Step-by-step lessons, A1 to C2",
-    "p2": "Words, listening, writing and pronunciation",
-    "p3": "Mock exams in DELF/DALF format",
-    "situation": "At the café · A1"
+    "lead": "A clear path from your first bonjour to the DELF/DALF exam."
   },
   "sections": {
     "groups": {
@@ -817,5 +810,12 @@
       "title": "Settings",
       "body": "Appearance and progress backup"
     }
+  },
+  "line": {
+    "direction": "Line to {terminus}",
+    "mapLabel": "Stations on line {level}",
+    "stationDone": "done",
+    "stationCurrent": "you are here",
+    "stationLocked": "not open yet"
   }
 }

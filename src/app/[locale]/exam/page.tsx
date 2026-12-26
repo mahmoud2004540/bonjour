@@ -5,6 +5,8 @@ import { useTranslations } from "next-intl";
 import { Link, useRouter } from "@/i18n/routing";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
+import { LineBullet } from "@/components/course/LineBullet";
+import { getLine } from "@/components/course/lines";
 import { getAllExamBlueprints } from "@/domain/exam/catalog";
 import {
   getUnitsByLevel,
@@ -39,7 +41,6 @@ export default function ExamHubPage() {
 
   return (
     <div className="max-w-content mx-auto px-6 py-16">
-      <p className="text-overline text-accent-700 mb-2">{t("eyebrow")}</p>
       <h1 className="text-title font-serif text-ink-950 mb-3">{t("title")}</h1>
       <p className="text-body text-ink-600 mb-4 text-pretty max-w-2xl">{t("subtitle")}</p>
 
@@ -48,52 +49,43 @@ export default function ExamHubPage() {
         <p className="text-body-sm text-ink-600 text-pretty">{t("honestBody")}</p>
       </Card>
 
-      <div className="grid sm:grid-cols-2 gap-4 mb-10">
+      <ul className="mb-10 border-t border-ink-150">
         {levels.map((bp) => {
           const units = getUnitsByLevel(bp.level);
-          const done =
-            units.length > 0 &&
-            units.every((u) => isUnitComplete(u, profile));
-          const progress =
-            units.length === 0
-              ? 0
-              : Math.round(
-                  (units.filter((u) => isUnitComplete(u, profile)).length /
-                    units.length) *
-                    100
-                );
+          const doneCount = units.filter((u) => isUnitComplete(u, profile)).length;
+          const done = units.length > 0 && doneCount === units.length;
+          const progress = units.length === 0 ? 0 : Math.round((doneCount / units.length) * 100);
 
           return (
-            <Card key={bp.level} className="">
-              <div className="flex items-start justify-between gap-3 mb-3">
-                <div>
-                  <p className="text-overline text-accent-700">{bp.officialName}</p>
-                  <h2 className="text-title-sm font-serif text-ink-950">
-                    {t("levelCard", { level: bp.level })}
-                  </h2>
-                </div>
-                <span
-                  className={`text-caption px-2 py-1 rounded-lg ${
-                    done
-                      ? "bg-success-50 text-success-700"
-                      : "bg-ink-50 text-ink-500"
-                  }`}
-                >
-                  {done ? t("readyBadge") : t("prepBadge", { pct: progress })}
+            <li key={bp.level} className="border-b border-ink-150">
+              <Link
+                href={`/exam/${bp.level}`}
+                aria-label={`${t("openLevel")} — ${bp.officialName}`}
+                className="group flex items-center gap-4 sm:gap-5 py-5"
+              >
+                <LineBullet level={bp.level} className="h-14 w-14 text-lg" />
+                <span className="flex-1 min-w-0">
+                  <span className="flex flex-wrap items-baseline justify-between gap-x-4">
+                    <span className="text-title-sm font-bold text-ink-950 group-hover:underline underline-offset-4" dir="ltr">
+                      {bp.officialName}
+                    </span>
+                    <span className="text-body-sm text-ink-500">{t("duration", { min: bp.durationMinutes })}</span>
+                  </span>
+                  <span className="mt-2 block h-2 rounded-full bg-ink-100 overflow-hidden" aria-hidden="true">
+                    <span
+                      className="block h-full rounded-full"
+                      style={{ width: `${progress}%`, background: getLine(bp.level).color }}
+                    />
+                  </span>
+                  <span className="mt-1.5 block text-caption text-ink-500">
+                    {done ? t("readyBadge") : t("prepBadge", { pct: progress })}
+                  </span>
                 </span>
-              </div>
-              <p className="text-body-sm text-ink-500 mb-4">
-                {t("duration", { min: bp.durationMinutes })}
-              </p>
-              <Link href={`/exam/${bp.level}`}>
-                <Button variant={done ? "accent" : "secondary"} size="sm">
-                  {t("openLevel")}
-                </Button>
               </Link>
-            </Card>
+            </li>
           );
         })}
-      </div>
+      </ul>
 
       <div className="flex flex-wrap gap-3">
         <Link href="/path">

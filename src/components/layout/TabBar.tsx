@@ -32,7 +32,7 @@ export function TabBar() {
       <div className="h-20 md:hidden" aria-hidden="true" />
       <nav
         aria-label={t("tabs")}
-        className="md:hidden fixed inset-x-0 bottom-0 z-40 border-t border-ink-100 bg-surface/95 backdrop-blur pb-[env(safe-area-inset-bottom)]"
+        className="md:hidden fixed inset-x-0 bottom-0 z-40 border-t border-ink-100 bg-surface pb-[env(safe-area-inset-bottom)]"
       >
         <ul className="grid grid-cols-5">
           {tabs.map((tab) => {

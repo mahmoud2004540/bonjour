@@ -3,6 +3,7 @@
 import { useTranslations, useLocale } from "next-intl";
 import { Link } from "@/i18n/routing";
 import { Button } from "@/components/ui/Button";
+import { LineBullet } from "@/components/course/LineBullet";
 import { Card } from "@/components/ui/Card";
 import { FR_GRAMMAR_TOPICS } from "@/domain/grammar/fr-topics";
 import type { Locale } from "@/i18n/config";
@@ -20,7 +21,7 @@ export default function GrammarPage() {
         {FR_GRAMMAR_TOPICS.map((topic) => (
           <li key={topic.id}>
             <Card>
-              <p className="text-caption text-ink-400 mb-1">{topic.level}</p>
+              <LineBullet level={topic.level} className="mb-2" />
               <h2 className="text-title-sm font-serif text-ink-950 mb-2">
                 {topic.title[locale]}
               </h2>

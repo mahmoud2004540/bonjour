@@ -109,8 +109,11 @@ A complete A2 curriculum in the same format replaces the earlier A2 lessons
 
 ## Design and navigation pass (Dec 2026)
 
-- **Brand** — French blue is the main action color, red the accent (`--brand*` / `--accent*`
-  tokens, light and dark). The sign-in screen, which visitors see first, introduces Bonjour.
+- **Visual idea** — the curriculum is a métro network: a level is a colored line, a lesson a
+  station, the exam the end of the line (`components/course/lines.ts`, `LineMap`, `.station-plate`).
+  Illustrations are in-house SVG (`components/illustrations/`). RATP's logo and typeface are not used.
+- **Type and color** — Readex Pro for Arabic and Latin together; blue for signs and main actions,
+  red for "start"; flat surfaces, no shadows (`--brand*` / `--accent*`, light and dark).
 - **One section list** — `components/layout/sections.ts` feeds the dashboard and the menu; a
   browser test checks every section is reachable. Grammar, chapters, writing, quick help,
   real life, review, progress, achievements and profile had no way in before.

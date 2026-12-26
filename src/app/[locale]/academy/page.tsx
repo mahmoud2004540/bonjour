@@ -26,7 +26,6 @@ export default function AcademyPage() {
 
   return (
     <div className="max-w-content mx-auto px-6 py-10 md:py-14">
-      <p className="text-overline text-accent-700 mb-2">{t("eyebrow")}</p>
       <h1 className="text-title font-serif text-ink-950 mb-3 text-balance">
         {t("title")}
       </h1>

@@ -14,7 +14,6 @@ export default function AcademicIndexPage() {
 
   return (
     <div className="max-w-content mx-auto px-6 py-10 md:py-14">
-      <p className="text-overline text-accent-700 mb-2">{t("eyebrow")}</p>
       <h1 className="text-title font-serif text-ink-950 mb-3">{t("title")}</h1>
       <p className="text-body text-ink-600 mb-2 text-pretty max-w-2xl">{t("subtitle")}</p>
       <p className="text-body-sm text-ink-500 mb-10 text-pretty max-w-2xl">{t("onsite")}</p>

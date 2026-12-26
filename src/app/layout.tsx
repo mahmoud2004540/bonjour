@@ -1,35 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import {
-  DM_Sans,
-  Fraunces,
-  IBM_Plex_Sans_Arabic,
-  JetBrains_Mono,
-} from "next/font/google";
+import { JetBrains_Mono, Readex_Pro } from "next/font/google";
 import "./globals.css";
 import { SITE_ORIGIN } from "@/lib/site";
 import { THEME_BOOT_SCRIPT } from "@/application/theme";
 
-/** Clean modern body for Latin (EN/FR) */
-const dmSans = DM_Sans({
+/** One family drawn for both Arabic and Latin, so mixed lines share weight and height */
+const readex = Readex_Pro({
   variable: "--font-sans",
-  subsets: ["latin", "latin-ext"],
-  weight: ["400", "500", "600", "700"],
-  display: "swap",
-});
-
-/** Distinctive editorial headlines for Latin */
-const fraunces = Fraunces({
-  variable: "--font-serif",
-  subsets: ["latin", "latin-ext"],
-  weight: ["400", "500", "600", "700"],
-  display: "swap",
-});
-
-/** Excellent Arabic UI body */
-const ibmArabic = IBM_Plex_Sans_Arabic({
-  variable: "--font-arabic-sans",
-  subsets: ["arabic"],
-  weight: ["400", "500", "600", "700"],
+  subsets: ["arabic", "latin", "latin-ext"],
   display: "swap",
 });
 
@@ -63,7 +41,7 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: THEME_BOOT_SCRIPT }} />
       </head>
       <body
-        className={`${dmSans.variable} ${fraunces.variable} ${ibmArabic.variable} ${jetbrainsMono.variable} font-sans`}
+        className={`${readex.variable} ${jetbrainsMono.variable} font-sans`}
       >
         {children}
       </body>

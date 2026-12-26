@@ -67,40 +67,31 @@ const config: Config = {
         },
       },
       fontFamily: {
-        sans: [
-          "var(--font-sans)",
-          "var(--font-arabic-sans)",
-          "system-ui",
-          "sans-serif",
-        ],
-        serif: [
-          "var(--font-serif)",
-          "var(--font-arabic-sans)",
-          "Georgia",
-          "serif",
-        ],
+        sans: ["var(--font-sans)", "system-ui", "sans-serif"],
+        // Headings use the same family; the class name is kept across the pages.
+        serif: ["var(--font-sans)", "system-ui", "sans-serif"],
         mono: ["var(--font-mono)", "ui-monospace", "monospace"],
       },
       fontSize: {
         "display-xl": [
           "3.75rem",
-          { lineHeight: "1.08", letterSpacing: "-0.03em", fontWeight: "500" },
+          { lineHeight: "1.08", letterSpacing: "-0.03em", fontWeight: "700" },
         ],
         display: [
           "2.75rem",
-          { lineHeight: "1.12", letterSpacing: "-0.025em", fontWeight: "500" },
+          { lineHeight: "1.12", letterSpacing: "-0.025em", fontWeight: "700" },
         ],
         "display-sm": [
           "2.25rem",
-          { lineHeight: "1.2", letterSpacing: "-0.02em", fontWeight: "500" },
+          { lineHeight: "1.2", letterSpacing: "-0.02em", fontWeight: "700" },
         ],
         title: [
           "1.875rem",
-          { lineHeight: "1.3", letterSpacing: "-0.015em", fontWeight: "600" },
+          { lineHeight: "1.3", letterSpacing: "-0.015em", fontWeight: "700" },
         ],
         "title-sm": [
           "1.25rem",
-          { lineHeight: "1.4", letterSpacing: "-0.01em", fontWeight: "500" },
+          { lineHeight: "1.4", letterSpacing: "-0.01em", fontWeight: "600" },
         ],
         "body-lg": ["1.125rem", { lineHeight: "1.7", fontWeight: "400" }],
         body: ["1rem", { lineHeight: "1.7", fontWeight: "400" }],
@@ -108,7 +99,7 @@ const config: Config = {
         caption: ["0.8125rem", { lineHeight: "1.5", fontWeight: "500" }],
         overline: [
           "0.75rem",
-          { lineHeight: "1.4", letterSpacing: "0.06em", fontWeight: "600" },
+          { lineHeight: "1.4", letterSpacing: "0", fontWeight: "600" },
         ],
       },
       borderRadius: {
@@ -143,7 +134,7 @@ const config: Config = {
       },
       maxWidth: {
         content: "42rem",
-        wide: "64rem",
+        wide: "72rem",
       },
     },
   },

@@ -5,6 +5,7 @@ import { useTranslations, useLocale } from "next-intl";
 import { Link } from "@/i18n/routing";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
+import { LineBullet } from "./LineBullet";
 import { cn } from "@/lib/utils";
 import { canSpeak, speakFrench, speakFrenchSequence, stopSpeaking } from "@/lib/speech";
 import { markGoalCompleted } from "@/application/learner-store";
@@ -56,7 +57,7 @@ export function CourseUnitPlayer({ unit, nextUnitId, alreadyPassed }: Props) {
   }
 
   return (
-    <div className="max-w-2xl mx-auto px-4 sm:px-6 pb-24">
+    <div className="max-w-3xl mx-auto px-4 sm:px-6 pb-16">
       <div className="sticky top-[4.25rem] z-20 -mx-4 sm:-mx-6 px-4 sm:px-6 py-3 bg-surface/95 backdrop-blur border-b border-ink-100">
         <div className="flex items-center gap-3">
           <Link href="/path" className="text-caption font-semibold text-ink-500 hover:text-ink-800">
@@ -81,14 +82,15 @@ export function CourseUnitPlayer({ unit, nextUnitId, alreadyPassed }: Props) {
         </div>
       </div>
 
-      <header className="pt-8 pb-6">
-        <p className="text-overline text-accent-700 mb-2">
+      <header className="station-plate mt-6 mb-7 rounded-md px-6 py-7 sm:px-9">
+        <p className="flex items-center gap-3 text-body-sm text-white/85">
+          <LineBullet level={unit.level} />
           {t("unitLabel", { level: unit.level, order: unit.order })}
         </p>
-        <h1 className="text-title font-serif text-ink-950" lang="fr">
+        <h1 className="mt-4 text-display-sm sm:text-display text-balance" lang="fr">
           {unit.title.fr}
         </h1>
-        {locale !== "fr" && <p className="text-body text-ink-600 mt-1">{unit.title[locale]}</p>}
+        {locale !== "fr" && <p className="mt-1 text-body-lg text-white/85">{unit.title[locale]}</p>}
       </header>
 
       <nav aria-label={t("sectionsLabel")} className="mb-8 -mx-1 flex gap-1.5 overflow-x-auto pb-1">

@@ -158,8 +158,8 @@
   },
   "path": {
     "eyebrow": "مسار منظّم",
-    "title": "منهج متسلسل",
-    "subtitle": "كل درس يفتح اللي بعده — وكل مستوى يسلّم للي بعده.",
+    "title": "طريقك محطة محطة",
+    "subtitle": "كل مستوى خط، وكل درس محطة. خلّص محطة تفتحلك اللي بعدها.",
     "chainHint": "مفيش تخطي: خلّص الدرس الحالي عشان يتفتح التالي.",
     "start": "ابدأ الدرس",
     "locked": "مقفول لحد ما تخلّص اللي قبله",
@@ -168,7 +168,7 @@
     "exam": "استعداد الامتحان",
     "dashboard": "لوحة التحكم",
     "levelLabel": "المستوى {level}",
-    "levelProgress": "{done} من {total} دروس",
+    "levelProgress": "{done} من {total} درس",
     "levelLocked": "مقفول",
     "finishPrevLevel": "خلّص مستوى {level} كاملًا أولًا",
     "levelCompleteNext": "✓ المستوى خلص — اتفتح {next}",
@@ -231,10 +231,6 @@
     "trackBody_listening": "صوت + أسئلة.",
     "trackBody_writing": "اكتب + ملاحظات.",
     "trackBody_vocab": "بطاقات + نطق.",
-    "icon_reading": "📖",
-    "icon_listening": "🎧",
-    "icon_writing": "✍️",
-    "icon_vocab": "🧠",
     "sessionCount": "{count} جلسات",
     "openTrack": "افتح",
     "startSession": "ابدأ",
@@ -526,7 +522,8 @@
     "studiedToday": "ذاكرت النهارده",
     "notStudiedToday": "لسه ما ذاكرتش النهارده",
     "allUnitsDoneBody": "خلّصت كل الدروس. حافظ على مستواك بمحاكاة امتحان.",
-    "lessonsDone": "{done} من {total} درس"
+    "lessonsDone": "{done} من {total} درس",
+    "practiseTitle": "اتدرّب بين المحطات"
   },
   "learn": {
     "notFound": "الهدف مش موجود",
@@ -732,11 +729,7 @@
   },
   "brand": {
     "tagline": "فرنساوي تستخدمه بجد",
-    "lead": "طريق واضح من أول «بونجور» لحد امتحان DELF/DALF.",
-    "p1": "دروس بالترتيب من A1 لحد C2",
-    "p2": "كلمات واستماع وكتابة ونطق",
-    "p3": "محاكاة امتحانات على نظام DELF/DALF",
-    "situation": "في المقهى · A1"
+    "lead": "طريق واضح من أول «بونجور» لحد امتحان DELF/DALF."
   },
   "sections": {
     "groups": {
@@ -817,5 +810,12 @@
       "title": "الإعدادات",
       "body": "المظهر والنسخة الاحتياطية"
     }
+  },
+  "line": {
+    "direction": "اتجاه {terminus}",
+    "mapLabel": "محطات خط {level}",
+    "stationDone": "خلصت",
+    "stationCurrent": "إنت هنا",
+    "stationLocked": "لسه مقفولة"
   }
 }
